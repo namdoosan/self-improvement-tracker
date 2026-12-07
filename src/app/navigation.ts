@@ -104,14 +104,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Quizzes, flashcards, and scheduled retrieval practice for what you have learned.',
     icon: Brain,
-    planned: {
-      phase: 3,
-      scope: [
-        'A daily assessment of up to 10 questions, with explanations after you submit',
-        'Flashcards with a simple, explainable review schedule',
-        'A due-review queue that brings back weaker items sooner',
-      ],
-    },
   },
   {
     id: 'journal',

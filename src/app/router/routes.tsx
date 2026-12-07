@@ -20,6 +20,7 @@ const plannedRoutes: RouteObject[] = primaryModules
 
 const routine = () => import('@/features/routine')
 const learning = () => import('@/features/learning')
+const memory = () => import('@/features/memory')
 
 export const routes: RouteObject[] = [
   {
@@ -92,6 +93,46 @@ export const routes: RouteObject[] = [
                 lazy: async () => ({
                   Component: (await learning()).LessonPage,
                 }),
+              },
+            ],
+          },
+          {
+            path: 'memory',
+            children: [
+              {
+                lazy: async () => ({
+                  Component: (await memory()).MemoryLayout,
+                }),
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => ({
+                      Component: (await memory()).ReviewQueue,
+                    }),
+                  },
+                  {
+                    path: 'assessment',
+                    lazy: async () => ({
+                      Component: (await memory()).DailyAssessment,
+                    }),
+                  },
+                  {
+                    path: 'flashcards',
+                    lazy: async () => ({
+                      Component: (await memory()).FlashcardsView,
+                    }),
+                  },
+                  {
+                    path: 'history',
+                    lazy: async () => ({
+                      Component: (await memory()).QuizHistory,
+                    }),
+                  },
+                ],
+              },
+              {
+                path: 'quiz/:lessonId',
+                lazy: async () => ({ Component: (await memory()).LessonQuiz }),
               },
             ],
           },

@@ -7,11 +7,39 @@ Last updated: 2026-12-07
 | 0     | Foundation: tooling, shell, routes | Done        |
 | 1     | Database and routine               | Done        |
 | 2     | Content and lessons                | Done        |
-| 3     | Quizzes and memory                 | Not started |
+| 3     | Quizzes and memory                 | Done        |
 | 4     | Critical thinking and English      | Not started |
 | 5     | Journal, focus, and vault          | Not started |
 | 6     | Gamification and analytics         | Not started |
 | 7     | PWA, backup, and release quality   | Not started |
+
+## Phase 3 — Quizzes and memory
+
+- [x] Pure scoring service: single-select, multi-select (all-or-nothing on the complete correct
+      set), true/false; unanswered counts as incorrect
+- [x] Question renderer: no correct answers, feedback, or explanations in the page before
+      submission (checked in the browser); afterwards correctness is shown as text, icon, and colour
+- [x] Daily assessment: up to 10 questions from lessons the learner has opened; due questions first,
+      then unseen, then not-yet-due; avoids repeating the previous assessment when enough remain;
+      answers are saved as a draft and survive refresh; unanswered questions need confirmation
+- [x] Lesson quizzes (`/memory/quiz/:lessonId`) linked from every lesson
+- [x] Review schedule (reduced SM-2, documented in `services/spaced-repetition/schedule.ts`):
+      Again 1 day, Hard 2 days then ×1.2, Good 3 → 7 → ×ease; ease never below 1.3
+- [x] Schema v3: `quizAttempts`, `reviewSchedules`, `reviewEvents`, `flashcards`
+- [x] Inputs to the schedule: quiz answers (wrong → Again, right but "not sure" → Hard, right →
+      Good), first lesson completion (by confidence), first weekly-review rating per lesson,
+      and flashcard self-grades. Attempt, schedules, and draft clean-up share one transaction
+- [x] Review queue with a session (max 20) mixing flashcards, questions, and lesson recall
+- [x] Flashcards: glossary terms unlock when a lesson is opened; user cards with create, edit,
+      delete (delete also removes the schedule)
+- [x] Quiz history (bounded, "Show older")
+- [x] Dashboard "What should I review?" shows the real due count or next due date
+
+**Verification:** `npm run check` clean, 121 tests, including every question type, scheduling
+edge cases (month boundary, ease floor, lapses), selection rules, and that wrong or low-confidence
+items return sooner. Browser: lesson quiz, feedback view, review session, mobile assessment;
+no console errors. Fixed during verification: a wrong selected option was highlighted in the
+"correct" colour after submission.
 
 ## Phase 2 — Content and lessons
 

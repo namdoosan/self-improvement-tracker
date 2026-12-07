@@ -1,12 +1,17 @@
 import { BookOpen, Clock, Lightbulb, Target } from 'lucide-react'
 import { useEffect } from 'react'
+import { Link } from 'react-router'
 import { findCurriculumDay, themeLabels } from '@/content/curriculum/days'
 import type { Lesson } from '@/content/types'
 import { Markdown } from '@/components/shared/Markdown'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { LoadingState } from '@/components/shared/StateMessages'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { Card } from '@/components/ui/card'
+import { bundledFlashcardsForLesson } from '@/content/flashcards'
 import * as lessonRepo from '@/database/repositories/lessonRepository'
+import { addNewItems } from '@/database/repositories/reviewRepository'
+import { useToday } from '@/hooks/useToday'
 import { CompletionPanel } from './CompletionPanel'
 import { Glossary } from './Glossary'
 import { useLessonProgress } from './hooks'
@@ -18,10 +23,20 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   const progress = useLessonProgress(lesson.id)
   const day = findCurriculumDay(lesson.id)
 
-  // Opening a lesson records it as in progress (idempotent; never resets completion).
+  const today = useToday()
+
+  // Opening a lesson records it as in progress and adds its glossary flashcards to
+  // the review queue. Both are idempotent and never reset existing progress.
   useEffect(() => {
     void lessonRepo.startLesson(lesson.id)
-  }, [lesson.id])
+    void addNewItems(
+      bundledFlashcardsForLesson(lesson.id).map((card) => ({
+        itemType: 'flashcard' as const,
+        itemId: card.id,
+      })),
+      today,
+    )
+  }, [lesson.id, today])
 
   return (
     <article className="mx-auto max-w-3xl space-y-10">
@@ -156,10 +171,21 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
 
       {lesson.glossary?.length ? <Glossary terms={lesson.glossary} /> : null}
 
-      <p className="text-sm text-muted-foreground">
-        This lesson has {lesson.quizIds.length} quiz questions. They appear in
-        Memory Training once that module is built (build phase 3).
-      </p>
+      <Card className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl">Check your understanding</h2>
+          <p className="text-sm text-muted-foreground">
+            {lesson.quizIds.length} questions with explanations after you
+            submit.
+          </p>
+        </div>
+        <Link
+          to={`/memory/quiz/${lesson.id}`}
+          className={buttonVariants({ variant: 'outline' })}
+        >
+          Take the lesson quiz
+        </Link>
+      </Card>
 
       <References references={lesson.references} />
 

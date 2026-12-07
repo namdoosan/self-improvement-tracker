@@ -10,6 +10,7 @@ import { inputClass } from '@/components/ui/field-props'
 import * as lessonRepo from '@/database/repositories/lessonRepository'
 import type { LessonProgress, RecallRating } from '@/database/schema'
 import { useAction } from '@/hooks/useAction'
+import { useToday } from '@/hooks/useToday'
 import { cn } from '@/lib/utils'
 import { CompletionPanel } from './CompletionPanel'
 import { useLessonProgress } from './hooks'
@@ -112,6 +113,7 @@ function RecallItem({
   const [note, setNote] = useState(savedNote)
   const [revealed, setRevealed] = useState(Boolean(rating))
   const { error, run } = useAction()
+  const today = useToday()
   const noteId = `recall-${lessonId}`
 
   async function reveal() {
@@ -173,9 +175,14 @@ function RecallItem({
                     checked={rating === option.value}
                     onChange={() =>
                       run(() =>
-                        lessonRepo.saveRecall(reviewId, lessonId, {
-                          rating: option.value as RecallRating,
-                        }),
+                        lessonRepo.saveRecall(
+                          reviewId,
+                          lessonId,
+                          {
+                            rating: option.value as RecallRating,
+                          },
+                          today,
+                        ),
                       )
                     }
                   />

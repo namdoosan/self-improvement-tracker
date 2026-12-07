@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card'
 import * as lessonRepo from '@/database/repositories/lessonRepository'
 import type { Confidence, LessonProgress } from '@/database/schema'
 import { useAction } from '@/hooks/useAction'
+import { useToday } from '@/hooks/useToday'
 import { confidenceOptions } from './labels'
 import { nextActivity } from './paths'
 
@@ -31,6 +32,7 @@ export function CompletionPanel({
     progress?.confidence,
   )
   const { error, run } = useAction()
+  const today = useToday()
   const completed = progress?.status === 'completed'
   const next = nextActivity(activityId)
 
@@ -90,7 +92,11 @@ export function CompletionPanel({
         <Button
           disabled={!canComplete}
           onClick={() =>
-            run(() => lessonRepo.completeLesson(activityId, confidence))
+            run(() =>
+              lessonRepo.completeLesson(activityId, confidence, today, {
+                scheduleRecall: askConfidence,
+              }),
+            )
           }
         >
           {completed ? 'Update' : 'Mark as complete'}

@@ -1,6 +1,12 @@
+import type { LocalDateKey } from '@/lib/date'
 import { nowIso } from '@/lib/id'
+import {
+  gradeFromConfidence,
+  gradeFromRecall,
+} from '@/services/spaced-repetition/schedule'
 import { db } from '../db'
 import type { Confidence, LessonProgress, RecallRating } from '../schema'
+import { applyGrade } from './reviewRepository'
 
 export function getProgress(
   lessonId: string,
@@ -48,41 +54,77 @@ export function savePromptResponse(lessonId: string, response: string) {
   return patch(lessonId, { promptResponse: response.trim() || undefined })
 }
 
-/** Marks complete; keeps the first completion time if called again (e.g. to update confidence). */
+/**
+ * Marks complete; keeps the first completion time if called again (e.g. to update
+ * confidence). The first completion also schedules the lesson for recall, sooner
+ * when confidence is low. Later updates do not move the schedule.
+ */
 export async function completeLesson(
   lessonId: string,
-  confidence?: Confidence,
+  confidence: Confidence | undefined,
+  today: LocalDateKey,
+  options: { scheduleRecall?: boolean } = {},
 ): Promise<void> {
-  const existing = await db.lessonProgress.get(lessonId)
-  await patch(lessonId, {
-    status: 'completed',
-    completedAt: existing?.completedAt ?? nowIso(),
-    confidence: confidence ?? existing?.confidence,
-  })
+  const { scheduleRecall = true } = options
+  await db.transaction(
+    'rw',
+    [db.lessonProgress, db.reviewSchedules, db.reviewEvents],
+    async () => {
+      const existing = await db.lessonProgress.get(lessonId)
+      const firstCompletion = existing?.status !== 'completed'
+      await patch(lessonId, {
+        status: 'completed',
+        completedAt: existing?.completedAt ?? nowIso(),
+        confidence: confidence ?? existing?.confidence,
+      })
+      if (firstCompletion && scheduleRecall) {
+        await applyGrade(
+          'lesson',
+          lessonId,
+          gradeFromConfidence(confidence ?? 'medium'),
+          today,
+        )
+      }
+    },
+  )
 }
 
 export async function saveRecall(
   reviewId: string,
   lessonId: string,
   changes: { rating?: RecallRating; note?: string },
+  today?: LocalDateKey,
 ): Promise<void> {
-  await db.transaction('rw', db.lessonProgress, async () => {
-    const existing = await db.lessonProgress.get(reviewId)
-    const now = nowIso()
-    await db.lessonProgress.put({
-      lessonId: reviewId,
-      status: 'in-progress',
-      startedAt: now,
-      ...existing,
-      recallRatings:
-        changes.rating !== undefined
-          ? { ...existing?.recallRatings, [lessonId]: changes.rating }
-          : existing?.recallRatings,
-      recallNotes:
-        changes.note !== undefined
-          ? { ...existing?.recallNotes, [lessonId]: changes.note }
-          : existing?.recallNotes,
-      updatedAt: now,
-    })
-  })
+  await db.transaction(
+    'rw',
+    [db.lessonProgress, db.reviewSchedules, db.reviewEvents],
+    async () => {
+      const existing = await db.lessonProgress.get(reviewId)
+      // The first rating for a lesson in a review schedules its next recall.
+      if (changes.rating && today && !existing?.recallRatings?.[lessonId]) {
+        await applyGrade(
+          'lesson',
+          lessonId,
+          gradeFromRecall(changes.rating),
+          today,
+        )
+      }
+      const now = nowIso()
+      await db.lessonProgress.put({
+        lessonId: reviewId,
+        status: 'in-progress',
+        startedAt: now,
+        ...existing,
+        recallRatings:
+          changes.rating !== undefined
+            ? { ...existing?.recallRatings, [lessonId]: changes.rating }
+            : existing?.recallRatings,
+        recallNotes:
+          changes.note !== undefined
+            ? { ...existing?.recallNotes, [lessonId]: changes.note }
+            : existing?.recallNotes,
+        updatedAt: now,
+      })
+    },
+  )
 }

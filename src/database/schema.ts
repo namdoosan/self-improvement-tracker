@@ -126,3 +126,63 @@ export interface LessonProgress {
   recallNotes?: Record<string, string>
   updatedAt: string
 }
+
+export type QuizKind = 'daily' | 'lesson'
+
+export interface QuizAttempt {
+  id: string
+  /** 'daily' or `lesson:<lessonId>`. */
+  quizId: string
+  kind: QuizKind
+  lessonId?: string
+  localDate: LocalDateKey
+  questionIds: string[]
+  answers: Record<
+    string,
+    { value?: string | string[] | boolean; unsure?: boolean }
+  >
+  correctIds: string[]
+  score: number
+  maxScore: number
+  startedAt: string
+  submittedAt: string
+  durationSeconds: number
+}
+
+export type ReviewItemType = 'question' | 'flashcard' | 'lesson'
+
+/** One per reviewable item: id is `${itemType}:${itemId}`. */
+export interface ReviewSchedule {
+  id: string
+  itemType: ReviewItemType
+  itemId: string
+  /** Local date on which the item becomes due. */
+  dueAt: LocalDateKey
+  intervalDays: number
+  easeFactor: number
+  repetitions: number
+  lapses: number
+  lastReviewedAt?: string
+  lastGrade?: 'again' | 'hard' | 'good'
+}
+
+/** History of every review grade, for analytics and recalculation. */
+export interface ReviewEvent {
+  id: string
+  itemType: ReviewItemType
+  itemId: string
+  grade: 'again' | 'hard' | 'good'
+  localDate: LocalDateKey
+  reviewedAt: string
+}
+
+/** User-created flashcards. Bundled cards come from lesson glossaries and are not stored. */
+export interface Flashcard {
+  id: string
+  front: string
+  back: string
+  lessonId?: string
+  tags: string[]
+  createdAt: string
+  updatedAt: string
+}
