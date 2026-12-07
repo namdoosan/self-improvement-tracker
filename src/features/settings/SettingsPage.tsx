@@ -3,6 +3,7 @@ import { useTheme } from '@/app/providers/theme-context'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { Card } from '@/components/ui/card'
 import type { ThemePreference } from '@/lib/theme'
+import { DataSettings } from './DataSettings'
 
 const themeOptions: Array<{
   value: ThemePreference
@@ -53,20 +54,7 @@ export function SettingsPage() {
           </fieldset>
         </Card>
 
-        <Card>
-          <h2 className="text-xl">Your data</h2>
-          <div className="mt-2 space-y-2 text-sm text-muted-foreground">
-            <p>
-              Clarisca is local-first: there is no account and no server.
-              Everything you record stays in this browser on this device and is
-              not synced to your other devices.
-            </p>
-            <p>
-              Backup export and import, and a delete-all-data control, are
-              planned for build phase 7.
-            </p>
-          </div>
-        </Card>
+        <DataSettings />
       </div>
     </>
   )
