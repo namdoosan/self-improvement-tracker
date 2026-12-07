@@ -68,9 +68,7 @@ describe('Today view', () => {
 
   it('reschedules an item to a new time for that day', async () => {
     const { user } = renderApp('/routine')
-    await user.click(
-      await screen.findByRole('button', { name: 'Reschedule Break' }),
-    )
+    await user.click(await screen.findByRole('button', { name: 'Move Break' }))
     const dialog = await screen.findByRole('dialog', { name: 'Move Break' })
     const time = within(dialog).getByLabelText('New time')
     await user.clear(time)
@@ -144,12 +142,14 @@ describe('Habits', () => {
   it('marks a habit done today and edits that log with a note', async () => {
     const { user } = renderApp('/routine/habits')
     const toggle = await screen.findByRole('button', {
-      name: 'Reading: done today',
+      name: /^Reading: (Mark done|Done) today$/,
     })
     await user.click(toggle)
     await waitFor(() =>
       expect(
-        screen.getByRole('button', { name: 'Reading: done today' }),
+        screen.getByRole('button', {
+          name: /^Reading: (Mark done|Done) today$/,
+        }),
       ).toHaveAttribute('aria-pressed', 'true'),
     )
 

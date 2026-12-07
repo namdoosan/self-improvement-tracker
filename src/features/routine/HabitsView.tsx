@@ -112,9 +112,10 @@ export function HabitsView() {
                           )
                         }
                         aria-pressed={todayLog?.status === 'done'}
-                        aria-label={`${habit.name}: done today`}
                       >
-                        <Check aria-hidden="true" />{' '}
+                        <Check aria-hidden="true" />
+                        {/* Name stays in the accessible label while matching the visible text. */}
+                        <span className="sr-only">{habit.name}: </span>{' '}
                         {todayLog?.status === 'done'
                           ? 'Done today'
                           : 'Mark done today'}

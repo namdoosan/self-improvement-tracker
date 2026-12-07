@@ -423,7 +423,7 @@ function DeleteCard() {
         if you might want it later.
       </p>
       <Button
-        className="bg-destructive text-white hover:bg-destructive/90"
+        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
         onClick={() => setOpen(true)}
       >
         Delete all data…
@@ -459,7 +459,7 @@ function DeleteCard() {
               Cancel
             </Button>
             <Button
-              className="bg-destructive text-white hover:bg-destructive/90"
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={text !== 'DELETE'}
               onClick={() =>
                 run(async () => {

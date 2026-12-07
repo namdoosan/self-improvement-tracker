@@ -2,16 +2,103 @@
 
 Last updated: 2026-12-07
 
-| Phase | Scope                              | Status      |
-| ----- | ---------------------------------- | ----------- |
-| 0     | Foundation: tooling, shell, routes | Done        |
-| 1     | Database and routine               | Done        |
-| 2     | Content and lessons                | Done        |
-| 3     | Quizzes and memory                 | Done        |
-| 4     | Critical thinking and English      | Done        |
-| 5     | Journal, focus, and vault          | Done        |
-| 6     | Gamification and analytics         | Done        |
-| 7     | PWA, backup, and release quality   | Not started |
+| Phase | Scope                              | Status |
+| ----- | ---------------------------------- | ------ |
+| 0     | Foundation: tooling, shell, routes | Done   |
+| 1     | Database and routine               | Done   |
+| 2     | Content and lessons                | Done   |
+| 3     | Quizzes and memory                 | Done   |
+| 4     | Critical thinking and English      | Done   |
+| 5     | Journal, focus, and vault          | Done   |
+| 6     | Gamification and analytics         | Done   |
+| 7     | PWA, backup, and release quality   | Done   |
+
+## MVP acceptance criteria (PRD §16)
+
+| Area              | Criterion                                                    | Status | Evidence                                                                |
+| ----------------- | ------------------------------------------------------------ | ------ | ----------------------------------------------------------------------- |
+| Shell             | All routes load; mouse, touch, keyboard navigation           | Met    | Route tests for every nav item; keyboard flow checked in Edge           |
+| Shell             | Responsive desktop, tablet, mobile navigation                | Met    | Screenshots at 1280 / 900 / 390 px                                      |
+| Shell             | Light and dark themes persist across reloads                 | Met    | Theme tests; no-flash inline script                                     |
+| Shell             | Empty, loading, and error states                             | Met    | Every list/page has them; route error boundaries; database gate         |
+| Routine           | Default schedule seeded once                                 | Met    | Seed tests incl. concurrent launches and preserved edits                |
+| Routine           | Edit, reorder, enable, disable items                         | Met    | Routine editor tests                                                    |
+| Routine           | Full Mode and Minimum Mode                                   | Met    | Per-day mode tests; bonus rules tested                                  |
+| Routine           | Completion persists after reload                             | Met    | Unmount/remount tests; real reload in Edge                              |
+| Routine           | Habit and workout logs: create, view, edit, delete           | Met    | Habit and workout tests                                                 |
+| Learning          | Lessons render all sections and references                   | Met    | Content validation + reader tests                                       |
+| Learning          | 90-day map viewable, started from a chosen date              | Met    | Knowledge Academy tests                                                 |
+| Learning          | Completed lesson progress persists                           | Met    | Reader tests with remount                                               |
+| Learning          | Planned content labelled clearly                             | Met    | Planned day tests; map shows text + icon status                         |
+| Learning          | Starter lesson in every major track                          | Met    | Content test over all 8 tracks                                          |
+| Learning          | Complete first seven days                                    | Met    | Content test; see the content review note in Phase 2                    |
+| Assessment        | Single, multi, true/false score correctly                    | Met    | Scoring unit tests                                                      |
+| Assessment        | Explanations and option feedback after submission            | Met    | Component tests; no answers in the page before submission               |
+| Assessment        | Daily assessment defaults to 10 questions                    | Met    | Selection and component tests                                           |
+| Assessment        | Quiz attempts stored and used in analytics                   | Met    | Repository tests; quiz accuracy on Progress                             |
+| Assessment        | Flashcards reviewed and scheduled                            | Met    | Review queue tests                                                      |
+| Assessment        | Wrong or low-confidence items return sooner                  | Met    | Scheduling tests                                                        |
+| Assessment        | Open-ended reasoning uses a rubric, no AI grading claim      | Met    | Critical Thinking Lab tests and copy                                    |
+| English           | Placement completed and estimate stored                      | Met    | Placement tests                                                         |
+| English           | CEFR-informed progression visible                            | Met    | English Lab stages                                                      |
+| English           | Grammar, vocabulary, reading, speaking, writing model        | Met    | Content types, validation, one activity of each                         |
+| English           | Indonesian glossary support                                  | Met    | `lang="id"` notes in lessons, vocabulary, flashcards                    |
+| Journal and focus | Journal create, edit, search, delete                         | Met    | Journal tests                                                           |
+| Journal and focus | Optional mood check-ins stored locally                       | Met    | Mood tests                                                              |
+| Journal and focus | Focus timer start/pause/resume/finish; recovers after reload | Met    | Timer unit tests; remount tests; real reload in Edge                    |
+| Journal and focus | Manual distraction logs and weekly trend                     | Met    | Distraction tests                                                       |
+| Gamification      | XP only for meaningful activity                              | Met    | XP rules; nothing for opening the app                                   |
+| Gamification      | No duplicate XP                                              | Met    | Idempotency tests (double click, repeat, DB unique index)               |
+| Gamification      | Achievement unlocks persist                                  | Met    | Progress tests                                                          |
+| Gamification      | Dashboard and analytics use stored records                   | Met    | Progress and week-summary tests; empty states                           |
+| Gamification      | No metric presented as IQ or clinical assessment             | Met    | Copy on Progress, quizzes, mood, lessons                                |
+| Data and offline  | Data persists after closing and reopening                    | Met    | IndexedDB; reload checks in Edge                                        |
+| Data and offline  | Export produces a valid versioned JSON backup                | Met    | Export round-trip test                                                  |
+| Data and offline  | Import validates and previews before merge/replace           | Met    | Validation tests; Settings tests; rollback test                         |
+| Data and offline  | Delete-all-data needs explicit confirmation                  | Met    | Settings test (type DELETE)                                             |
+| Data and offline  | Offline launch after a visit                                 | Met    | `scripts/verify_release.py` against the production build                |
+| Data and offline  | Starter lessons readable offline                             | Met    | Same script opens a lesson deep link offline                            |
+| Data and offline  | No user data sent externally                                 | Met    | No network calls in code; service worker precaches app files only       |
+| Quality           | Unit tests: scoring, scheduling, XP, dates, backup           | Met    | All present                                                             |
+| Quality           | Component tests for forms and learning interactions          | Met    | 30 test files (unit and component)                                      |
+| Quality           | Production build without TypeScript errors                   | Met    | `npm run check`                                                         |
+| Quality           | No critical accessibility or runtime errors                  | Met    | axe-core: 0 serious/critical on 25 routes × 2 themes; no console errors |
+
+## Phase 7 — PWA, backup, and release quality
+
+- [x] PWA: web manifest (name, short name, colours, standalone, start URL, scope), real PNG icons
+      (192, 512, maskable 512, Apple 180) rendered from the logo
+- [x] Service worker (`src/sw.ts`, Workbox `injectManifest`): precaches the app shell, all route
+      chunks, and bundled lesson content (42 files, ~880 KiB); SPA routes fall back to the cached
+      shell offline; no runtime caching, so no user data or external links are cached
+- [x] Update flow: "prompt" mode. A notice offers **Update now** / **Later** and never reloads on
+      its own, so a lesson or quiz is not interrupted (quiz drafts are saved anyway). A one-time
+      "ready to work offline" notice on first install
+- [x] Backup export: every table, with `format`, `formatVersion`, `appVersion`, `schemaVersion`,
+      and `exportedAt`; records the export time
+- [x] Restore: file size limit, JSON parse, full validation (format, versions, known tables,
+      primary keys, duplicates, local-date fields) before anything is written; preview of record
+      counts against this device; explicit **Merge** (adds only missing records, never overwrites,
+      skips XP already earned) or **Replace** (type `REPLACE`); one transaction, rolled back
+      completely on any failure (tested)
+- [x] Delete all data: type `DELETE`; clears every table and the theme preference; defaults are
+      re-seeded on restart
+- [x] Storage: persistent-storage status, request button, and usage estimate, without promising
+      that data can never be removed; local-only, not-synced, and not-encrypted explained
+- [x] Backup reminder on the dashboard (data present, no export in 14 days, snooze a week)
+- [x] Release check script: offline launch plus axe-core scan of 25 routes in both themes
+
+**Verification:** `npm run check` clean. `scripts/verify_release.py` against the production build:
+offline launch and offline lesson deep link pass; 0 serious/critical accessibility violations.
+
+**Fixed during verification:** the "Move" and habit "done today" buttons had accessible names that
+did not contain their visible text (WCAG 2.5.3); white text on the dark-theme destructive button
+was 3.34:1 (now a dark-text token for dark mode); the generated-service-worker mode failed because
+the project path contains an apostrophe (switched to `injectManifest`).
+
+**Not included:** Playwright end-to-end tests in `npm run check` (the release script runs with
+Python Playwright and Edge instead); listening activities; audio recording. See the README for all
+known limitations.
 
 ## Phase 6 — Gamification and analytics
 

@@ -206,7 +206,7 @@ function RoutineItemRow({
                 size="sm"
                 variant="outline"
                 onClick={onReschedule}
-                aria-label={`Reschedule ${item.title}`}
+                aria-label={`Move ${item.title}`}
               >
                 Move
               </Button>
