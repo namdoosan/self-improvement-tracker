@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { getLesson } from '@/content'
+import { getActivityTitle } from '@/content'
 import { Card } from '@/components/ui/card'
 import { activityPath } from '@/features/learning/paths'
 import type { QuizScore } from '@/services/quiz/scoring'
@@ -11,8 +11,10 @@ export function QuizResult({ result }: { result: QuizScore }) {
   const revisit = [
     ...new Set(result.results.filter((r) => !r.correct).map((r) => r.lessonId)),
   ]
-    .map((id) => getLesson(id))
-    .filter((lesson) => lesson !== undefined)
+    .map((id) => ({ id, title: getActivityTitle(id) }))
+    .filter(
+      (item): item is { id: string; title: string } => item.title !== undefined,
+    )
 
   return (
     <Card className="space-y-4" aria-live="polite">

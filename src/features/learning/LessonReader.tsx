@@ -12,6 +12,7 @@ import { bundledFlashcardsForLesson } from '@/content/flashcards'
 import * as lessonRepo from '@/database/repositories/lessonRepository'
 import { addNewItems } from '@/database/repositories/reviewRepository'
 import { useToday } from '@/hooks/useToday'
+import { inBackground } from '@/lib/background'
 import { CompletionPanel } from './CompletionPanel'
 import { Glossary } from './Glossary'
 import { useLessonProgress } from './hooks'
@@ -28,13 +29,15 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
   // Opening a lesson records it as in progress and adds its glossary flashcards to
   // the review queue. Both are idempotent and never reset existing progress.
   useEffect(() => {
-    void lessonRepo.startLesson(lesson.id)
-    void addNewItems(
-      bundledFlashcardsForLesson(lesson.id).map((card) => ({
-        itemType: 'flashcard' as const,
-        itemId: card.id,
-      })),
-      today,
+    inBackground(lessonRepo.startLesson(lesson.id))
+    inBackground(
+      addNewItems(
+        bundledFlashcardsForLesson(lesson.id).map((card) => ({
+          itemType: 'flashcard' as const,
+          itemId: card.id,
+        })),
+        today,
+      ),
     )
   }, [lesson.id, today])
 

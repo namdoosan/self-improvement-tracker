@@ -70,14 +70,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Reasoning exercises and case analysis reviewed against a transparent rubric.',
     icon: Scale,
-    planned: {
-      phase: 4,
-      scope: [
-        'Case exercises and argument practice',
-        'Written responses reviewed against a visible 1–4 rubric',
-        'Self-review with editorially written model responses (no automated grading)',
-      ],
-    },
   },
   {
     id: 'english',
@@ -87,14 +79,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Progressive English practice informed by CEFR stages A2 to C1, with Indonesian glossary support.',
     icon: Languages,
-    planned: {
-      phase: 4,
-      scope: [
-        'A placement assessment that gives an estimated starting point (not a certification)',
-        'Grammar, vocabulary, reading, speaking-prompt, and writing practice',
-        'Indonesian glossary notes where available',
-      ],
-    },
   },
   {
     id: 'memory',

@@ -50,6 +50,10 @@ async function patch(
   })
 }
 
+export function saveChecklist(lessonId: string, checklist: string[]) {
+  return patch(lessonId, { checklist })
+}
+
 export function savePromptResponse(lessonId: string, response: string) {
   return patch(lessonId, { promptResponse: response.trim() || undefined })
 }

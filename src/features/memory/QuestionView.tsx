@@ -11,6 +11,8 @@ interface QuestionViewProps {
   onChange?: (answer: QuizAnswer) => void
   /** After submission: inputs lock, and correctness, feedback, and explanations appear. */
   reviewed?: boolean
+  /** Hide the "not sure" toggle where answers are not scheduled (placement). */
+  hideUnsure?: boolean
 }
 
 const optionClass =
@@ -22,6 +24,7 @@ export function QuestionView({
   answer,
   onChange,
   reviewed = false,
+  hideUnsure = false,
 }: QuestionViewProps) {
   const name = `q-${question.id}`
   const correct = reviewed && isCorrect(question, answer)
@@ -150,7 +153,7 @@ export function QuestionView({
         })}
       </div>
 
-      {!reviewed && onChange && (
+      {!reviewed && !hideUnsure && onChange && (
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"

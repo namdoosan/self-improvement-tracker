@@ -145,3 +145,108 @@ export interface TechRoadmapWeek {
   practicalOutput: string
   lessonIds: string[]
 }
+
+// ── Critical Thinking Lab ────────────────────────────────────────────────────
+
+export interface RubricDimension {
+  id: string
+  label: string
+  question: string
+  /** Descriptors for scores 1–4. */
+  descriptors: [string, string, string, string]
+}
+
+export interface Rubric {
+  id: string
+  title: string
+  dimensions: RubricDimension[]
+}
+
+/** An open-ended reasoning exercise, reviewed by the learner against a rubric. */
+export interface ReasoningExercise {
+  id: string
+  version: number
+  title: string
+  skill: string
+  summary: string
+  estimatedMinutes: number
+  /** Markdown. Scenarios are fictional unless references say otherwise. */
+  context: string
+  prompt: string
+  guidance: string[]
+  /** Editorially written example answer, shown only after the learner submits. */
+  modelResponse: string
+  rubricId: string
+  relatedLessonId?: string
+}
+
+// ── English Lab ──────────────────────────────────────────────────────────────
+
+export type CefrLevel = 'A2' | 'B1' | 'B2' | 'C1'
+export type EnglishSkill =
+  'grammar' | 'vocabulary' | 'reading' | 'speaking' | 'writing'
+
+export interface VocabularyItem {
+  term: string
+  definition: string
+  example: string
+  indonesianNote?: string
+}
+
+interface EnglishActivityBase {
+  id: string
+  version: number
+  title: string
+  level: CefrLevel
+  summary: string
+  estimatedMinutes: number
+  relatedLessonId?: string
+}
+
+export type EnglishActivity =
+  | (EnglishActivityBase & {
+      skill: 'grammar'
+      explanation: string
+      quizIds: string[]
+    })
+  | (EnglishActivityBase & {
+      skill: 'vocabulary'
+      items: VocabularyItem[]
+      quizIds: string[]
+    })
+  | (EnglishActivityBase & {
+      skill: 'reading'
+      passageTitle: string
+      passage: string
+      glossary?: GlossaryTerm[]
+      quizIds: string[]
+    })
+  | (EnglishActivityBase & {
+      skill: 'speaking'
+      prompt: string
+      planningSeconds: number
+      speakingSeconds: number
+      tips: string[]
+      checklist: string[]
+    })
+  | (EnglishActivityBase & {
+      skill: 'writing'
+      prompt: string
+      minWords: number
+      maxWords: number
+      tips: string[]
+      checklist: string[]
+    })
+
+export interface PlacementItem {
+  level: CefrLevel
+  skill: 'grammar' | 'vocabulary' | 'reading' | 'use'
+  question: Extract<QuizQuestion, { type: 'single-select' }>
+}
+
+export interface PlacementTest {
+  id: string
+  version: number
+  passage: { title: string; text: string }
+  items: PlacementItem[]
+}

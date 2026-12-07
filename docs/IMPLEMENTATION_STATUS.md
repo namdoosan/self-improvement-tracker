@@ -8,10 +8,38 @@ Last updated: 2026-12-07
 | 1     | Database and routine               | Done        |
 | 2     | Content and lessons                | Done        |
 | 3     | Quizzes and memory                 | Done        |
-| 4     | Critical thinking and English      | Not started |
+| 4     | Critical thinking and English      | Done        |
 | 5     | Journal, focus, and vault          | Not started |
 | 6     | Gamification and analytics         | Not started |
 | 7     | PWA, backup, and release quality   | Not started |
+
+## Phase 4 — Critical thinking and English
+
+- [x] Visible five-dimension rubric (PRD §7.5) with 1–4 descriptors
+- [x] Four original, clearly fictional case exercises (assumptions, evidence, correlation versus
+      causation, argument structure and steelmanning), each with an editorial model response
+- [x] Exercise flow: write (draft saved as you type) → self-review on every dimension → the model
+      response is revealed only after saving; focus areas from the lowest scores; previous
+      responses with delete. The UI states that there is no automated or AI grading
+- [x] English placement: 22 items across A2–C1 (grammar, vocabulary, reading passage, practical
+      use); estimate = highest stage reached with ≥60% without gaps; presented as provisional and
+      not a certificate; per-stage results; retake after 28 days; manual stage change at any time
+- [x] CEFR-informed stages visible with the current stage; the stage changes only through
+      assessment or the learner's choice, never through elapsed days
+- [x] Content model and starter activities for grammar (B1), vocabulary (B1, cards with
+      Indonesian notes join the review queue), reading (B1, with glossary), speaking (B1,
+      timestamp-based plan/speak timer, self-review checklist), writing (B2 argument linked to the
+      AI-literacy theme, word count, checklist)
+- [x] English activity questions join the question bank, so they appear in daily assessments
+- [x] Schema v4: `reasoningResponses`, `englishAssessments`; current stage in `settings`
+
+**Verification:** `npm run check` clean, 138 tests (placement estimate edge cases, rubric
+totals, word count, draft persistence, placement → stage → manual change, checklist, timer).
+Browser: lab, self-review, model response, English Lab, timer counting from timestamps, mobile.
+
+**Not included:** listening activities. The PRD allows transcript-based alternatives, but none is
+authored yet, so none is shown rather than presenting text as audio. Audio recording for speaking
+is out of MVP scope (PRD §8.3).
 
 ## Phase 3 — Quizzes and memory
 

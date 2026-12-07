@@ -121,6 +121,8 @@ export interface LessonProgress {
   lastReviewedAt?: string
   /** The learner's answer to the critical-thinking prompt or review reflection. */
   promptResponse?: string
+  /** English speaking/writing activities: self-review checklist items ticked. */
+  checklist?: string[]
   /** Review activities: how well each covered lesson was recalled, and what was written. */
   recallRatings?: Record<string, RecallRating>
   recallNotes?: Record<string, string>
@@ -184,5 +186,36 @@ export interface Flashcard {
   lessonId?: string
   tags: string[]
   createdAt: string
+  updatedAt: string
+}
+
+/** A written answer to a Critical Thinking Lab exercise with the learner's own rubric scores. */
+export interface ReasoningResponse {
+  id: string
+  exerciseId: string
+  response: string
+  /** Self-review on the rubric (1–4 per dimension); there is no automated grading. */
+  selfScores: Record<string, 1 | 2 | 3 | 4>
+  reflection?: string
+  localDate: LocalDateKey
+  submittedAt: string
+}
+
+export interface EnglishAssessment {
+  id: string
+  testId: string
+  answers: Record<string, { value?: string | string[] | boolean }>
+  estimatedLevel: 'A2' | 'B1' | 'B2' | 'C1'
+  belowA2: boolean
+  byLevel: Record<string, { correct: number; total: number }>
+  bySkill: Record<string, { correct: number; total: number }>
+  localDate: LocalDateKey
+  completedAt: string
+}
+
+/** Current English stage, from a placement result or the learner's own choice. */
+export interface EnglishLevelSetting {
+  level: 'A2' | 'B1' | 'B2' | 'C1'
+  source: 'placement' | 'manual'
   updatedAt: string
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getLesson } from '@/content'
+import { getActivityTitle } from '@/content'
 import { EmptyState, LoadingState } from '@/components/shared/StateMessages'
 import { Button } from '@/components/ui/button'
 import { formatLocalDate } from '@/lib/date'
@@ -59,7 +59,7 @@ export function QuizHistory() {
                 <td className="px-4 py-3">
                   {attempt.kind === 'daily'
                     ? 'Daily assessment'
-                    : `Lesson quiz: ${getLesson(attempt.lessonId ?? '')?.title ?? attempt.lessonId}`}
+                    : `Quiz: ${getActivityTitle(attempt.lessonId ?? '') ?? attempt.lessonId}`}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap tabular-nums">
                   {attempt.score} / {attempt.maxScore}

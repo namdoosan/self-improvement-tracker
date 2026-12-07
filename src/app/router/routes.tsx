@@ -21,6 +21,47 @@ const plannedRoutes: RouteObject[] = primaryModules
 const routine = () => import('@/features/routine')
 const learning = () => import('@/features/learning')
 const memory = () => import('@/features/memory')
+const criticalThinking = () => import('@/features/critical-thinking')
+const english = () => import('@/features/english')
+
+const labRoutes: RouteObject[] = [
+  {
+    path: 'critical-thinking',
+    children: [
+      {
+        index: true,
+        lazy: async () => ({
+          Component: (await criticalThinking()).CriticalThinkingLab,
+        }),
+      },
+      {
+        path: ':exerciseId',
+        lazy: async () => ({
+          Component: (await criticalThinking()).ExercisePage,
+        }),
+      },
+    ],
+  },
+  {
+    path: 'english',
+    children: [
+      {
+        index: true,
+        lazy: async () => ({ Component: (await english()).EnglishLab }),
+      },
+      {
+        path: 'placement',
+        lazy: async () => ({ Component: (await english()).PlacementPage }),
+      },
+      {
+        path: ':activityId',
+        lazy: async () => ({
+          Component: (await english()).EnglishActivityPage,
+        }),
+      },
+    ],
+  },
+]
 
 export const routes: RouteObject[] = [
   {
@@ -136,6 +177,7 @@ export const routes: RouteObject[] = [
               },
             ],
           },
+          ...labRoutes,
           ...plannedRoutes,
           { path: 'settings', element: <SettingsPage /> },
           { path: 'more', element: <MorePage /> },

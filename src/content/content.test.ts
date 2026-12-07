@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { authoredActivityIds, isAuthored } from './availability'
 import { curriculumDays } from './curriculum/days'
-import { lessons, questionBank, reviewActivities } from './index'
+import { reasoningRubric } from './critical-thinking/rubric'
+import { placementTest } from './english/placement'
+import {
+  englishActivities,
+  lessons,
+  questionBank,
+  reasoningExercises,
+  reviewActivities,
+} from './index'
 import { techRoadmap } from './tech/roadmap'
 import type { LearningTrack } from './types'
 import { validateContent } from './validate'
@@ -16,6 +24,10 @@ describe('bundled content', () => {
         days: curriculumDays,
         roadmap: techRoadmap,
         authoredIds: authoredActivityIds,
+        english: englishActivities,
+        exercises: reasoningExercises,
+        rubrics: [reasoningRubric],
+        placement: placementTest,
       }),
     ).toEqual([])
   })
@@ -84,5 +96,35 @@ describe('bundled content', () => {
     expect(errors.join('\n')).toMatch(/unknown quiz missing-question/)
     expect(errors.join('\n')).toMatch(/3\+ key takeaways/)
     expect(errors.join('\n')).toMatch(/expected 90/)
+  })
+
+  it('supports every English practice type', () => {
+    for (const skill of [
+      'grammar',
+      'vocabulary',
+      'reading',
+      'speaking',
+      'writing',
+    ])
+      expect(
+        englishActivities.some((a) => a.skill === skill),
+        skill,
+      ).toBe(true)
+  })
+
+  it('keeps placement answers correct after shuffling their positions', () => {
+    const byId = new Map(
+      placementTest.items.map((i) => [i.question.id, i.question]),
+    )
+    const answer = (id: string) => {
+      const q = byId.get(id)!
+      return q.options.find((o) => o.id === q.correctOptionId)!.text
+    }
+    expect(answer('placement-g1')).toBe('goes')
+    expect(answer('placement-g7')).toBe('had known')
+    expect(answer('placement-r4')).toMatch(/^Cautiously positive/)
+    expect(
+      new Set(placementTest.items.map((i) => i.question.correctOptionId)).size,
+    ).toBeGreaterThan(2)
   })
 })

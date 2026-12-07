@@ -2,11 +2,13 @@ import Dexie, { type EntityTable } from 'dexie'
 import type {
   AppMetaRecord,
   DayModeRecord,
+  EnglishAssessment,
   HabitDefinition,
   HabitLog,
   Flashcard,
   LessonProgress,
   QuizAttempt,
+  ReasoningResponse,
   ReviewEvent,
   ReviewSchedule,
   RoutineLog,
@@ -37,6 +39,8 @@ export class ClariscaDatabase extends Dexie {
   declare reviewSchedules: EntityTable<ReviewSchedule, 'id'>
   declare reviewEvents: EntityTable<ReviewEvent, 'id'>
   declare flashcards: EntityTable<Flashcard, 'id'>
+  declare reasoningResponses: EntityTable<ReasoningResponse, 'id'>
+  declare englishAssessments: EntityTable<EnglishAssessment, 'id'>
 
   constructor(name = DATABASE_NAME) {
     super(name)
@@ -64,6 +68,12 @@ export class ClariscaDatabase extends Dexie {
       reviewSchedules: 'id, dueAt, itemType',
       reviewEvents: 'id, localDate, itemType, reviewedAt',
       flashcards: 'id, lessonId, createdAt',
+    })
+
+    // v4 — Phase 4: critical-thinking responses and English placement results.
+    this.version(4).stores({
+      reasoningResponses: 'id, exerciseId, localDate, submittedAt',
+      englishAssessments: 'id, localDate, completedAt',
     })
   }
 }

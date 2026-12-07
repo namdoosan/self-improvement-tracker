@@ -1,9 +1,14 @@
 import { parseBlocks } from '@/lib/markdown'
 import type {
+  CefrLevel,
   CurriculumDay,
+  EnglishActivity,
   Lesson,
+  PlacementTest,
   QuizQuestion,
+  ReasoningExercise,
   ReviewActivity,
+  Rubric,
   TechRoadmapWeek,
 } from './types'
 
@@ -14,14 +19,21 @@ interface ContentPack {
   days: CurriculumDay[]
   roadmap: TechRoadmapWeek[]
   authoredIds: ReadonlySet<string>
+  english?: EnglishActivity[]
+  exercises?: ReasoningExercise[]
+  rubrics?: Rubric[]
+  placement?: PlacementTest
 }
 
 /** Returns a list of problems; an empty list means the bundled content is consistent. */
 export function validateContent(pack: ContentPack): string[] {
   const errors: string[] = []
   const fail = (message: string) => errors.push(message)
+  const english = pack.english ?? []
   const lessonIds = new Set(pack.lessons.map((l) => l.id))
   const reviewIds = new Set(pack.reviews.map((r) => r.id))
+  // Lessons and English activities can both own quiz questions.
+  const questionOwners = new Set([...lessonIds, ...english.map((a) => a.id)])
   const questionIds = new Set<string>()
 
   const markdown = (where: string, source: string) => {
@@ -38,7 +50,7 @@ export function validateContent(pack: ContentPack): string[] {
   for (const q of pack.questions) {
     if (questionIds.has(q.id)) fail(`Duplicate question ID ${q.id}`)
     questionIds.add(q.id)
-    if (!lessonIds.has(q.lessonId))
+    if (!questionOwners.has(q.lessonId))
       fail(`${q.id}: unknown lesson ${q.lessonId}`)
     if (!q.explanation.trim()) fail(`${q.id}: missing explanation`)
     if (q.type === 'true-false') continue
@@ -134,6 +146,72 @@ export function validateContent(pack: ContentPack): string[] {
     for (const id of week.lessonIds)
       if (!lessonIds.has(id))
         fail(`Tech week ${week.week}: unknown lesson ${id}`)
+  }
+  // English activities
+  if (new Set(english.map((a) => a.id)).size !== english.length)
+    fail('Duplicate English activity IDs')
+  for (const activity of english) {
+    const where = `English ${activity.id}`
+    if (activity.relatedLessonId && !lessonIds.has(activity.relatedLessonId))
+      fail(`${where}: unknown related lesson ${activity.relatedLessonId}`)
+    if (
+      activity.skill === 'grammar' ||
+      activity.skill === 'vocabulary' ||
+      activity.skill === 'reading'
+    ) {
+      for (const id of activity.quizIds)
+        if (!questionIds.has(id)) fail(`${where}: unknown quiz ${id}`)
+    }
+    if (activity.skill === 'grammar')
+      markdown(`${where} explanation`, activity.explanation)
+    if (activity.skill === 'reading')
+      markdown(`${where} passage`, activity.passage)
+    if (activity.skill === 'vocabulary' && activity.items.length < 5)
+      fail(`${where}: needs 5+ items`)
+    if (activity.skill === 'speaking' || activity.skill === 'writing') {
+      if (activity.checklist.length < 3)
+        fail(`${where}: needs a 3+ item self-review checklist`)
+      markdown(`${where} prompt`, activity.prompt)
+    }
+    if (activity.skill === 'writing' && activity.minWords >= activity.maxWords)
+      fail(`${where}: invalid word range`)
+  }
+
+  // Critical-thinking exercises
+  const rubricIds = new Set((pack.rubrics ?? []).map((r) => r.id))
+  for (const rubric of pack.rubrics ?? []) {
+    if (
+      rubric.dimensions.some((d) => d.descriptors.some((text) => !text.trim()))
+    )
+      fail(`Rubric ${rubric.id}: empty descriptor`)
+  }
+  const exercises = pack.exercises ?? []
+  if (new Set(exercises.map((e) => e.id)).size !== exercises.length)
+    fail('Duplicate exercise IDs')
+  for (const exercise of exercises) {
+    const where = `Exercise ${exercise.id}`
+    if (!rubricIds.has(exercise.rubricId))
+      fail(`${where}: unknown rubric ${exercise.rubricId}`)
+    if (exercise.relatedLessonId && !lessonIds.has(exercise.relatedLessonId))
+      fail(`${where}: unknown related lesson ${exercise.relatedLessonId}`)
+    markdown(`${where} context`, exercise.context)
+    markdown(`${where} model response`, exercise.modelResponse)
+  }
+
+  // Placement test: enough items per stage, one valid answer each
+  if (pack.placement) {
+    const levels: CefrLevel[] = ['A2', 'B1', 'B2', 'C1']
+    for (const level of levels) {
+      const count = pack.placement.items.filter((i) => i.level === level).length
+      if (count < 3) fail(`Placement: only ${count} ${level} items`)
+    }
+    const ids = pack.placement.items.map((i) => i.question.id)
+    if (new Set(ids).size !== ids.length) fail('Placement: duplicate item IDs')
+    for (const { question } of pack.placement.items) {
+      if (!question.options.some((o) => o.id === question.correctOptionId))
+        fail(`${question.id}: correct option missing`)
+    }
+    markdown('Placement passage', pack.placement.passage.text)
   }
   return errors
 }

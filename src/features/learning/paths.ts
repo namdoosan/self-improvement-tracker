@@ -9,6 +9,8 @@ import { techRoadmap } from '@/content/tech/roadmap'
 const techLessonIds = new Set(techRoadmap.flatMap((week) => week.lessonIds))
 
 export function activityPath(activityId: string): string {
+  // English activity IDs use the `en-` prefix (src/content/english/activities.ts).
+  if (activityId.startsWith('en-')) return `/english/${activityId}`
   return techLessonIds.has(activityId)
     ? `/tech/${activityId}`
     : `/knowledge/${activityId}`

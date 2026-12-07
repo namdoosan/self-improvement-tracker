@@ -10,6 +10,7 @@ import { inputClass } from '@/components/ui/field-props'
 import * as lessonRepo from '@/database/repositories/lessonRepository'
 import type { LessonProgress, RecallRating } from '@/database/schema'
 import { useAction } from '@/hooks/useAction'
+import { inBackground } from '@/lib/background'
 import { useToday } from '@/hooks/useToday'
 import { cn } from '@/lib/utils'
 import { CompletionPanel } from './CompletionPanel'
@@ -25,7 +26,7 @@ export function ReviewSession({ review }: { review: ReviewActivity }) {
   })
 
   useEffect(() => {
-    void lessonRepo.startLesson(review.id)
+    inBackground(lessonRepo.startLesson(review.id))
   }, [review.id])
 
   if (progress === undefined) return <LoadingState />
