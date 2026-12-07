@@ -19,6 +19,7 @@ const plannedRoutes: RouteObject[] = primaryModules
   }))
 
 const routine = () => import('@/features/routine')
+const learning = () => import('@/features/learning')
 
 export const routes: RouteObject[] = [
   {
@@ -56,6 +57,40 @@ export const routes: RouteObject[] = [
                 path: 'workouts',
                 lazy: async () => ({
                   Component: (await routine()).WorkoutsView,
+                }),
+              },
+            ],
+          },
+          {
+            path: 'knowledge',
+            children: [
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await learning()).KnowledgeAcademyPage,
+                }),
+              },
+              {
+                path: ':lessonId',
+                lazy: async () => ({
+                  Component: (await learning()).LessonPage,
+                }),
+              },
+            ],
+          },
+          {
+            path: 'tech',
+            children: [
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await learning()).TechAcademyPage,
+                }),
+              },
+              {
+                path: ':lessonId',
+                lazy: async () => ({
+                  Component: (await learning()).LessonPage,
                 }),
               },
             ],

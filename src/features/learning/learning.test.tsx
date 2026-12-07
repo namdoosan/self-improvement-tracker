@@ -1,0 +1,164 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { db } from '@/database/db'
+import { renderApp } from '@/test/render'
+
+describe('Knowledge Academy', () => {
+  it('starts the journey and recommends Day 1, with planned days labelled', async () => {
+    const { user } = renderApp('/knowledge')
+    await user.click(await screen.findByRole('button', { name: 'Start' }))
+
+    expect(await screen.findByText(/Today · Day 1 of 90/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /Open today’s lesson/ }),
+    ).toHaveAttribute('href', '/knowledge/ct-facts-assumptions-inferences')
+    const day8 = screen.getByText('Day 8').closest('li')!
+    expect(within(day8).getByText('Planned')).toBeInTheDocument()
+    expect(within(day8).queryByRole('link')).not.toBeInTheDocument()
+  })
+})
+
+describe('Lesson reader', () => {
+  it('renders every lesson part and saves progress, response, and completion', async () => {
+    const first = renderApp('/knowledge/ct-facts-assumptions-inferences')
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Facts, interpretations, assumptions, and inferences',
+      }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /What you will be able to do/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Finding hidden assumptions' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /Case study/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Key takeaways' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Asumsi \/ anggapan dasar/)).toHaveAttribute(
+      'lang',
+      'id',
+    )
+    expect(screen.getByRole('link', { name: /Open source/ })).toHaveAttribute(
+      'rel',
+      'noopener noreferrer',
+    )
+
+    await waitFor(async () =>
+      expect(
+        await db.lessonProgress.get('ct-facts-assumptions-inferences'),
+      ).toMatchObject({ status: 'in-progress' }),
+    )
+
+    await first.user.type(
+      await screen.findByLabelText(/Your response/),
+      'Facts: no reply since 10:00.',
+    )
+    await first.user.click(
+      screen.getByRole('button', { name: 'Save response' }),
+    )
+    expect(await screen.findByText('Saved on this device.')).toBeInTheDocument()
+
+    await first.user.click(
+      screen.getByRole('radio', { name: 'Somewhat confident' }),
+    )
+    await first.user.click(
+      screen.getByRole('button', { name: 'Mark as complete' }),
+    )
+    expect(
+      await screen.findByRole('heading', { name: 'Completed' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Next: Day 2/ })).toHaveAttribute(
+      'href',
+      '/knowledge/neuro-brain-neurons-learning',
+    )
+
+    first.unmount()
+    renderApp('/knowledge/ct-facts-assumptions-inferences')
+    expect(
+      await screen.findByRole('heading', { name: 'Completed' }),
+    ).toBeInTheDocument()
+    expect(await screen.findByLabelText(/Your response/)).toHaveValue(
+      'Facts: no reply since 10:00.',
+    )
+    expect(
+      screen.getByRole('radio', { name: 'Somewhat confident' }),
+    ).toBeChecked()
+  })
+
+  it('labels a planned day instead of showing filler', async () => {
+    renderApp('/knowledge/planned-day-08')
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Building an argument/,
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/has not been written yet/)).toBeInTheDocument()
+  })
+
+  it('shows not found for unknown lesson IDs', async () => {
+    renderApp('/knowledge/does-not-exist')
+    expect(
+      await screen.findByRole('heading', { name: 'Page not found' }),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('Weekly review', () => {
+  it('requires recall ratings for every lesson before completion', async () => {
+    const { user } = renderApp('/knowledge/review-week-01')
+    const complete = await screen.findByRole('button', {
+      name: 'Mark as complete',
+    })
+    expect(complete).toBeDisabled()
+    expect(screen.getByText(/0 of 6 rated/)).toBeInTheDocument()
+
+    const checks = screen.getAllByRole('button', {
+      name: 'Check against key takeaways',
+    })
+    for (let i = 0; i < checks.length; i++) {
+      await user.click(
+        screen.getAllByRole('button', {
+          name: 'Check against key takeaways',
+        })[0],
+      )
+      await user.click(screen.getAllByRole('radio', { name: 'Partly' })[i])
+    }
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Mark as complete' }),
+      ).toBeEnabled(),
+    )
+    await user.click(screen.getByRole('button', { name: 'Mark as complete' }))
+    expect(
+      await screen.findByRole('heading', { name: 'Completed' }),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('Tech Academy', () => {
+  it('links the available week 1 lesson and labels later weeks as planned', async () => {
+    renderApp('/tech')
+    expect(
+      await screen.findByRole('link', {
+        name: /JavaScript scope and closures/,
+      }),
+    ).toHaveAttribute('href', '/tech/tech-js-scope-closures')
+    expect(screen.getAllByText('Planned')).toHaveLength(11)
+  })
+
+  it('opens a tech lesson with its practical task', async () => {
+    renderApp('/tech/tech-js-scope-closures')
+    expect(
+      await screen.findByRole('heading', { name: 'Practical task' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Expected outcome (open after you try)'),
+    ).toBeInTheDocument()
+  })
+})

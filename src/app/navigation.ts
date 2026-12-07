@@ -52,14 +52,6 @@ export const primaryModules: AppModule[] = [
     description:
       'A front-end career path through JavaScript, TypeScript, React, testing, performance, and architecture.',
     icon: CodeXml,
-    planned: {
-      phase: 2,
-      scope: [
-        'A 12-week roadmap from JavaScript fundamentals to front-end system design',
-        'Lessons with code examples, practical tasks, and official documentation references',
-        'Lesson progress saved on this device',
-      ],
-    },
   },
   {
     id: 'knowledge',
@@ -69,14 +61,6 @@ export const primaryModules: AppModule[] = [
     description:
       'The 90-day evening curriculum across thinking, psychology, history, economics, English, and science.',
     icon: Library,
-    planned: {
-      phase: 2,
-      scope: [
-        'The full 90-day curriculum map, starting from a date you choose',
-        'A fully written first week and a starter lesson for every track',
-        'Planned lessons clearly marked until they are written',
-      ],
-    },
   },
   {
     id: 'critical-thinking',

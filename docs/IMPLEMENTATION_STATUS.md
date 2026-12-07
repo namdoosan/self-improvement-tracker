@@ -6,12 +6,50 @@ Last updated: 2026-12-07
 | ----- | ---------------------------------- | ----------- |
 | 0     | Foundation: tooling, shell, routes | Done        |
 | 1     | Database and routine               | Done        |
-| 2     | Content and lessons                | Not started |
+| 2     | Content and lessons                | Done        |
 | 3     | Quizzes and memory                 | Not started |
 | 4     | Critical thinking and English      | Not started |
 | 5     | Journal, focus, and vault          | Not started |
 | 6     | Gamification and analytics         | Not started |
 | 7     | PWA, backup, and release quality   | Not started |
+
+## Phase 2 — Content and lessons
+
+- [x] Typed content model (`src/content/types.ts`): lessons, sections, examples, case studies,
+      practical tasks, critical-thinking prompts, references, glossary with Indonesian notes, quiz
+      questions (single-select, multi-select, true/false), weekly review activities, curriculum
+      days, tech roadmap
+- [x] Content validation (`src/content/validate.ts`) run as a test: unique IDs, every lesson has
+      objectives, 2+ sections, an example or case, takeaways, 2+ references, a prompt, valid quiz
+      references; 90 contiguous curriculum days; authored IDs resolve; https-only source links
+- [x] Full 90-day map from PRD §6.4 with stable IDs; planned days use `planned-day-NN` /
+      `review-week-NN` and are labelled **Planned**, never shown as lessons
+- [x] Authored and self-reviewed content: the complete first week (Days 1–6 lessons and the Day 7
+      retrieval review) plus starter lessons for psychology (Day 9) and Tech Academy Week 1;
+      every major track has at least one lesson; 46 quiz questions in total
+- [x] Safe markdown subset renderer (no raw HTML), with tables and keyboard-scrollable code blocks
+- [x] Knowledge Academy: choose/change start date, today's activity, 90-day map grouped by phase
+      with dates and status (Available / In progress / Completed / Planned, as text + icon)
+- [x] Tech Academy: 12-week roadmap; Week 1 lesson available, later weeks planned
+- [x] Lesson reader: objectives, sections, examples, case study, practical task with hidden
+      expected outcome, private prompt response, takeaways, glossary (`lang="id"` notes),
+      references, confidence, completion, next activity
+- [x] Weekly review: write recall before revealing takeaways, rate recall per lesson, reflection
+- [x] Schema v2 adds `lessonProgress`; migration from v1 tested with real data
+- [x] Dashboard "What should I learn today?" uses the real start date and progress
+
+**Verification:** `npm run check` clean, 93 tests. All runnable JavaScript examples in the tech
+lesson were executed and their output matches the comments. In Edge: started the journey,
+completed lesson flow, and opened another lesson with the network disabled (content is bundled
+in the route chunk); desktop and mobile checked.
+
+**Content review note:** lessons were written and checked against the cited sources by the
+implementing agent (Claude). References were limited to sources whose existence and details are
+well established; DOIs were omitted rather than risk an incorrect one. A human subject-matter
+review is still recommended before relying on the content.
+
+**Deferred:** quiz rendering and scheduling (Phase 3); offline launch of a closed app (Phase 7
+service worker).
 
 ## Phase 1 — Database and routine
 

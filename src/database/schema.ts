@@ -105,3 +105,24 @@ export interface WorkoutLog {
   createdAt: string
   updatedAt: string
 }
+
+export type LessonStatus = 'in-progress' | 'completed'
+export type Confidence = 'low' | 'medium' | 'high'
+export type RecallRating = 'not-yet' | 'partly' | 'well'
+
+/** Progress on a lesson or review activity, keyed by its stable content ID. */
+export interface LessonProgress {
+  /** Lesson or review-activity ID from the content pack. */
+  lessonId: string
+  status: LessonStatus
+  startedAt: string
+  completedAt?: string
+  confidence?: Confidence
+  lastReviewedAt?: string
+  /** The learner's answer to the critical-thinking prompt or review reflection. */
+  promptResponse?: string
+  /** Review activities: how well each covered lesson was recalled, and what was written. */
+  recallRatings?: Record<string, RecallRating>
+  recallNotes?: Record<string, string>
+  updatedAt: string
+}

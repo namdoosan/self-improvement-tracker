@@ -4,6 +4,7 @@ import type {
   DayModeRecord,
   HabitDefinition,
   HabitLog,
+  LessonProgress,
   RoutineLog,
   RoutineTemplate,
   SettingRecord,
@@ -27,6 +28,7 @@ export class ClariscaDatabase extends Dexie {
   declare habitDefinitions: EntityTable<HabitDefinition, 'id'>
   declare habitLogs: EntityTable<HabitLog, 'id'>
   declare workoutLogs: EntityTable<WorkoutLog, 'id'>
+  declare lessonProgress: EntityTable<LessonProgress, 'lessonId'>
 
   constructor(name = DATABASE_NAME) {
     super(name)
@@ -41,6 +43,11 @@ export class ClariscaDatabase extends Dexie {
       habitDefinitions: 'id, sortOrder',
       habitLogs: 'id, localDate, habitId',
       workoutLogs: 'id, localDate, createdAt',
+    })
+
+    // v2 — Phase 2: lesson and review progress. Adds a table; existing data is untouched.
+    this.version(2).stores({
+      lessonProgress: 'lessonId, status, completedAt',
     })
   }
 }
