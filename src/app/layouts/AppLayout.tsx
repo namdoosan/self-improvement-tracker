@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { PAGE_TITLE_ID } from '@/components/shared/PageHeader'
+import { useAchievementSync } from '@/features/progress/useAchievementSync'
 import { AppHeader } from './AppHeader'
 import { BottomNav } from './BottomNav'
 import { Sidebar } from './Sidebar'
@@ -10,6 +11,7 @@ const MAIN_ID = 'main-content'
 export function AppLayout() {
   const [sidebarExpanded, setSidebarExpanded] = useState(false)
   const { pathname } = useLocation()
+  useAchievementSync()
   // Only a change of module moves focus; switching tabs within a module keeps it on the tab.
   const section = pathname.split('/')[1]
   const previousSection = useRef(section)

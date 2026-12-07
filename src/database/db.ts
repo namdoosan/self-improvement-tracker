@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type {
+  AchievementUnlock,
   AppMetaRecord,
   DayModeRecord,
   DistractionLog,
@@ -20,6 +21,7 @@ import type {
   SavedNote,
   SettingRecord,
   WorkoutLog,
+  XpTransaction,
 } from './schema'
 
 export const DATABASE_NAME = 'clarisca'
@@ -51,6 +53,8 @@ export class ClariscaDatabase extends Dexie {
   declare focusSessions: EntityTable<FocusSession, 'id'>
   declare distractionLogs: EntityTable<DistractionLog, 'id'>
   declare savedNotes: EntityTable<SavedNote, 'id'>
+  declare xpTransactions: EntityTable<XpTransaction, 'id'>
+  declare achievementUnlocks: EntityTable<AchievementUnlock, 'achievementId'>
 
   constructor(name = DATABASE_NAME) {
     super(name)
@@ -93,6 +97,12 @@ export class ClariscaDatabase extends Dexie {
       focusSessions: 'id, localDate, startedAt',
       distractionLogs: 'id, localDate, occurredAt',
       savedNotes: 'id, kind, updatedAt, lessonId, *tags',
+    })
+
+    // v6 — Phase 6: XP history (unique event keys) and achievement unlocks.
+    this.version(6).stores({
+      xpTransactions: 'id, &eventKey, localDate, sourceType, createdAt',
+      achievementUnlocks: 'achievementId, unlockedAt',
     })
   }
 }

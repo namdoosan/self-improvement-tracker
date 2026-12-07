@@ -18,6 +18,7 @@ import * as reviewRepo from '@/database/repositories/reviewRepository'
 import type { ReviewSchedule } from '@/database/schema'
 import { useAction } from '@/hooks/useAction'
 import { useToday } from '@/hooks/useToday'
+import { inBackground } from '@/lib/background'
 import { formatLocalDate } from '@/lib/date'
 import { cn } from '@/lib/utils'
 import { isCorrect, type QuizAnswer } from '@/services/quiz/scoring'
@@ -52,6 +53,7 @@ export function ReviewQueue() {
         onFinish={(count) => {
           setSession(null)
           setFinished(count)
+          inBackground(reviewRepo.completeReviewSession(count, today))
         }}
       />
     )

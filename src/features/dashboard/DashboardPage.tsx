@@ -2,6 +2,7 @@ import { PageHeader } from '@/components/shared/PageHeader'
 import { TodayLessonCard } from './TodayLessonCard'
 import { TodayReviewCard } from './TodayReviewCard'
 import { TodayRoutineCard } from './TodayRoutineCard'
+import { WeekSummary } from './WeekSummary'
 
 export function DashboardPage() {
   return (
@@ -16,6 +17,7 @@ export function DashboardPage() {
         <TodayLessonCard />
         <TodayReviewCard />
       </section>
+      <WeekSummary />
     </>
   )
 }

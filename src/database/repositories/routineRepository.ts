@@ -1,7 +1,9 @@
 import type { LocalDateKey } from '@/lib/date'
 import { createId, nowIso } from '@/lib/id'
-import { routineLogId } from '@/services/routine/routine'
+import { xpEvents } from '@/services/gamification/xp'
+import { itemsForDate, routineLogId } from '@/services/routine/routine'
 import { db } from '../db'
+import { awardXp, revokeXp } from './xpRepository'
 import type {
   RoutineLog,
   RoutineMode,
@@ -75,22 +77,71 @@ export function listLogsBetween(
     .toArray()
 }
 
-/** Idempotent: one log per item per day, so repeated clicks update rather than duplicate. */
+const statusTables = () => [
+  db.routineLogs,
+  db.routineTemplates,
+  db.dayModes,
+  db.xpTransactions,
+]
+
+/**
+ * Minimum Mode bonus: awarded once for a day when that day is in Minimum Mode
+ * and every scheduled Minimum Mode item is completed; withdrawn if that stops
+ * being true. Must run inside a transaction over statusTables().
+ */
+async function syncMinimumBonus(localDate: LocalDateKey) {
+  const event = xpEvents.minimumMode(localDate)
+  const mode = (await db.dayModes.get(localDate))?.mode ?? 'full'
+  const items = itemsForDate(
+    await db.routineTemplates.toArray(),
+    localDate,
+    'minimum',
+  )
+  const logs = await db.routineLogs
+    .where('localDate')
+    .equals(localDate)
+    .toArray()
+  const done = new Set(
+    logs.filter((l) => l.status === 'completed').map((l) => l.routineId),
+  )
+  const complete =
+    mode === 'minimum' &&
+    items.length > 0 &&
+    items.every((item) => done.has(item.id))
+  if (complete) await awardXp(event)
+  else await revokeXp(event.eventKey)
+}
+
+/**
+ * Idempotent: one log per item per day, so repeated clicks update rather than
+ * duplicate. XP for a completed item is awarded once and withdrawn if the item
+ * is changed to skipped or rescheduled, so it cannot be farmed by toggling.
+ */
 export async function setRoutineStatus(
   routineId: string,
   localDate: LocalDateKey,
   status: RoutineStatus,
   rescheduledTo?: string,
 ) {
-  const now = nowIso()
-  await db.routineLogs.put({
-    id: routineLogId(localDate, routineId),
-    routineId,
-    localDate,
-    status,
-    rescheduledTo: status === 'rescheduled' ? rescheduledTo : undefined,
-    completedAt: status === 'completed' ? now : undefined,
-    updatedAt: now,
+  await db.transaction('rw', statusTables(), async () => {
+    const now = nowIso()
+    const existing = await db.routineLogs.get(
+      routineLogId(localDate, routineId),
+    )
+    await db.routineLogs.put({
+      id: routineLogId(localDate, routineId),
+      routineId,
+      localDate,
+      status,
+      rescheduledTo: status === 'rescheduled' ? rescheduledTo : undefined,
+      completedAt:
+        status === 'completed' ? (existing?.completedAt ?? now) : undefined,
+      updatedAt: now,
+    })
+    const event = xpEvents.routineItem(routineId, localDate)
+    if (status === 'completed') await awardXp(event)
+    else await revokeXp(event.eventKey)
+    await syncMinimumBonus(localDate)
   })
 }
 
@@ -98,7 +149,11 @@ export async function clearRoutineStatus(
   routineId: string,
   localDate: LocalDateKey,
 ) {
-  await db.routineLogs.delete(routineLogId(localDate, routineId))
+  await db.transaction('rw', statusTables(), async () => {
+    await db.routineLogs.delete(routineLogId(localDate, routineId))
+    await revokeXp(xpEvents.routineItem(routineId, localDate).eventKey)
+    await syncMinimumBonus(localDate)
+  })
 }
 
 export async function getDayMode(
@@ -115,5 +170,8 @@ export async function listDayModesBetween(
 }
 
 export async function setDayMode(localDate: LocalDateKey, mode: RoutineMode) {
-  await db.dayModes.put({ localDate, mode, updatedAt: nowIso() })
+  await db.transaction('rw', statusTables(), async () => {
+    await db.dayModes.put({ localDate, mode, updatedAt: nowIso() })
+    await syncMinimumBonus(localDate)
+  })
 }

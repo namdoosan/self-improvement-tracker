@@ -1,8 +1,10 @@
 import type { LocalDateKey } from '@/lib/date'
 import { createId, nowIso } from '@/lib/id'
+import { xpEvents } from '@/services/gamification/xp'
 import { db } from '../db'
 import type { ReasoningResponse } from '../schema'
 import { getSetting, setSetting } from './settingsRepository'
+import { awardXp } from './xpRepository'
 
 const draftKey = (exerciseId: string) => `reasoningDraft:${exerciseId}`
 
@@ -20,15 +22,22 @@ export async function saveResponse(
   today: LocalDateKey,
 ): Promise<string> {
   const id = createId()
-  await db.transaction('rw', db.reasoningResponses, db.settings, async () => {
-    await db.reasoningResponses.add({
-      ...fields,
-      id,
-      localDate: today,
-      submittedAt: nowIso(),
-    })
-    await db.settings.delete(draftKey(fields.exerciseId))
-  })
+  await db.transaction(
+    'rw',
+    db.reasoningResponses,
+    db.settings,
+    db.xpTransactions,
+    async () => {
+      await db.reasoningResponses.add({
+        ...fields,
+        id,
+        localDate: today,
+        submittedAt: nowIso(),
+      })
+      await db.settings.delete(draftKey(fields.exerciseId))
+      await awardXp(xpEvents.reasoning(fields.exerciseId, today))
+    },
+  )
   return id
 }
 

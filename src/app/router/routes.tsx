@@ -1,23 +1,13 @@
 import type { RouteObject } from 'react-router'
 import { AppLayout } from '@/app/layouts/AppLayout'
-import { primaryModules } from '@/app/navigation'
 import { MorePage } from '@/app/pages/MorePage'
 import { NotFoundPage } from '@/app/pages/NotFoundPage'
-import { ModulePlaceholder } from '@/components/shared/ModulePlaceholder'
 import { RouteError } from '@/components/shared/RouteError'
 import { LoadingState } from '@/components/shared/StateMessages'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { SettingsPage } from '@/features/settings/SettingsPage'
 
-// Modules not built yet render an honest placeholder. Built modules are
-// lazy-loaded: every child route of a module imports the same chunk.
-const plannedRoutes: RouteObject[] = primaryModules
-  .filter((module) => module.planned)
-  .map((module) => ({
-    path: module.path.slice(1),
-    element: <ModulePlaceholder module={module} />,
-  }))
-
+// Feature modules are lazy-loaded: every child route of a module imports the same chunk.
 const routine = () => import('@/features/routine')
 const learning = () => import('@/features/learning')
 const memory = () => import('@/features/memory')
@@ -25,6 +15,7 @@ const criticalThinking = () => import('@/features/critical-thinking')
 const english = () => import('@/features/english')
 const journal = () => import('@/features/journal')
 const vault = () => import('@/features/vault')
+const progress = () => import('@/features/progress')
 
 const personalRoutes: RouteObject[] = [
   {
@@ -52,6 +43,10 @@ const personalRoutes: RouteObject[] = [
   {
     path: 'vault',
     lazy: async () => ({ Component: (await vault()).VaultPage }),
+  },
+  {
+    path: 'progress',
+    lazy: async () => ({ Component: (await progress()).ProgressPage }),
   },
 ]
 
@@ -210,7 +205,6 @@ export const routes: RouteObject[] = [
           },
           ...labRoutes,
           ...personalRoutes,
-          ...plannedRoutes,
           { path: 'settings', element: <SettingsPage /> },
           { path: 'more', element: <MorePage /> },
           { path: '*', element: <NotFoundPage /> },

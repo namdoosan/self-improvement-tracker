@@ -57,7 +57,8 @@ describe('lesson recall scheduling', () => {
     expect((await db.reviewSchedules.get('lesson:low'))!.dueAt).toBe(
       '2026-12-08',
     )
-    expect(await db.reviewEvents.count()).toBe(2)
+    // Scheduling a finished lesson is not a recall, so analytics do not count it.
+    expect(await db.reviewEvents.count()).toBe(0)
   })
 
   it('does not schedule review activities themselves', async () => {

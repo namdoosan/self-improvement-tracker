@@ -287,3 +287,31 @@ export interface SavedNote {
   createdAt: string
   updatedAt: string
 }
+
+export type XpSource =
+  | 'lesson'
+  | 'quiz'
+  | 'review'
+  | 'routine'
+  | 'minimum-mode'
+  | 'reflection'
+  | 'reasoning'
+
+/**
+ * Auditable XP history. `eventKey` is unique: the same completion can never be
+ * rewarded twice, however often it is clicked, refreshed, or replayed.
+ */
+export interface XpTransaction {
+  id: string
+  eventKey: string
+  sourceType: XpSource
+  sourceId: string
+  amount: number
+  localDate: LocalDateKey
+  createdAt: string
+}
+
+export interface AchievementUnlock {
+  achievementId: string
+  unlockedAt: string
+}

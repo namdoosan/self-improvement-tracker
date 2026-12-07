@@ -21,8 +21,6 @@ export interface AppModule {
   shortLabel?: string
   description: string
   icon: LucideIcon
-  /** Set while the module is not built yet; drives the placeholder page. */
-  planned?: { phase: number; scope: string[] }
 }
 
 /** Primary navigation, in PRD §4.1 order. */
@@ -115,13 +113,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Descriptive trends built only from activity you have recorded.',
     icon: ChartLine,
-    planned: {
-      phase: 6,
-      scope: [
-        'Lessons by track, quiz accuracy, reviews, routines, workouts, and focus minutes',
-        'XP, levels, and achievements, which are never presented as intelligence measures',
-      ],
-    },
   },
 ]
 

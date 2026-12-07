@@ -10,8 +10,41 @@ Last updated: 2026-12-07
 | 3     | Quizzes and memory                 | Done        |
 | 4     | Critical thinking and English      | Done        |
 | 5     | Journal, focus, and vault          | Done        |
-| 6     | Gamification and analytics         | Not started |
+| 6     | Gamification and analytics         | Done        |
 | 7     | PWA, backup, and release quality   | Not started |
+
+## Phase 6 — Gamification and analytics
+
+- [x] XP rules from PRD §11.2 (lesson 20, quiz 15, review session 10, routine item 5, reflection
+      5, Minimum Mode bonus 15) plus 10 for a self-reviewed reasoning response; shown on the
+      Progress page
+- [x] Idempotency: every reward has a stable `eventKey` with a unique index; awards are written in
+      the same transaction as the progress they reward. Tested with simultaneous double clicks,
+      repeated submissions, and a direct duplicate insert
+- [x] Undoing or skipping a routine item withdraws its 5 XP, so toggling cannot farm XP; the
+      Minimum Mode bonus is granted only while the day is in Minimum Mode with every Minimum item
+      done. Missed days never remove anything
+- [x] Eight named levels (Getting started → Lifelong learner) with progress to the next level
+- [x] 14 achievements based on cumulative activity only (no streaks), unlocked automatically and
+      persisted in `achievementUnlocks` (unlock dates never change)
+- [x] Progress & Analytics from stored records only: KPI tiles, lessons by track (of authored
+      lessons), weekly quiz accuracy, recall counts and due items, routine completion (7/30 days),
+      workouts, Minimum Mode days, focus minutes per day, self-reported distraction minutes per
+      week and by type, English stage and assessment history, achievements, recent XP. Charts are
+      single-hue meter lists rendered as tables with every value printed
+- [x] Dashboard "This week" summary (learning days, lessons, recalls, focus, level) from real data,
+      with an onboarding message when empty
+- [x] All placeholder pages removed: every module is built
+- [x] Schema v6: `xpTransactions` (`&eventKey`), `achievementUnlocks`
+
+**Verification:** `npm run check` clean, 176 tests. In Edge: recorded a lesson, two routine items,
+and a quiz; the Progress page showed 45 XP (20 + 5 + 5 + 15), the unlocked achievements, and
+quiz accuracy matching the submitted quiz.
+
+**Fixed during verification:** (1) finishing a lesson was recorded as a "review", inflating the
+recall count; initial scheduling is no longer counted. (2) Routine completion counted days
+before the learner started using the app as missed (4% shown on day one); rates now start from
+the first recorded routine day.
 
 ## Phase 5 — Journal, focus, and vault
 

@@ -5,8 +5,10 @@ import {
   nextSchedule,
   type ReviewGrade,
 } from '@/services/spaced-repetition/schedule'
+import { xpEvents } from '@/services/gamification/xp'
 import { db } from '../db'
 import type { ReviewItemType, ReviewSchedule } from '../schema'
+import { awardXp } from './xpRepository'
 
 export const scheduleId = (itemType: ReviewItemType, itemId: string) =>
   `${itemType}:${itemId}`
@@ -35,14 +37,17 @@ export async function addNewItems(
 }
 
 /**
- * Records one review and advances the item's schedule. Must run inside a
- * transaction that includes reviewSchedules and reviewEvents.
+ * Advances the item's schedule and, for an actual act of recall, records a
+ * review event. Initial scheduling (e.g. on finishing a lesson) is not a review,
+ * so it passes `isRecall: false` and is not counted in analytics. Must run
+ * inside a transaction that includes reviewSchedules and reviewEvents.
  */
 export async function applyGrade(
   itemType: ReviewItemType,
   itemId: string,
   grade: ReviewGrade,
   today: LocalDateKey,
+  isRecall = true,
 ) {
   const id = scheduleId(itemType, itemId)
   const current = (await db.reviewSchedules.get(id)) ?? {
@@ -60,6 +65,7 @@ export async function applyGrade(
     lastReviewedAt: now,
     lastGrade: grade,
   })
+  if (!isRecall) return
   await db.reviewEvents.add({
     id: createId(),
     itemType,
@@ -78,6 +84,17 @@ export async function gradeItem(
 ) {
   await db.transaction('rw', db.reviewSchedules, db.reviewEvents, () =>
     applyGrade(itemType, itemId, grade, today),
+  )
+}
+
+/** A finished session with at least one reviewed item earns the daily review XP once. */
+export async function completeReviewSession(
+  reviewedCount: number,
+  today: LocalDateKey,
+) {
+  if (reviewedCount < 1) return
+  await db.transaction('rw', db.xpTransactions, () =>
+    awardXp(xpEvents.reviewSession(today)),
   )
 }
 

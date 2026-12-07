@@ -28,8 +28,9 @@ describe('Daily assessment', () => {
     expect(screen.queryByText(/Explanation:/)).not.toBeInTheDocument()
 
     // Answer the first question, then "reload".
+    // Questions are shuffled: the first may be single-select/true-false (radios) or multi-select.
     const firstOption =
-      within(questions[0]).getAllByRole('radio').at(0) ??
+      within(questions[0]).queryAllByRole('radio')[0] ??
       within(questions[0]).getAllByRole('checkbox')[0]
     await first.user.click(firstOption)
     await waitFor(async () =>

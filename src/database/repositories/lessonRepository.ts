@@ -6,7 +6,9 @@ import {
 } from '@/services/spaced-repetition/schedule'
 import { db } from '../db'
 import type { Confidence, LessonProgress, RecallRating } from '../schema'
+import { xpEvents } from '@/services/gamification/xp'
 import { applyGrade } from './reviewRepository'
+import { awardXp } from './xpRepository'
 
 export function getProgress(
   lessonId: string,
@@ -72,7 +74,7 @@ export async function completeLesson(
   const { scheduleRecall = true } = options
   await db.transaction(
     'rw',
-    [db.lessonProgress, db.reviewSchedules, db.reviewEvents],
+    [db.lessonProgress, db.reviewSchedules, db.reviewEvents, db.xpTransactions],
     async () => {
       const existing = await db.lessonProgress.get(lessonId)
       const firstCompletion = existing?.status !== 'completed'
@@ -81,12 +83,14 @@ export async function completeLesson(
         completedAt: existing?.completedAt ?? nowIso(),
         confidence: confidence ?? existing?.confidence,
       })
+      await awardXp(xpEvents.lesson(lessonId, today)) // once per lesson, ever
       if (firstCompletion && scheduleRecall) {
         await applyGrade(
           'lesson',
           lessonId,
           gradeFromConfidence(confidence ?? 'medium'),
           today,
+          false, // first scheduling, not a recall
         )
       }
     },

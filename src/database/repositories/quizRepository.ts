@@ -4,7 +4,9 @@ import type { QuizAnswers, QuizScore } from '@/services/quiz/scoring'
 import { gradeFromAnswer } from '@/services/spaced-repetition/schedule'
 import { db } from '../db'
 import type { QuizAttempt, QuizKind } from '../schema'
+import { xpEvents } from '@/services/gamification/xp'
 import { applyGrade } from './reviewRepository'
+import { awardXp } from './xpRepository'
 import { getSetting, setSetting } from './settingsRepository'
 
 export interface QuizDraft {
@@ -67,9 +69,20 @@ export async function submitAttempt({
   }
   await db.transaction(
     'rw',
-    [db.quizAttempts, db.reviewSchedules, db.reviewEvents, db.settings],
+    [
+      db.quizAttempts,
+      db.reviewSchedules,
+      db.reviewEvents,
+      db.settings,
+      db.xpTransactions,
+    ],
     async () => {
       await db.quizAttempts.add(attempt)
+      await awardXp(
+        kind === 'daily'
+          ? xpEvents.dailyQuiz(today)
+          : xpEvents.lessonQuiz(lessonId ?? draft.quizId, today),
+      )
       for (const r of result.results) {
         await applyGrade(
           'question',

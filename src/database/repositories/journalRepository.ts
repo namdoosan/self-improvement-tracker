@@ -1,7 +1,9 @@
 import type { LocalDateKey } from '@/lib/date'
 import { createId, nowIso } from '@/lib/id'
+import { xpEvents } from '@/services/gamification/xp'
 import { db } from '../db'
 import type { JournalEntry, Mood, MoodLog } from '../schema'
+import { awardXp } from './xpRepository'
 
 type EntryFields = Pick<JournalEntry, 'localDate' | 'title' | 'content'>
 
@@ -10,10 +12,19 @@ export function listEntries(): Promise<JournalEntry[]> {
   return db.journalEntries.orderBy('localDate').reverse().toArray()
 }
 
+/** Creates the entry; the first entry for a day also earns the daily reflection XP. */
 export async function createEntry(fields: EntryFields): Promise<string> {
   const id = createId()
   const now = nowIso()
-  await db.journalEntries.add({ ...fields, id, createdAt: now, updatedAt: now })
+  await db.transaction('rw', db.journalEntries, db.xpTransactions, async () => {
+    await db.journalEntries.add({
+      ...fields,
+      id,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await awardXp(xpEvents.reflection(fields.localDate))
+  })
   return id
 }
 
