@@ -19,6 +19,7 @@ import { useLessonProgress } from './hooks'
 import { trackLabels } from './labels'
 import { PromptResponse } from './PromptResponse'
 import { References } from './References'
+import { SaveToVault } from '@/features/vault/SaveToVault'
 
 export function LessonReader({ lesson }: { lesson: Lesson }) {
   const progress = useLessonProgress(lesson.id)
@@ -170,6 +171,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
             </li>
           ))}
         </ul>
+        <SaveToVault lessonId={lesson.id} lessonTitle={lesson.title} />
       </section>
 
       {lesson.glossary?.length ? <Glossary terms={lesson.glossary} /> : null}

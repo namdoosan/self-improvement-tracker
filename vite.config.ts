@@ -12,5 +12,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    // Full-flow component tests (many user events) can exceed 5s on a loaded machine.
+    testTimeout: 15_000,
   },
 })

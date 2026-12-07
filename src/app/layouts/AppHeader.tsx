@@ -1,5 +1,7 @@
-import { Moon, Sun, WifiOff } from 'lucide-react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Moon, Sun, Timer, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
+import { getActiveFocus } from '@/database/repositories/focusRepository'
 import { useTheme } from '@/app/providers/theme-context'
 import { BrandMark } from '@/components/shared/BrandMark'
 import { Button } from '@/components/ui/button'
@@ -21,6 +23,11 @@ export function AppHeader() {
   const online = useOnlineStatus()
   const now = useNow()
   const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+  // A running timer lives in settings, so this stays correct across tabs and reloads.
+  const focusActive = useLiveQuery(
+    async () => Boolean(await getActiveFocus()),
+    [],
+  )
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-border bg-background/90 px-4 backdrop-blur md:px-8">
@@ -47,6 +54,16 @@ export function AppHeader() {
           </span>
         )}
       </output>
+
+      {focusActive && (
+        <Link
+          to="/journal/focus"
+          className="inline-flex items-center gap-1.5 rounded-full border border-sage bg-accent px-3 py-1 text-xs font-medium text-accent-foreground"
+        >
+          <Timer className="size-3.5" aria-hidden="true" />
+          Focus session
+        </Link>
+      )}
 
       <Link
         to="/routine"

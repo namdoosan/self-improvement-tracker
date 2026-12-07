@@ -9,9 +9,38 @@ Last updated: 2026-12-07
 | 2     | Content and lessons                | Done        |
 | 3     | Quizzes and memory                 | Done        |
 | 4     | Critical thinking and English      | Done        |
-| 5     | Journal, focus, and vault          | Not started |
+| 5     | Journal, focus, and vault          | Done        |
 | 6     | Gamification and analytics         | Not started |
 | 7     | PWA, backup, and release quality   | Not started |
+
+## Phase 5 — Journal, focus, and vault
+
+- [x] Journal: create, edit, delete; optional title; "Use reflection prompts" template (learned /
+      unclear / tomorrow); search across title and text; inclusive date range filter; bounded list
+- [x] Mood check-in: optional and skippable; five labels; note; descriptive 30-day counts only,
+      with no interpretation or diagnosis
+- [x] Focus timer: 25/50-minute presets or 1–180 custom; optional task label; start, pause,
+      resume, finish now, cancel (confirmed). State is timestamps in `settings`; remaining time is
+      always derived from the clock, so it is correct after refresh, a suspended tab, or closing
+      the browser. A session that ran out while the app was closed is recorded with its exact
+      end time. Recording uses the timer's ID, so two tabs cannot record it twice. Header chip
+      while a session runs
+- [x] Distraction tracker: manual entries (type, minutes, note), optional daily intention, today's
+      total, 7-day table/bar trend, neutral wording, and a clear statement that a browser app cannot
+      measure or block other apps
+- [x] Knowledge Vault: seven note types, tags, related lesson, source link restricted to http(s)
+      (no `javascript:`/`data:` URLs), search, type and tag filters, edit and delete
+- [x] "Save a note to the Vault" inside every lesson, prefilled and linked to the lesson
+- [x] Schema v5: `journalEntries`, `moodLogs`, `focusSessions`, `distractionLogs`, `savedNotes`
+
+**Verification:** `npm run check` clean twice in a row, 158 tests (timer pause/resume/refresh/
+closed-app completion, URL safety, search and date filters, all CRUD flows). In Edge: the focus
+timer continued correctly across a real page reload (24:58 → 24:56); journal, vault, and mobile
+distraction views checked; no console errors.
+
+**Decisions:** cancelled focus sessions are not recorded; finishing early records the focused
+minutes so far as "ended early". The test timeout is 15 s because full-flow component tests
+can take over 5 s on a loaded machine.
 
 ## Phase 4 — Critical thinking and English
 

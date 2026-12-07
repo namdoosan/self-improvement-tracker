@@ -219,3 +219,71 @@ export interface EnglishLevelSetting {
   source: 'placement' | 'manual'
   updatedAt: string
 }
+
+export interface JournalEntry {
+  id: string
+  localDate: LocalDateKey
+  title: string
+  content: string
+  createdAt: string
+  updatedAt: string
+}
+
+export type Mood = 'great' | 'good' | 'neutral' | 'tired' | 'low-energy'
+
+/** Optional, self-reported. Shown only as descriptive counts; never interpreted. */
+export interface MoodLog {
+  id: string
+  localDate: LocalDateKey
+  mood: Mood
+  note?: string
+  createdAt: string
+}
+
+export interface FocusSession {
+  /** Same ID as the active timer that produced it, so completion is recorded once. */
+  id: string
+  localDate: LocalDateKey
+  startedAt: string
+  endedAt: string
+  plannedSeconds: number
+  /** Focused time, excluding pauses. */
+  durationSeconds: number
+  status: 'completed' | 'ended-early'
+  taskLabel?: string
+}
+
+export type DistractionCategory =
+  'social-media' | 'video' | 'news' | 'messaging' | 'games' | 'other'
+
+/** Self-reported; a browser app cannot measure other apps. */
+export interface DistractionLog {
+  id: string
+  localDate: LocalDateKey
+  occurredAt: string
+  category: DistractionCategory
+  durationMinutes: number
+  note?: string
+}
+
+export type NoteKind =
+  | 'lesson-note'
+  | 'concept'
+  | 'fact-to-verify'
+  | 'vocabulary'
+  | 'question'
+  | 'insight'
+  | 'reference'
+
+export interface SavedNote {
+  id: string
+  kind: NoteKind
+  title: string
+  content: string
+  tags: string[]
+  lessonId?: string
+  /** Validated http(s) URL only. */
+  sourceUrl?: string
+  createdAt: string
+  updatedAt: string
+}

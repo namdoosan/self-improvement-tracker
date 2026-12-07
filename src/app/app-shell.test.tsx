@@ -18,13 +18,13 @@ describe('routes', () => {
   )
 
   it('labels unbuilt modules as planned instead of showing fake content', async () => {
-    renderApp('/journal')
+    renderApp('/progress')
     expect(
       await screen.findByRole('heading', {
         name: 'Coming in a later build phase',
       }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Planned for build phase 5')).toBeInTheDocument()
+    expect(screen.getByText('Planned for build phase 6')).toBeInTheDocument()
   })
 
   it('shows a not-found page for unknown paths', async () => {

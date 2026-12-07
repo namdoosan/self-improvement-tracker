@@ -2,17 +2,22 @@ import Dexie, { type EntityTable } from 'dexie'
 import type {
   AppMetaRecord,
   DayModeRecord,
+  DistractionLog,
   EnglishAssessment,
+  FocusSession,
   HabitDefinition,
   HabitLog,
   Flashcard,
+  JournalEntry,
   LessonProgress,
+  MoodLog,
   QuizAttempt,
   ReasoningResponse,
   ReviewEvent,
   ReviewSchedule,
   RoutineLog,
   RoutineTemplate,
+  SavedNote,
   SettingRecord,
   WorkoutLog,
 } from './schema'
@@ -41,6 +46,11 @@ export class ClariscaDatabase extends Dexie {
   declare flashcards: EntityTable<Flashcard, 'id'>
   declare reasoningResponses: EntityTable<ReasoningResponse, 'id'>
   declare englishAssessments: EntityTable<EnglishAssessment, 'id'>
+  declare journalEntries: EntityTable<JournalEntry, 'id'>
+  declare moodLogs: EntityTable<MoodLog, 'id'>
+  declare focusSessions: EntityTable<FocusSession, 'id'>
+  declare distractionLogs: EntityTable<DistractionLog, 'id'>
+  declare savedNotes: EntityTable<SavedNote, 'id'>
 
   constructor(name = DATABASE_NAME) {
     super(name)
@@ -74,6 +84,15 @@ export class ClariscaDatabase extends Dexie {
     this.version(4).stores({
       reasoningResponses: 'id, exerciseId, localDate, submittedAt',
       englishAssessments: 'id, localDate, completedAt',
+    })
+
+    // v5 — Phase 5: journal, mood, focus sessions, distractions, Knowledge Vault.
+    this.version(5).stores({
+      journalEntries: 'id, localDate, updatedAt',
+      moodLogs: 'id, localDate, createdAt',
+      focusSessions: 'id, localDate, startedAt',
+      distractionLogs: 'id, localDate, occurredAt',
+      savedNotes: 'id, kind, updatedAt, lessonId, *tags',
     })
   }
 }

@@ -97,15 +97,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Private reflections, optional mood check-ins, a focus timer, and a self-reported distraction log.',
     icon: NotebookPen,
-    planned: {
-      phase: 5,
-      scope: [
-        'Daily reflection entries with search and date filters',
-        'Optional, skippable mood check-ins',
-        'A focus timer that recovers after a refresh',
-        'A manual distraction log with weekly trends',
-      ],
-    },
   },
   {
     id: 'vault',
@@ -115,13 +106,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Your own library of notes, concepts, vocabulary, open questions, and references.',
     icon: Archive,
-    planned: {
-      phase: 5,
-      scope: [
-        'Notes with tags, optional lesson links, and source URLs',
-        'Search and filters',
-      ],
-    },
   },
   {
     id: 'progress',

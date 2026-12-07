@@ -23,6 +23,37 @@ const learning = () => import('@/features/learning')
 const memory = () => import('@/features/memory')
 const criticalThinking = () => import('@/features/critical-thinking')
 const english = () => import('@/features/english')
+const journal = () => import('@/features/journal')
+const vault = () => import('@/features/vault')
+
+const personalRoutes: RouteObject[] = [
+  {
+    path: 'journal',
+    lazy: async () => ({ Component: (await journal()).JournalLayout }),
+    children: [
+      {
+        index: true,
+        lazy: async () => ({ Component: (await journal()).JournalView }),
+      },
+      {
+        path: 'mood',
+        lazy: async () => ({ Component: (await journal()).MoodView }),
+      },
+      {
+        path: 'focus',
+        lazy: async () => ({ Component: (await journal()).FocusView }),
+      },
+      {
+        path: 'distractions',
+        lazy: async () => ({ Component: (await journal()).DistractionsView }),
+      },
+    ],
+  },
+  {
+    path: 'vault',
+    lazy: async () => ({ Component: (await vault()).VaultPage }),
+  },
+]
 
 const labRoutes: RouteObject[] = [
   {
@@ -178,6 +209,7 @@ export const routes: RouteObject[] = [
             ],
           },
           ...labRoutes,
+          ...personalRoutes,
           ...plannedRoutes,
           { path: 'settings', element: <SettingsPage /> },
           { path: 'more', element: <MorePage /> },

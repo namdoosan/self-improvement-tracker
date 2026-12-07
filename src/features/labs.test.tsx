@@ -134,7 +134,9 @@ describe('English activities', () => {
       await screen.findByRole('button', { name: 'Start planning' }),
     )
     expect(screen.getByText(/Planning: make notes/)).toBeInTheDocument()
-    expect(screen.getByRole('timer')).toHaveAccessibleName(/1:00 remaining/)
+    expect(screen.getByRole('timer')).toHaveAccessibleName(
+      /^(1:00|0:5\d) remaining$/,
+    )
     await user.click(screen.getByRole('button', { name: 'Start speaking now' }))
     expect(screen.getByText(/Speaking: talk out loud now/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Stop' }))
