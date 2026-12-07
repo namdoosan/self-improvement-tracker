@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { moreModules, primaryModules, settingsModule } from '@/app/navigation'
 import { THEME_STORAGE_KEY } from '@/lib/theme'
@@ -55,7 +55,8 @@ describe('navigation', () => {
     )
 
     const heading = await pageHeading('Daily Routine')
-    expect(heading).toHaveFocus()
+    // Focus moves in an effect that can run just after the heading is committed.
+    await waitFor(() => expect(heading).toHaveFocus())
     expect(
       within(sidebar).getByRole('link', { name: 'Daily Routine' }),
     ).toHaveAttribute('aria-current', 'page')
@@ -136,8 +137,9 @@ describe('connectivity', () => {
       window.dispatchEvent(new Event('offline'))
     })
 
+    // The status subscribes in an effect; it re-reads navigator.onLine when it does.
     expect(
-      within(screen.getByRole('status')).getByText('Offline'),
+      await within(screen.getByRole('status')).findByText('Offline'),
     ).toBeInTheDocument()
   })
 })
