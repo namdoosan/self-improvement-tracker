@@ -5,13 +5,46 @@ Last updated: 2026-12-07
 | Phase | Scope                              | Status      |
 | ----- | ---------------------------------- | ----------- |
 | 0     | Foundation: tooling, shell, routes | Done        |
-| 1     | Database and routine               | Not started |
+| 1     | Database and routine               | Done        |
 | 2     | Content and lessons                | Not started |
 | 3     | Quizzes and memory                 | Not started |
 | 4     | Critical thinking and English      | Not started |
 | 5     | Journal, focus, and vault          | Not started |
 | 6     | Gamification and analytics         | Not started |
 | 7     | PWA, backup, and release quality   | Not started |
+
+## Phase 1 — Database and routine
+
+- [x] Dexie 4 database `clarisca`, schema v1: settings, appMeta, routineTemplates, routineLogs,
+      dayModes, habitDefinitions, habitLogs, workoutLogs, indexed by date and foreign IDs
+- [x] Typed repositories (`src/database/repositories`); UI reads only through live-query hooks
+- [x] One-time seed of the default Full Mode routine (PRD §5), Minimum Mode (PRD §5.2), and
+      three habits, guarded by an appMeta key inside a transaction. Later launches never
+      overwrite or restore user edits or deletions (tested, including two concurrent launches)
+- [x] Database gate: loading state, plain-language errors (private mode, storage full, newer
+      version), and notices for a blocked upgrade or an upgrade in another tab
+- [x] Today view: done / skip / move to another time that day / undo; Full or Minimum Mode per
+      day; progress excludes skipped items from the total, so skipping is never a failure
+- [x] Week view (Monday–Sunday) with per-day status and weekly totals
+- [x] Routine editor: add, edit, enable/disable, reorder, delete. Deleting asks for confirmation
+      and removes that item's history, so disabling is offered as the history-keeping option
+- [x] Habits: create, edit, pause, delete; mark today; edit any of the last 7 days (status, note)
+- [x] Workouts: create, edit, delete with optional sets, reps, load, duration, notes; bounded
+      history with an explicit "Show older workouts" button
+- [x] Dashboard "What should I do today?" and the header "Resume today" use real data
+- [x] Local-date utilities (DST-safe arithmetic, Monday-based weeks) with tests
+
+**Verification:** `npm run check` clean, 66 tests. In Edge against the dev server: recorded
+statuses survive a real reload, Escape closes dialogs, no console errors, desktop and mobile
+checked in both themes.
+
+**Decisions:**
+
+- One log per item per day (id `date:itemId`), so repeated clicks update rather than duplicate.
+- `workoutLogs.localDate` replaces the PRD field name `date`, matching the other date-keyed tables.
+- IDs fall back to `crypto.getRandomValues` because `crypto.randomUUID` is missing on plain-http
+  LAN addresses (opening the dev server from a phone).
+- Routine notes (`routineLogs.note`) exist in the schema but have no UI yet; habit logs have notes.
 
 ## Phase 0 — Foundation
 
@@ -62,5 +95,5 @@ preserve or conflict with.
   (Phase 4). Until then they show the not-found page.
 - The global "Resume today / Continue learning" action (PRD §4.3) arrives with Phase 1–2, once
   there is something real to resume; a button now would be dead or misleading.
-- Dexie and the PWA plugin are not installed yet (Phases 1 and 7).
+- The PWA plugin is not installed yet (Phase 7).
 - Playwright end-to-end smoke tests (PRD §13.1, optional): to be added once real user flows exist.

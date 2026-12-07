@@ -1,0 +1,107 @@
+import type { LocalDateKey, Weekday } from '@/lib/date'
+
+/*
+ * Record types for every IndexedDB table. Timestamps (`…At`) are ISO-8601 UTC
+ * instants; calendar days are `LocalDateKey` strings in the device's timezone.
+ */
+
+export interface SettingRecord {
+  key: string
+  value: unknown
+  updatedAt: string
+}
+
+export interface AppMetaRecord {
+  key: string
+  value: unknown
+  updatedAt: string
+}
+
+export type RoutineMode = 'full' | 'minimum'
+
+export type RoutineCategory =
+  | 'workout'
+  | 'preparation'
+  | 'work'
+  | 'learning'
+  | 'critical-thinking'
+  | 'break'
+  | 'review'
+  | 'reflection'
+  | 'other'
+
+export interface RoutineTemplate {
+  id: string
+  mode: RoutineMode
+  title: string
+  description: string
+  /** `HH:MM`, optional (Minimum Mode items usually have no fixed time). */
+  startTime?: string
+  endTime?: string
+  category: RoutineCategory
+  daysOfWeek: Weekday[]
+  enabled: boolean
+  targetMinutes?: number
+  sortOrder: number
+  createdAt: string
+  updatedAt: string
+}
+
+export type RoutineStatus = 'completed' | 'skipped' | 'rescheduled'
+
+/** One per routine item per local day: id is `${localDate}:${routineId}`. */
+export interface RoutineLog {
+  id: string
+  routineId: string
+  localDate: LocalDateKey
+  status: RoutineStatus
+  /** `HH:MM` the item was moved to, when status is 'rescheduled'. */
+  rescheduledTo?: string
+  completedAt?: string
+  note?: string
+  updatedAt: string
+}
+
+/** Which routine the user chose for a day; absent means Full Mode. */
+export interface DayModeRecord {
+  localDate: LocalDateKey
+  mode: RoutineMode
+  updatedAt: string
+}
+
+export interface HabitDefinition {
+  id: string
+  name: string
+  description: string
+  /** Descriptive weekly target (1–7 days); never used to reset or punish. */
+  targetPerWeek: number
+  enabled: boolean
+  sortOrder: number
+  createdAt: string
+  updatedAt: string
+}
+
+export type HabitStatus = 'done' | 'skipped'
+
+/** One per habit per local day: id is `${localDate}:${habitId}`. */
+export interface HabitLog {
+  id: string
+  habitId: string
+  localDate: LocalDateKey
+  status: HabitStatus
+  note?: string
+  updatedAt: string
+}
+
+export interface WorkoutLog {
+  id: string
+  localDate: LocalDateKey
+  exercise: string
+  sets?: number
+  reps?: number
+  loadKg?: number
+  durationMinutes?: number
+  notes?: string
+  createdAt: string
+  updatedAt: string
+}

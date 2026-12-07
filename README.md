@@ -9,14 +9,14 @@ learning tracks, critical thinking, English practice, and spaced review.
 - **Build instructions:** [`CLAUDE_CODE_PROMPT.md`](./CLAUDE_CODE_PROMPT.md)
 - **Build progress:** [`docs/IMPLEMENTATION_STATUS.md`](./docs/IMPLEMENTATION_STATUS.md)
 
-The app is in early development: the app shell, navigation, and theming work;
-the learning modules are labelled with the build phase that delivers them.
+Unbuilt modules are labelled with the build phase that delivers them; see the
+status document for what works today.
 
 ## Privacy
 
 Single-user and local-first. No account, no backend, no analytics, no AI API.
-Data recorded in the app will stay in this browser's storage (IndexedDB, from
-Phase 1) and is not synced between devices.
+Everything you record stays in this browser's IndexedDB storage and is not
+synced between devices.
 
 ## Requirements
 
@@ -50,8 +50,7 @@ npm run dev        # http://localhost:5173
 React 19 · TypeScript 7 · Vite 8 · Tailwind CSS v4 · React Router 8 ·
 Lucide icons · Vitest + React Testing Library · oxlint · Prettier.
 
-Added in later phases: Dexie (IndexedDB, Phase 1) and a Vite PWA plugin
-(Phase 7).
+Dexie stores user data in IndexedDB. A Vite PWA plugin arrives in Phase 7.
 
 ## Project structure
 
@@ -66,14 +65,16 @@ src/
   components/
     shared/       App-specific building blocks (PageHeader, placeholders, errors)
     ui/           Generic primitives following shadcn/ui conventions
-  features/       One folder per module (dashboard, settings, ... later phases)
+  database/       Dexie schema, seed, and typed repositories (the only IndexedDB access)
+  features/       One folder per module: pages and feature hooks
   hooks/          Reusable React hooks
-  lib/            Pure utilities (theme, local dates, class names)
+  lib/            Pure utilities (theme, local dates, ids, class names)
+  services/       Pure business logic (scheduling, summaries, validation), unit-tested
   test/           Test setup and render helpers
 ```
 
-Folders from PRD §13.3 that are not needed yet (`database/`, `services/`,
-`content/`) are created in the phase that first uses them.
+Schema changes add a new Dexie version in `src/database/db.ts`. Released
+versions are never edited, so existing user data migrates forward.
 
 ## Conventions
 

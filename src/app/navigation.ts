@@ -43,15 +43,6 @@ export const primaryModules: AppModule[] = [
     description:
       'Your editable daily schedule, Full Mode and Minimum Mode, habits, and workouts.',
     icon: CalendarCheck,
-    planned: {
-      phase: 1,
-      scope: [
-        'An editable schedule, seeded once from the default routine',
-        'Daily and weekly views where items can be completed, skipped, or rescheduled',
-        'Full Mode and Minimum Mode for busy or low-energy days',
-        'Habit and workout logs',
-      ],
-    },
   },
   {
     id: 'tech',

@@ -3,16 +3,11 @@ import { Link } from 'react-router'
 import { getModule } from '@/app/navigation'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { Card } from '@/components/ui/card'
+import { TodayRoutineCard } from './TodayRoutineCard'
 
-// The three questions the dashboard answers (PRD §1). Each shows an honest empty
-// state until its module records real data; no sample statistics are displayed.
-const dailyQuestions = [
-  {
-    question: 'What should I do today?',
-    module: getModule('routine'),
-    empty:
-      'Your schedule for today will appear here once your routine is set up.',
-  },
+// The three questions the dashboard answers (PRD §1). Cards without a built
+// module show an honest empty state; no sample statistics are displayed.
+const upcomingQuestions = [
   {
     question: 'What should I learn today?',
     module: getModule('knowledge'),
@@ -37,7 +32,8 @@ export function DashboardPage() {
       />
 
       <section aria-label="Today" className="grid gap-4 md:grid-cols-3">
-        {dailyQuestions.map(({ question, module, empty }) => {
+        <TodayRoutineCard />
+        {upcomingQuestions.map(({ question, module, empty }) => {
           const Icon = module.icon
           return (
             <Card key={module.id} className="flex flex-col gap-3">
@@ -55,14 +51,6 @@ export function DashboardPage() {
           )
         })}
       </section>
-
-      <Card className="mt-6 border-dashed bg-transparent shadow-none">
-        <h2 className="text-lg">No progress recorded yet</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Progress summaries appear only after you record real activity. Nothing
-          on this page is sample data.
-        </p>
-      </Card>
     </>
   )
 }

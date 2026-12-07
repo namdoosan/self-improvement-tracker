@@ -1,9 +1,12 @@
 import { Moon, Sun, WifiOff } from 'lucide-react'
+import { Link } from 'react-router'
 import { useTheme } from '@/app/providers/theme-context'
 import { BrandMark } from '@/components/shared/BrandMark'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button-variants'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { useNow } from '@/hooks/useNow'
+import { cn } from '@/lib/utils'
 import { toLocalDateKey } from '@/lib/date'
 
 function greetingFor(date: Date): string {
@@ -44,6 +47,16 @@ export function AppHeader() {
           </span>
         )}
       </output>
+
+      <Link
+        to="/routine"
+        className={cn(
+          buttonVariants({ variant: 'outline', size: 'sm' }),
+          'hidden sm:inline-flex',
+        )}
+      >
+        Resume today
+      </Link>
 
       <Button
         variant="ghost"

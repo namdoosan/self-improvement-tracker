@@ -5,12 +5,12 @@ import { MorePage } from '@/app/pages/MorePage'
 import { NotFoundPage } from '@/app/pages/NotFoundPage'
 import { ModulePlaceholder } from '@/components/shared/ModulePlaceholder'
 import { RouteError } from '@/components/shared/RouteError'
+import { LoadingState } from '@/components/shared/StateMessages'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { SettingsPage } from '@/features/settings/SettingsPage'
 
-// Modules not built yet render an honest placeholder; each later phase swaps in a
-// real (lazy-loaded) page here. Sub-routes such as /tech/:lessonId and
-// /english/placement are added with the phase that builds them.
+// Modules not built yet render an honest placeholder. Built modules are
+// lazy-loaded: every child route of a module imports the same chunk.
 const plannedRoutes: RouteObject[] = primaryModules
   .filter((module) => module.planned)
   .map((module) => ({
@@ -18,15 +18,48 @@ const plannedRoutes: RouteObject[] = primaryModules
     element: <ModulePlaceholder module={module} />,
   }))
 
+const routine = () => import('@/features/routine')
+
 export const routes: RouteObject[] = [
   {
     element: <AppLayout />,
     errorElement: <RouteError />, // layout itself failed: render without the shell
+    hydrateFallbackElement: <LoadingState />,
     children: [
       {
         errorElement: <RouteError />, // page failed: keep the shell and navigation
         children: [
           { index: true, element: <DashboardPage /> },
+          {
+            path: 'routine',
+            lazy: async () => ({ Component: (await routine()).RoutineLayout }),
+            children: [
+              {
+                index: true,
+                lazy: async () => ({ Component: (await routine()).TodayView }),
+              },
+              {
+                path: 'week',
+                lazy: async () => ({ Component: (await routine()).WeekView }),
+              },
+              {
+                path: 'manage',
+                lazy: async () => ({
+                  Component: (await routine()).ManageRoutine,
+                }),
+              },
+              {
+                path: 'habits',
+                lazy: async () => ({ Component: (await routine()).HabitsView }),
+              },
+              {
+                path: 'workouts',
+                lazy: async () => ({
+                  Component: (await routine()).WorkoutsView,
+                }),
+              },
+            ],
+          },
           ...plannedRoutes,
           { path: 'settings', element: <SettingsPage /> },
           { path: 'more', element: <MorePage /> },

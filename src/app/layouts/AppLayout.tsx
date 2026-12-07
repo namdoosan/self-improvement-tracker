@@ -10,15 +10,17 @@ const MAIN_ID = 'main-content'
 export function AppLayout() {
   const [sidebarExpanded, setSidebarExpanded] = useState(false)
   const { pathname } = useLocation()
-  const previousPath = useRef(pathname)
+  // Only a change of module moves focus; switching tabs within a module keeps it on the tab.
+  const section = pathname.split('/')[1]
+  const previousSection = useRef(section)
 
   // Move focus to the new page's heading after client-side navigation (not on first load).
   useEffect(() => {
-    if (previousPath.current === pathname) return
-    previousPath.current = pathname
+    if (previousSection.current === section) return
+    previousSection.current = section
     const heading = document.getElementById(PAGE_TITLE_ID)
     ;(heading ?? document.getElementById(MAIN_ID))?.focus()
-  }, [pathname])
+  }, [section])
 
   return (
     <div className="flex min-h-dvh">
