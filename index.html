@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Clarisca — a local-first personal growth and learning companion."
+    />
+    <meta
+      name="theme-color"
+      content="#f8f5ee"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#151a26"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>Clarisca</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a light/dark flash.
+      // Keep in sync with src/lib/theme.ts (THEME_STORAGE_KEY and resolveTheme).
+      ;(function () {
+        try {
+          var p = localStorage.getItem('clarisca-theme')
+          var dark =
+            p === 'dark' ||
+            (p !== 'light' &&
+              matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>Clarisca needs JavaScript enabled to run.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Names follow shadcn/ui conventions so its components fit
+ * without remapping. Light: warm ivory, deep navy, muted sage, warm gold.
+ * Dark: deep navy, warm cream, muted sage, amber.
+ */
+:root {
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.26 0.05 262);
+  --card: oklch(0.993 0.005 85);
+  --card-foreground: oklch(0.26 0.05 262);
+  --muted: oklch(0.945 0.012 85);
+  --muted-foreground: oklch(0.47 0.03 262);
+  --primary: oklch(0.3 0.06 262);
+  --primary-foreground: oklch(0.975 0.012 85);
+  --secondary: oklch(0.93 0.02 150);
+  --secondary-foreground: oklch(0.32 0.05 155);
+  --accent: oklch(0.925 0.028 150);
+  --accent-foreground: oklch(0.3 0.05 155);
+  --sage: oklch(0.6 0.06 150);
+  --gold: oklch(
+    0.7 0.11 78
+  ); /* decorative only: 2.3:1 on light surfaces, never text or meaning */
+  --destructive: oklch(0.52 0.17 28);
+  --border: oklch(0.89 0.015 85);
+  --input: oklch(0.86 0.015 85);
+  --ring: oklch(0.52 0.07 150);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.19 0.025 262);
+  --foreground: oklch(0.94 0.02 85);
+  --card: oklch(0.23 0.03 262);
+  --card-foreground: oklch(0.94 0.02 85);
+  --muted: oklch(0.26 0.03 262);
+  --muted-foreground: oklch(0.76 0.02 85);
+  --primary: oklch(0.8 0.06 150);
+  --primary-foreground: oklch(0.2 0.03 262);
+  --secondary: oklch(0.28 0.035 165);
+  --secondary-foreground: oklch(0.88 0.04 150);
+  --accent: oklch(0.3 0.04 160);
+  --accent-foreground: oklch(0.9 0.04 150);
+  --sage: oklch(0.72 0.06 150);
+  --gold: oklch(0.78 0.12 72);
+  --destructive: oklch(0.66 0.17 28);
+  --border: oklch(0.31 0.03 262);
+  --input: oklch(0.35 0.03 262);
+  --ring: oklch(0.74 0.07 150);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* System font stacks: no external font requests (privacy, offline). */
+  --font-sans:
+    ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-serif:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia,
+    serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

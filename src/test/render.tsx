@@ -1,0 +1,19 @@
+import { render } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { ThemeProvider } from '@/app/providers/ThemeProvider'
+import { routes } from '@/app/router/routes'
+
+/** Render the full app (providers + routes) at a given path. */
+export function renderApp(path = '/') {
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  return {
+    user: userEvent.setup(),
+    router,
+    ...render(
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>,
+    ),
+  }
+}

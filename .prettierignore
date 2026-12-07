@@ -1,0 +1,4 @@
+# Product source-of-truth documents: keep them byte-for-byte as authored.
+PRD.md
+CLAUDE_CODE_PROMPT.md
+package-lock.json
