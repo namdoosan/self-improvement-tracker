@@ -25,8 +25,10 @@ export function TodayReviewCard() {
   else body = 'Your review queue fills as you open lessons and take quizzes.'
 
   return (
-    <Card className="flex flex-col gap-3">
-      <Brain className="size-5 text-sage" aria-hidden="true" />
+    <Card className="flex flex-col gap-3 transition-shadow hover:shadow-md">
+      <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
+        <Brain className="size-5" aria-hidden="true" />
+      </span>
       <h2 className="text-lg leading-snug">What should I review?</h2>
       <p
         className={`flex-1 text-sm ${data?.due ? 'font-semibold' : 'text-muted-foreground'}`}

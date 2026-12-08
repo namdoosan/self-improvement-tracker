@@ -68,8 +68,10 @@ export function TodayLessonCard() {
   }
 
   return (
-    <Card className="flex flex-col gap-3">
-      <Library className="size-5 text-sage" aria-hidden="true" />
+    <Card className="flex flex-col gap-3 transition-shadow hover:shadow-md">
+      <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
+        <Library className="size-5" aria-hidden="true" />
+      </span>
       <h2 className="text-lg leading-snug">What should I learn today?</h2>
       <div className="flex-1 space-y-1 text-sm">{body}</div>
       <Link to={link.to} className={linkClass}>

@@ -21,12 +21,23 @@ export interface AppModule {
   shortLabel?: string
   description: string
   icon: LucideIcon
+  /** Sidebar section; unset for Settings. */
+  group?: NavGroupId
 }
+
+export type NavGroupId = 'today' | 'learn' | 'reflect'
+
+export const navGroups: Array<{ id: NavGroupId; label: string }> = [
+  { id: 'today', label: 'Today' },
+  { id: 'learn', label: 'Learn' },
+  { id: 'reflect', label: 'Reflect' },
+]
 
 /** Primary navigation, in PRD §4.1 order. */
 export const primaryModules: AppModule[] = [
   {
     id: 'dashboard',
+    group: 'today',
     path: '/',
     label: 'Dashboard',
     shortLabel: 'Today',
@@ -35,6 +46,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'routine',
+    group: 'today',
     path: '/routine',
     label: 'Daily Routine',
     shortLabel: 'Routine',
@@ -44,6 +56,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'tech',
+    group: 'learn',
     path: '/tech',
     label: 'Tech Academy',
     shortLabel: 'Tech',
@@ -53,6 +66,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'knowledge',
+    group: 'learn',
     path: '/knowledge',
     label: 'Knowledge Academy',
     shortLabel: 'Learn',
@@ -62,6 +76,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'critical-thinking',
+    group: 'learn',
     path: '/critical-thinking',
     label: 'Critical Thinking Lab',
     shortLabel: 'Thinking',
@@ -71,6 +86,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'english',
+    group: 'learn',
     path: '/english',
     label: 'English Lab',
     shortLabel: 'English',
@@ -80,6 +96,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'memory',
+    group: 'learn',
     path: '/memory',
     label: 'Memory Training',
     shortLabel: 'Review',
@@ -89,6 +106,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'journal',
+    group: 'reflect',
     path: '/journal',
     label: 'Journal & Focus',
     shortLabel: 'Journal',
@@ -98,6 +116,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'vault',
+    group: 'reflect',
     path: '/vault',
     label: 'Knowledge Vault',
     shortLabel: 'Vault',
@@ -107,6 +126,7 @@ export const primaryModules: AppModule[] = [
   },
   {
     id: 'progress',
+    group: 'reflect',
     path: '/progress',
     label: 'Progress & Analytics',
     shortLabel: 'Progress',

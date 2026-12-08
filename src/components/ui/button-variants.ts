@@ -1,8 +1,8 @@
 import { cn } from '@/lib/utils'
 
 const variants = {
-  default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-  outline: 'border border-border bg-card hover:bg-muted',
+  default: 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
+  outline: 'border border-border bg-card shadow-xs hover:bg-muted',
   ghost: 'hover:bg-muted',
 } as const
 
@@ -23,7 +23,7 @@ export function buttonVariants({
   size = 'default',
 }: ButtonVariantProps = {}) {
   return cn(
-    'inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+    'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow,translate] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
     variants[variant],
     sizes[size],
   )

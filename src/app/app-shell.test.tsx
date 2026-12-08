@@ -61,18 +61,6 @@ describe('navigation', () => {
       within(bottomNav).getByRole('link', { name: 'More' }),
     ).toHaveAttribute('aria-current', 'page')
   })
-
-  it('toggles the tablet sidebar and reports its state', async () => {
-    const { user } = renderApp('/')
-    const toggle = await screen.findByRole('button', {
-      name: 'Expand navigation',
-    })
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    await user.click(toggle)
-    expect(
-      screen.getByRole('button', { name: 'Collapse navigation' }),
-    ).toHaveAttribute('aria-expanded', 'true')
-  })
 })
 
 describe('theme', () => {

@@ -30,10 +30,10 @@ export function AppHeader() {
   )
 
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-border bg-background/90 px-4 backdrop-blur md:px-8">
+    <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-border/70 bg-background/75 px-4 backdrop-blur-md md:px-8">
       <BrandMark className="md:hidden" />
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="truncate text-sm font-medium">{greetingFor(now)}</p>
+        <p className="truncate font-serif text-lg">{greetingFor(now)}</p>
         <p className="truncate text-xs text-muted-foreground">
           <time dateTime={toLocalDateKey(now)}>
             {now.toLocaleDateString(undefined, {

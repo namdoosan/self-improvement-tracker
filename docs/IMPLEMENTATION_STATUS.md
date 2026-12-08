@@ -299,7 +299,7 @@ preserve or conflict with.
 - [x] npm as package manager
 - [x] Tailwind CSS v4 via `@tailwindcss/vite`; light/dark design tokens (shadcn/ui naming)
 - [x] React Router 8 route table with route-level error boundaries and a not-found page
-- [x] App shell: desktop sidebar (lg+), collapsible icon rail (md), mobile bottom nav + More screen
+- [x] App shell: labelled sidebar grouped as Today / Learn / Reflect (md+), mobile bottom nav + More screen
 - [x] Header with local date, greeting, theme toggle, and an offline indicator (live region)
 - [x] Theme: light / dark / match system; persisted; applied before first paint (no flash)
 - [x] Every nav item routes to a real page; unbuilt modules show an honest "planned for phase N" state

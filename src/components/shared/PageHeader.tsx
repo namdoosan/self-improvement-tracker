@@ -17,14 +17,15 @@ export function PageHeader({ title, description, eyebrow }: PageHeaderProps) {
   return (
     <header className="mb-8 space-y-2">
       {eyebrow && (
-        <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent-foreground uppercase">
+          <span aria-hidden="true" className="h-px w-6 bg-gold" />
           {eyebrow}
         </p>
       )}
       <h1
         id={PAGE_TITLE_ID}
         tabIndex={-1}
-        className="text-3xl tracking-tight focus:outline-none md:text-4xl"
+        className="text-3xl tracking-tight focus:outline-none md:text-[2.75rem] md:leading-tight"
       >
         {title}
       </h1>

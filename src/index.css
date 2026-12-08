@@ -78,6 +78,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --shadow-card:
+    0 1px 2px oklch(0.2 0.03 262 / 0.04),
+    0 8px 24px -12px oklch(0.2 0.03 262 / 0.12);
   /* System font stacks: no external font requests (privacy, offline). */
   --font-sans:
     ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -98,6 +101,19 @@
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    /* Soft sage and gold glows: decorative only, text never sits on them alone. */
+    background-image:
+      radial-gradient(
+        60rem 32rem at 100% -8%,
+        color-mix(in oklch, var(--sage) 14%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        48rem 28rem at -10% 108%,
+        color-mix(in oklch, var(--gold) 10%, transparent),
+        transparent 70%
+      );
+    background-attachment: fixed;
   }
   h1,
   h2,

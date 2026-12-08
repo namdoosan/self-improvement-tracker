@@ -16,7 +16,7 @@ export function StatTile({
   return (
     <div
       className={cn(
-        'rounded-xl border border-border bg-card px-4 py-3',
+        'rounded-2xl border border-border/80 bg-card px-4 py-3 shadow-card',
         className,
       )}
     >

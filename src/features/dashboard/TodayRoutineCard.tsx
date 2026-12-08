@@ -12,8 +12,10 @@ export function TodayRoutineCard() {
   const next = day ? nextOpenItem(day.items, day.logs) : undefined
 
   return (
-    <Card className="flex flex-col gap-3">
-      <CalendarCheck className="size-5 text-sage" aria-hidden="true" />
+    <Card className="flex flex-col gap-3 transition-shadow hover:shadow-md">
+      <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
+        <CalendarCheck className="size-5" aria-hidden="true" />
+      </span>
       <h2 className="text-lg leading-snug">What should I do today?</h2>
       <div className="flex-1 space-y-1 text-sm">
         {!day ? (
