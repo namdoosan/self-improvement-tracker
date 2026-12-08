@@ -61,7 +61,7 @@ export const primaryModules: AppModule[] = [
     label: 'Tech Academy',
     shortLabel: 'Tech',
     description:
-      'A front-end career path through JavaScript, TypeScript, React, testing, performance, and architecture.',
+      'Self-study topics in and beyond IT: front-end, back-end, cloud, AI, security, and emerging technology.',
     icon: CodeXml,
   },
   {

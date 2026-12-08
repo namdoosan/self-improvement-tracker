@@ -16,7 +16,7 @@ learning tracks, critical thinking, English practice, and spaced review.
 | Dashboard             | See today's routine, today's lesson, items due for review, and this week's activity                   |
 | Daily Routine         | Editable schedule, Full Mode and Minimum Mode, week view, habits, workout log                         |
 | Knowledge Academy     | 90-day evening curriculum; first week and starter lessons written, later days labelled Planned        |
-| Tech Academy          | 12-week front-end roadmap; Week 1 lesson available                                                    |
+| Tech Academy          | Self-study topic list (IT and beyond), 10-hour budget per topic, logged hours, mark topics done       |
 | Critical Thinking Lab | Case exercises, self-review on a visible rubric, model responses after you submit                     |
 | English Lab           | Placement estimate (A2–C1), grammar, vocabulary, reading, speaking timer, writing practice            |
 | Memory Training       | Daily assessment, lesson quizzes, flashcards, spaced review queue                                     |
@@ -147,7 +147,7 @@ scripts/          Release verification (offline + accessibility)
 
 ## Known limitations
 
-- Content: the first week, a psychology lesson, and Tech Week 1 are written; the
+- Content: the first week and a psychology lesson are written; the
   other curriculum days are labelled Planned. Lessons were written and checked by
   the implementing agent against named sources; a human subject-matter review is
   recommended.

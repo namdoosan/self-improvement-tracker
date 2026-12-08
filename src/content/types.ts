@@ -139,13 +139,6 @@ export interface CurriculumDay {
   reviewDays: number[]
 }
 
-export interface TechRoadmapWeek {
-  week: number
-  focus: string
-  practicalOutput: string
-  lessonIds: string[]
-}
-
 // ── Critical Thinking Lab ────────────────────────────────────────────────────
 
 export interface RubricDimension {

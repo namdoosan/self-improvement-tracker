@@ -235,7 +235,7 @@ no console errors. Fixed during verification: a wrong selected option was highli
 - [x] Safe markdown subset renderer (no raw HTML), with tables and keyboard-scrollable code blocks
 - [x] Knowledge Academy: choose/change start date, today's activity, 90-day map grouped by phase
       with dates and status (Available / In progress / Completed / Planned, as text + icon)
-- [x] Tech Academy: 12-week roadmap; Week 1 lesson available, later weeks planned
+- [x] Tech Academy: 12-week roadmap; Week 1 lesson available, later weeks planned (replaced after release, see below)
 - [x] Lesson reader: objectives, sections, examples, case study, practical task with hidden
       expected outcome, private prompt response, takeaways, glossary (`lang="id"` notes),
       references, confidence, completion, next activity
@@ -340,3 +340,18 @@ preserve or conflict with.
   there is something real to resume; a button now would be dead or misleading.
 - The PWA plugin is not installed yet (Phase 7).
 - Playwright end-to-end smoke tests (PRD §13.1, optional): to be added once real user flows exist.
+
+## After release: Tech Academy as a self-study topic list
+
+At the user's request, Tech Academy no longer has lessons or quizzes. It lists topics
+(`src/content/tech/topics.ts`) in eight categories (foundations, front-end, back-end,
+cloud & DevOps, AI & data, security, emerging technology, beyond IT), each with a short
+summary and search terms. The user finds their own material and gives each topic a
+budget of 10 hours.
+
+- Schema v7 adds `techTopicProgress` (status per topic) and `techStudyLogs` (self-reported
+  hours per date). Existing data is untouched.
+- Logging time starts a topic; "Mark as done" awards 30 XP once (`tech-topic:<id>`) in the
+  same transaction and is revoked if the topic is marked not done.
+- Removed: the 12-week roadmap, the JavaScript closures lesson and its questions, and the
+  `/tech/:lessonId` route.

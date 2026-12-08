@@ -30,6 +30,10 @@ export const XP_RULES = {
     label:
       'Submit a self-reviewed reasoning response (once per exercise per day)',
   },
+  'tech-topic': {
+    amount: 30,
+    label: 'Finish a Tech Academy topic (once per topic)',
+  },
 } as const satisfies Record<XpSource, { amount: number; label: string }>
 
 export interface XpEvent {
@@ -71,6 +75,8 @@ export const xpEvents = {
     event('reflection', `reflection:${date}`, date, date),
   reasoning: (exerciseId: string, date: LocalDateKey) =>
     event('reasoning', `reasoning:${exerciseId}:${date}`, exerciseId, date),
+  techTopic: (topicId: string, date: LocalDateKey) =>
+    event('tech-topic', `tech-topic:${topicId}`, topicId, date),
 }
 
 export interface LevelInfo {

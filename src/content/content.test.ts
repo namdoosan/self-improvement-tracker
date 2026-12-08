@@ -10,7 +10,6 @@ import {
   reasoningExercises,
   reviewActivities,
 } from './index'
-import { techRoadmap } from './tech/roadmap'
 import type { LearningTrack } from './types'
 import { validateContent } from './validate'
 
@@ -22,7 +21,6 @@ describe('bundled content', () => {
         questions: questionBank,
         reviews: reviewActivities,
         days: curriculumDays,
-        roadmap: techRoadmap,
         authoredIds: authoredActivityIds,
         english: englishActivities,
         exercises: reasoningExercises,
@@ -39,7 +37,6 @@ describe('bundled content', () => {
 
   it('has at least one starter lesson in every major track', () => {
     const tracks: LearningTrack[] = [
-      'tech',
       'critical-thinking',
       'neuroscience',
       'psychology',
@@ -90,7 +87,6 @@ describe('bundled content', () => {
       questions: [],
       reviews: [],
       days: curriculumDays.slice(0, 3),
-      roadmap: [],
       authoredIds: new Set([broken.id]),
     })
     expect(errors.join('\n')).toMatch(/unknown quiz missing-question/)

@@ -20,6 +20,8 @@ import type {
   RoutineTemplate,
   SavedNote,
   SettingRecord,
+  TechStudyLog,
+  TechTopicProgress,
   WorkoutLog,
   XpTransaction,
 } from './schema'
@@ -55,6 +57,8 @@ export class ClariscaDatabase extends Dexie {
   declare savedNotes: EntityTable<SavedNote, 'id'>
   declare xpTransactions: EntityTable<XpTransaction, 'id'>
   declare achievementUnlocks: EntityTable<AchievementUnlock, 'achievementId'>
+  declare techTopicProgress: EntityTable<TechTopicProgress, 'topicId'>
+  declare techStudyLogs: EntityTable<TechStudyLog, 'id'>
 
   constructor(name = DATABASE_NAME) {
     super(name)
@@ -103,6 +107,12 @@ export class ClariscaDatabase extends Dexie {
     this.version(6).stores({
       xpTransactions: 'id, &eventKey, localDate, sourceType, createdAt',
       achievementUnlocks: 'achievementId, unlockedAt',
+    })
+
+    // v7 — Tech Academy becomes a self-study topic list with logged hours.
+    this.version(7).stores({
+      techTopicProgress: 'topicId, status',
+      techStudyLogs: 'id, topicId, localDate',
     })
   }
 }

@@ -142,23 +142,30 @@ describe('Weekly review', () => {
 })
 
 describe('Tech Academy', () => {
-  it('links the available week 1 lesson and labels later weeks as planned', async () => {
-    renderApp('/tech')
+  it('lists topics with search terms, logs time, and marks a topic done', async () => {
+    const { user } = renderApp('/tech')
     expect(
-      await screen.findByRole('link', {
-        name: /JavaScript scope and closures/,
-      }),
-    ).toHaveAttribute('href', '/tech/tech-js-scope-closures')
-    expect(screen.getAllByText('Planned')).toHaveLength(11)
-  })
+      await screen.findByRole('heading', { name: 'TypeScript' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/quiz/i)).not.toBeInTheDocument()
 
-  it('opens a tech lesson with its practical task', async () => {
-    renderApp('/tech/tech-js-scope-closures')
-    expect(
-      await screen.findByRole('heading', { name: 'Practical task' }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText('Expected outcome (open after you try)'),
-    ).toBeInTheDocument()
+    await user.click(
+      screen.getByRole('button', { name: 'Log time for TypeScript' }),
+    )
+    const hours = screen.getByLabelText('Hours')
+    await user.clear(hours)
+    await user.type(hours, '2.5')
+    await user.click(screen.getByRole('button', { name: 'Save time' }))
+    const card = screen
+      .getByRole('heading', { name: 'TypeScript' })
+      .closest('li')!
+    expect(await within(card).findByText('2.5 h')).toBeInTheDocument()
+    expect(within(card).getByText('In progress')).toBeInTheDocument()
+
+    await user.click(
+      within(card).getByRole('button', { name: 'Mark as done: TypeScript' }),
+    )
+    expect(await within(card).findByText('Done')).toBeInTheDocument()
+    await waitFor(async () => expect(await db.xpTransactions.count()).toBe(1))
   })
 })

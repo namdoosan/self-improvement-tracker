@@ -6,7 +6,6 @@ import * as historyMesopotamia from './lessons/history-mesopotamia-cities-writin
 import * as neuroBrain from './lessons/neuro-brain-neurons-learning'
 import * as psychMemory from './lessons/psych-memory-encoding-retrieval'
 import * as scienceMethod from './lessons/science-scientific-method'
-import * as techClosures from './lessons/tech-js-scope-closures'
 import { reasoningExercises } from './critical-thinking/exercises'
 import { englishActivities, englishQuestions } from './english/activities'
 import { reviewActivities } from './reviews'
@@ -26,7 +25,6 @@ const modules = [
   englishIntro,
   scienceMethod,
   psychMemory,
-  techClosures,
 ]
 
 export const lessons: Lesson[] = modules.map((m) => m.lesson)

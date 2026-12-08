@@ -296,6 +296,7 @@ export type XpSource =
   | 'minimum-mode'
   | 'reflection'
   | 'reasoning'
+  | 'tech-topic'
 
 /**
  * Auditable XP history. `eventKey` is unique: the same completion can never be
@@ -314,4 +315,22 @@ export interface XpTransaction {
 export interface AchievementUnlock {
   achievementId: string
   unlockedAt: string
+}
+
+/** Tech Academy: one record per topic you have started. */
+export interface TechTopicProgress {
+  topicId: string
+  status: 'in-progress' | 'done'
+  startedAt: string
+  completedAt?: string
+  updatedAt: string
+}
+
+/** Self-reported study time on a Tech Academy topic. */
+export interface TechStudyLog {
+  id: string
+  topicId: string
+  localDate: LocalDateKey
+  hours: number
+  createdAt: string
 }

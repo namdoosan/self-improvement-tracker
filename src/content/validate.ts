@@ -9,7 +9,6 @@ import type {
   ReasoningExercise,
   ReviewActivity,
   Rubric,
-  TechRoadmapWeek,
 } from './types'
 
 interface ContentPack {
@@ -17,7 +16,6 @@ interface ContentPack {
   questions: QuizQuestion[]
   reviews: ReviewActivity[]
   days: CurriculumDay[]
-  roadmap: TechRoadmapWeek[]
   authoredIds: ReadonlySet<string>
   english?: EnglishActivity[]
   exercises?: ReasoningExercise[]
@@ -141,11 +139,6 @@ export function validateContent(pack: ContentPack): string[] {
       if (!covered || !lessonIds.has(covered.activityId))
         fail(`${review.id}: covers day ${day}, which has no authored lesson`)
     }
-  }
-  for (const week of pack.roadmap) {
-    for (const id of week.lessonIds)
-      if (!lessonIds.has(id))
-        fail(`Tech week ${week.week}: unknown lesson ${id}`)
   }
   // English activities
   if (new Set(english.map((a) => a.id)).size !== english.length)
