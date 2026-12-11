@@ -71,6 +71,8 @@ The development server (`npm run dev`) does not register the service worker.
 `netlify.toml` holds the settings: build command, `dist` folder, the single-page
 app redirect, and cache headers so updates reach installed copies.
 
+- **From this computer:** after `npx netlify-cli login` once, `npm run deploy`
+  builds and publishes to the linked site (`.netlify/` holds the link).
 - **Quickest:** run `npm run build`, then drag the `dist` folder onto
   <https://app.netlify.com/drop>. Repeat for each new version.
 - **Automatic:** push this repository to GitHub (or GitLab), then in Netlify
