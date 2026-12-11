@@ -44,6 +44,16 @@ describe('review schedule', () => {
     expect(run(Array<ReviewGrade>(20).fill('again')).state.easeFactor).toBe(1.3)
   })
 
+  it('gives easy recalls the longest gaps and raises ease up to 3.0', () => {
+    expect(run(['easy', 'easy', 'easy']).intervals).toEqual([4, 10, 36]) // 10 × ease 2.8 × 1.3
+    expect(
+      nextSchedule(newScheduleState(), 'easy', today).intervalDays,
+    ).toBeGreaterThan(
+      nextSchedule(newScheduleState(), 'good', today).intervalDays,
+    )
+    expect(run(Array<ReviewGrade>(20).fill('easy')).state.easeFactor).toBe(3)
+  })
+
   it('always moves a hard item forward by at least one day', () => {
     const { intervals } = run(['hard', 'hard', 'hard'])
     expect(intervals).toEqual([2, 3, 4])

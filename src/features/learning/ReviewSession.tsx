@@ -40,6 +40,7 @@ export function ReviewSession({ review }: { review: ReviewActivity }) {
         eyebrow="Weekly Review & Reflection"
         title={review.title}
         description={review.summary}
+        back={{ to: '/knowledge', label: 'Knowledge Academy' }}
       />
       <Card className="space-y-2">
         <h2 className="text-xl">How this works</h2>

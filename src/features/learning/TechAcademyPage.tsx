@@ -75,6 +75,8 @@ export function TechAcademyPage() {
       <PageHeader
         title={techModule.label}
         description={techModule.description}
+        mascot="thinking"
+        back={{ to: '/learn', label: 'Learn' }}
       />
       <p className="mb-6 max-w-3xl rounded-xl bg-secondary px-4 py-3 text-sm text-pretty text-secondary-foreground">
         Each topic is a starting point: find your own material online and give

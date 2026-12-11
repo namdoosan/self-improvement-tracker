@@ -11,6 +11,8 @@ export function MemoryLayout() {
       <PageHeader
         title={memoryModule.label}
         description={memoryModule.description}
+        mascot="thinking"
+        back={{ to: '/learn', label: 'Learn' }}
       />
       <SectionNav
         label="Memory Training sections"

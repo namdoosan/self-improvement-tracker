@@ -168,7 +168,7 @@ export interface ReviewSchedule {
   repetitions: number
   lapses: number
   lastReviewedAt?: string
-  lastGrade?: 'again' | 'hard' | 'good'
+  lastGrade?: 'again' | 'hard' | 'good' | 'easy'
 }
 
 /** History of every review grade, for analytics and recalculation. */
@@ -176,7 +176,7 @@ export interface ReviewEvent {
   id: string
   itemType: ReviewItemType
   itemId: string
-  grade: 'again' | 'hard' | 'good'
+  grade: 'again' | 'hard' | 'good' | 'easy'
   localDate: LocalDateKey
   reviewedAt: string
 }

@@ -1,6 +1,6 @@
 import { Navigate, type RouteObject } from 'react-router'
 import { AppLayout } from '@/app/layouts/AppLayout'
-import { LearnHubPage, ReflectHubPage } from '@/app/pages/HubPages'
+import { ReflectHubPage } from '@/app/pages/HubPages'
 import { MorePage } from '@/app/pages/MorePage'
 import { NotFoundPage } from '@/app/pages/NotFoundPage'
 import { RouteError } from '@/components/shared/RouteError'
@@ -163,7 +163,10 @@ export const routes: RouteObject[] = [
               },
             ],
           },
-          { path: 'learn', element: <LearnHubPage /> },
+          {
+            path: 'learn',
+            lazy: async () => ({ Component: (await learning()).LearnHubPage }),
+          },
           { path: 'reflect', element: <ReflectHubPage /> },
           {
             path: 'knowledge',

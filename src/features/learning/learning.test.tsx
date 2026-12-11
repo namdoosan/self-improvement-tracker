@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { techTopics } from '@/content/tech/topics'
 import { db } from '@/database/db'
 import { renderApp } from '@/test/render'
 
@@ -167,5 +168,41 @@ describe('Tech Academy', () => {
     )
     expect(await within(card).findByText('Done')).toBeInTheDocument()
     await waitFor(async () => expect(await db.xpTransactions.count()).toBe(1))
+  })
+})
+
+describe('Learn hub', () => {
+  it('filters by category and search, and shows real progress', async () => {
+    await db.techTopicProgress.add({
+      topicId: techTopics[0].id,
+      status: 'done',
+      startedAt: '',
+      updatedAt: '',
+    })
+    const { user } = renderApp('/learn')
+    expect(
+      await screen.findByText(`1 of ${techTopics.length} topics done`),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('radio', { name: 'Skills' }))
+    const main = screen.getByRole('main')
+    expect(
+      within(main).getByRole('link', { name: /English Lab/ }),
+    ).toBeInTheDocument()
+    expect(
+      within(main).queryByRole('link', { name: /Tech Academy/ }),
+    ).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('radio', { name: 'All' }))
+    await user.type(
+      screen.getByRole('searchbox', { name: 'Search learning areas' }),
+      'flashcards',
+    )
+    expect(
+      within(main).getAllByRole('link', { name: /Memory Training/ }),
+    ).toHaveLength(1)
+    expect(
+      within(main).queryByRole('link', { name: /English Lab/ }),
+    ).not.toBeInTheDocument()
   })
 })

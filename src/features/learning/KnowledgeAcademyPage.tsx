@@ -47,6 +47,8 @@ export function KnowledgeAcademyPage() {
       <PageHeader
         title={knowledgeModule.label}
         description={knowledgeModule.description}
+        mascot="thinking"
+        back={{ to: '/learn', label: 'Learn' }}
       />
 
       <Card className="mb-8 space-y-4">

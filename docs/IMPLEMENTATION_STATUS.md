@@ -366,8 +366,8 @@ restyles the existing app; no feature or stored data was removed.
 | ---- | ---------------------------------------------------------------------- | ------- |
 | R1   | Tokens, fonts, layout, navigation, base components, mascot, PWA assets | Done    |
 | R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Done    |
-| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Next    |
-| R4   | Reflect: journal, focus, vault, progress restyled                      | Planned |
+| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Done    |
+| R4   | Reflect: journal, focus, vault, progress restyled                      | Next    |
 | R5   | Settings, install help, offline verification                           | Planned |
 
 R1 changes:
@@ -412,3 +412,15 @@ R2 changes (2026-12-11):
 - Workout log: optional intensity (easy / moderate / hard); no schema change.
 - Not built: water reminders (a web page cannot reliably notify while closed), toasts
   (inline live-region messages are used instead).
+
+R3 changes (2026-12-11):
+
+- Learn hub (`/learn`, in the learning chunk): learning streak (consecutive learning days;
+  Tech Academy study logs now count as learning days too), search, category filter (All,
+  Tech, Knowledge, Skills), and per-module progress from stored data (topics done, curriculum
+  day and completions, exercises answered, English stage and activities, items due).
+- Reviews: new Easy grade (4 days, then 10, then ease × 1.3; ease +0.15, max 3.0), shown for
+  flashcards; questions and lesson recalls keep three grades. Sessions show a progress bar
+  and a per-grade summary at the end.
+- Learn module pages have Clo in the header and a back link to Learn; detail pages link
+  back to their module.

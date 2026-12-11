@@ -53,6 +53,11 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           }
           title={lesson.title}
           description={lesson.summary}
+          back={
+            lesson.track === 'tech'
+              ? { to: '/tech', label: 'Tech Academy' }
+              : { to: '/knowledge', label: 'Knowledge Academy' }
+          }
         />
         <p className="-mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">

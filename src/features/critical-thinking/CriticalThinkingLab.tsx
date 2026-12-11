@@ -18,7 +18,12 @@ export function CriticalThinkingLab() {
 
   return (
     <>
-      <PageHeader title={labModule.label} description={labModule.description} />
+      <PageHeader
+        title={labModule.label}
+        description={labModule.description}
+        mascot="thinking"
+        back={{ to: '/learn', label: 'Learn' }}
+      />
       <div className="space-y-6">
         <RubricOverview rubric={reasoningRubric} />
         <ul className="grid gap-4 md:grid-cols-2">

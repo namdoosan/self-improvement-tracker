@@ -104,6 +104,7 @@ function Exercise({ exercise }: { exercise: ReasoningExercise }) {
         eyebrow={exercise.skill}
         title={exercise.title}
         description={exercise.summary}
+        back={{ to: '/critical-thinking', label: 'Critical Thinking Lab' }}
       />
 
       <section aria-labelledby="case-heading" className="space-y-4">

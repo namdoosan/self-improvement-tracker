@@ -101,6 +101,7 @@ export function PlacementPage() {
       </Link>
       <PageHeader
         title="English placement assessment"
+        back={{ to: '/english', label: 'English Lab' }}
         description="An estimated starting point for practice, covering grammar, vocabulary, reading, and practical use. It is not an official CEFR certificate."
       />
 

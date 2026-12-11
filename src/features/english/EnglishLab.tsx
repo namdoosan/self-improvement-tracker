@@ -41,6 +41,8 @@ export function EnglishLab() {
       <PageHeader
         title={englishModule.label}
         description={englishModule.description}
+        mascot="welcome"
+        back={{ to: '/learn', label: 'Learn' }}
       />
 
       <div className="space-y-8">

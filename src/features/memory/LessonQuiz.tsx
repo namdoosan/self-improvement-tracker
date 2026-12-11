@@ -24,7 +24,11 @@ export function LessonQuiz() {
       >
         <ArrowLeft aria-hidden="true" /> Back to the lesson
       </Link>
-      <PageHeader eyebrow="Lesson quiz" title={lesson.title} />
+      <PageHeader
+        eyebrow="Lesson quiz"
+        title={lesson.title}
+        back={{ to: '/memory', label: 'Memory Training' }}
+      />
       <QuizRunner
         key={lesson.id}
         quizId={`lesson:${lesson.id}`}

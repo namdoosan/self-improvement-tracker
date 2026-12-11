@@ -122,14 +122,22 @@ describe('Review queue', () => {
     await user.click(await screen.findByRole('button', { name: 'Show answer' }))
     await user.click(screen.getByRole('button', { name: /^Good/ }))
     expect(await screen.findByText('Item 2 of 5')).toBeInTheDocument()
+    await user.click(await screen.findByRole('button', { name: 'Show answer' }))
+    await user.click(screen.getByRole('button', { name: /^Easy/ }))
+    expect(await screen.findByText('Item 3 of 5')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'End session' }))
     expect(
-      await screen.findByText(/Review session complete: 1 item reviewed/),
+      await screen.findByText(/Review session complete: 2 items reviewed/),
     ).toBeInTheDocument()
+    expect(screen.getByText('Good 1 · Easy 1')).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: '4 items due' }),
+      screen.getByRole('heading', { name: '3 items due' }),
     ).toBeInTheDocument()
+    // Easy gives the longest first gap.
+    expect(
+      (await db.reviewSchedules.toArray()).map((s) => s.intervalDays).sort(),
+    ).toEqual([0, 0, 0, 3, 4])
   })
 })
 

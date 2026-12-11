@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { CheckCircle2 } from 'lucide-react'
+import { ProgressBar } from '@/components/shared/ProgressBar'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { getLesson, getQuestion } from '@/content'
@@ -31,6 +32,9 @@ import { useDueSummary } from './hooks'
 import { QuestionView } from './QuestionView'
 
 const SESSION_LIMIT = 20
+const ALL_GRADES: ReviewGrade[] = ['again', 'hard', 'good', 'easy']
+
+type GradeCounts = Partial<Record<ReviewGrade, number>>
 
 const typeLabels = {
   flashcard: 'flashcards',
@@ -42,7 +46,10 @@ export function ReviewQueue() {
   const today = useToday()
   const summary = useDueSummary(today)
   const [session, setSession] = useState<ReviewSchedule[] | null>(null)
-  const [finished, setFinished] = useState<number | null>(null)
+  const [finished, setFinished] = useState<{
+    count: number
+    byGrade: GradeCounts
+  } | null>(null)
 
   if (!summary) return <LoadingState />
 
@@ -50,9 +57,9 @@ export function ReviewQueue() {
     return (
       <ReviewSession
         items={session}
-        onFinish={(count) => {
+        onFinish={(count, byGrade) => {
           setSession(null)
-          setFinished(count)
+          setFinished({ count, byGrade })
           inBackground(reviewRepo.completeReviewSession(count, today))
         }}
       />
@@ -69,9 +76,24 @@ export function ReviewQueue() {
   return (
     <div className="space-y-6">
       {finished !== null && (
-        <output className="flex items-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm text-accent-foreground">
-          <CheckCircle2 className="size-4" aria-hidden="true" /> Review session
-          complete: {finished} {finished === 1 ? 'item' : 'items'} reviewed.
+        <output className="flex items-start gap-2 rounded-lg bg-sage/10 px-4 py-3 text-sm">
+          <CheckCircle2
+            className="mt-0.5 size-4 shrink-0 text-sage"
+            aria-hidden="true"
+          />
+          <span>
+            <span className="font-bold">
+              Review session complete: {finished.count}{' '}
+              {finished.count === 1 ? 'item' : 'items'} reviewed.
+            </span>
+            {finished.count > 0 && (
+              <span className="block text-muted-foreground">
+                {ALL_GRADES.filter((g) => finished.byGrade[g])
+                  .map((g) => `${gradeLabels[g].label} ${finished.byGrade[g]}`)
+                  .join(' · ')}
+              </span>
+            )}
+          </span>
         </output>
       )}
       <p className="max-w-2xl text-sm text-muted-foreground">
@@ -127,7 +149,7 @@ function ReviewSession({
   onFinish,
 }: {
   items: ReviewSchedule[]
-  onFinish: (count: number) => void
+  onFinish: (count: number, byGrade: GradeCounts) => void
 }) {
   const today = useToday()
   const userCards = useLiveQuery(
@@ -136,6 +158,7 @@ function ReviewSession({
   )
   const [index, setIndex] = useState(0)
   const [reviewed, setReviewed] = useState(0)
+  const [byGrade, setByGrade] = useState<GradeCounts>({})
   const { error, run } = useAction()
 
   if (!userCards) return <LoadingState />
@@ -150,8 +173,12 @@ function ReviewSession({
     )
       return
     const count = reviewed + (grade ? 1 : 0)
+    const counts = grade
+      ? { ...byGrade, [grade]: (byGrade[grade] ?? 0) + 1 }
+      : byGrade
     setReviewed(count)
-    if (index + 1 >= items.length) onFinish(count)
+    setByGrade(counts)
+    if (index + 1 >= items.length) onFinish(count, counts)
     else setIndex(index + 1)
   }
 
@@ -189,14 +216,19 @@ function ReviewSession({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
+      <div className="flex items-center justify-between gap-4 text-sm font-bold">
         <span aria-live="polite">
           Item {index + 1} of {items.length}
         </span>
-        <Button variant="ghost" size="sm" onClick={() => onFinish(reviewed)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => onFinish(reviewed, byGrade)}
+        >
           End session
         </Button>
       </div>
+      <ProgressBar value={index} max={items.length} />
       {error && <ErrorMessage>{error}</ErrorMessage>}
       {card ?? (
         <Card className="space-y-3">
@@ -213,17 +245,24 @@ function ReviewSession({
 function GradeButtons({
   onGrade,
   labels,
+  grades = ALL_GRADES,
 }: {
   onGrade: (g: ReviewGrade) => void
-  labels?: Record<ReviewGrade, string>
+  labels?: Partial<Record<ReviewGrade, string>>
+  grades?: ReviewGrade[]
 }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-3">
-      {(['again', 'hard', 'good'] as const).map((g) => (
+    <div
+      className={cn(
+        'grid gap-2',
+        grades.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'sm:grid-cols-3',
+      )}
+    >
+      {grades.map((g) => (
         <Button
           key={g}
           variant={g === 'good' ? 'default' : 'outline'}
-          className="h-auto flex-col py-2"
+          className="h-auto min-h-14 flex-col gap-0.5 rounded-md py-2 whitespace-normal"
           onClick={() => onGrade(g)}
         >
           <span>{labels?.[g] ?? gradeLabels[g].label}</span>
@@ -353,6 +392,7 @@ function LessonRecall({
           </ul>
           <GradeButtons
             onGrade={onGrade}
+            grades={['again', 'hard', 'good']}
             labels={{
               again: 'Not yet',
               hard: 'Partly',

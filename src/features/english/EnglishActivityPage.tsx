@@ -83,6 +83,7 @@ function Activity({ activity }: { activity: EnglishActivity }) {
         eyebrow={`${skillLabels[activity.skill]} · ${activity.level} · about ${activity.estimatedMinutes} min`}
         title={activity.title}
         description={activity.summary}
+        back={{ to: '/english', label: 'English Lab' }}
       />
 
       {activity.skill === 'grammar' && (

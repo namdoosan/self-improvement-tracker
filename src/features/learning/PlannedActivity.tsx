@@ -13,6 +13,7 @@ export function PlannedActivity({ day }: { day: CurriculumDay }) {
       <PageHeader
         eyebrow={`Day ${day.day} · ${themeLabels[day.theme]}`}
         title={day.topic}
+        back={{ to: '/knowledge', label: 'Knowledge Academy' }}
       />
       <Card className="space-y-3">
         <p className="inline-flex items-center gap-2 font-medium">

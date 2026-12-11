@@ -13,16 +13,23 @@ const FIRST_WEEK = curriculumDays.slice(0, 7).map((d) => d.activityId)
 
 /** Distinct local days with any recorded learning activity (lessons, quizzes, reviews, reasoning, English). */
 export async function learningDays(): Promise<Set<LocalDateKey>> {
-  const [quizDays, reviewDays, reasoningDays, englishDays, progress] =
+  const [quizDays, reviewDays, reasoningDays, englishDays, techDays, progress] =
     await Promise.all([
       db.quizAttempts.orderBy('localDate').uniqueKeys(),
       db.reviewEvents.orderBy('localDate').uniqueKeys(),
       db.reasoningResponses.orderBy('localDate').uniqueKeys(),
       db.englishAssessments.orderBy('localDate').uniqueKeys(),
+      db.techStudyLogs.orderBy('localDate').uniqueKeys(),
       db.lessonProgress.toArray(),
     ])
   const days = new Set<LocalDateKey>(
-    [...quizDays, ...reviewDays, ...reasoningDays, ...englishDays].map(String),
+    [
+      ...quizDays,
+      ...reviewDays,
+      ...reasoningDays,
+      ...englishDays,
+      ...techDays,
+    ].map(String),
   )
   for (const p of progress) {
     days.add(toLocalDateKey(new Date(p.startedAt)))
