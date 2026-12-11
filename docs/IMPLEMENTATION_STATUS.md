@@ -412,4 +412,3 @@ R2 changes (2026-12-11):
 - Workout log: optional intensity (easy / moderate / hard); no schema change.
 - Not built: water reminders (a web page cannot reliably notify while closed), toasts
   (inline live-region messages are used instead).
-
