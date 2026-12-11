@@ -2,7 +2,7 @@ import type { LocalDateKey } from '@/lib/date'
 import { createId, nowIso } from '@/lib/id'
 import { xpEvents } from '@/services/gamification/xp'
 import { db } from '../db'
-import type { JournalEntry, Mood, MoodLog } from '../schema'
+import type { CheckInMood, JournalEntry, MoodLog } from '../schema'
 import { awardXp } from './xpRepository'
 
 type EntryFields = Pick<JournalEntry, 'localDate' | 'title' | 'content'>
@@ -36,20 +36,32 @@ export async function deleteEntry(id: string) {
   await db.journalEntries.delete(id)
 }
 
-export async function addMood(
+/**
+ * The day's mood check-in: one per day, editable. Updates the day's latest log if there
+ * is one (older days may hold several from before the redesign), otherwise adds one.
+ */
+export async function saveDailyMood(
   localDate: LocalDateKey,
-  mood: Mood,
+  mood: CheckInMood,
   note?: string,
-): Promise<string> {
-  const id = createId()
-  await db.moodLogs.add({
-    id,
-    localDate,
-    mood,
-    note: note?.trim() || undefined,
-    createdAt: nowIso(),
+) {
+  await db.transaction('rw', db.moodLogs, async () => {
+    const logs = await db.moodLogs
+      .where('localDate')
+      .equals(localDate)
+      .sortBy('createdAt')
+    const latest = logs[logs.length - 1]
+    const fields = { mood, note: note?.trim() || undefined }
+    if (latest)
+      await db.moodLogs.update(latest.id, { ...fields, updatedAt: nowIso() })
+    else
+      await db.moodLogs.add({
+        ...fields,
+        id: createId(),
+        localDate,
+        createdAt: nowIso(),
+      })
   })
-  return id
 }
 
 export function listMoodsBetween(

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { StatTile } from '@/components/shared/StatTile'
 import { weekSummary } from '@/database/repositories/weekRepository'
@@ -20,24 +20,27 @@ export function WeekSummary() {
   return (
     <section aria-labelledby="this-week" className="mt-8 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="this-week" className="text-xl">
+        <h2
+          id="this-week"
+          className="text-[22px] leading-[30px] font-extrabold"
+        >
           This week
         </h2>
         <Link
           to="/progress"
-          className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary hover:underline"
         >
-          All progress <ArrowRight className="size-4" aria-hidden="true" />
+          All progress <ChevronRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
       {empty ? (
-        <p className="rounded-xl border border-dashed border-border px-5 py-4 text-sm text-muted-foreground">
+        <p className="rounded-lg border border-border-subtle bg-card px-5 py-4 text-sm text-muted-foreground shadow-card">
           Your weekly summary appears here once you record learning activity
           this week. Level {level.level} · {level.name} · {week.totalXp} XP so
           far.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <StatTile label="Learning days" value={week.activeDays} />
           <StatTile label="Lessons completed" value={week.lessonsCompleted} />
           <StatTile label="Items recalled" value={week.reviews} />

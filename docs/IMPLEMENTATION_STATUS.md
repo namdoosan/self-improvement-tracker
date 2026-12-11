@@ -365,8 +365,8 @@ restyles the existing app; no feature or stored data was removed.
 | Step | Scope                                                                  | Status  |
 | ---- | ---------------------------------------------------------------------- | ------- |
 | R1   | Tokens, fonts, layout, navigation, base components, mascot, PWA assets | Done    |
-| R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Next    |
-| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Planned |
+| R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Done    |
+| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Next    |
 | R4   | Reflect: journal, focus, vault, progress restyled                      | Planned |
 | R5   | Settings, install help, offline verification                           | Planned |
 
@@ -388,3 +388,28 @@ R1 changes:
 - Clo, the original mascot (`src/components/shared/Mascot.tsx`), with six poses as inline
   SVG; used in the header, sidebar, page headers, and empty states. Favicon and PWA icons
   redrawn from it.
+
+R2 changes (2026-12-11):
+
+- Schema v8 adds `waterLogs` (per day, goal snapshot), `sleepLogs` (per wake-up date,
+  duration derived across midnight), and `periodLogs` (start, optional end, flow,
+  symptoms). Adds tables only; existing data is untouched (migration test v7 → v8).
+- Mood: eight check-in moods; one check-in per day, edited in place
+  (`saveDailyMood`). Older values (`great`, `good`, `neutral`, `low-energy`) stay valid and
+  still display. Mood moved from Journal to `/habits/mood`; `/journal/mood` redirects.
+- My Habit Tracker (`/habits`): today's x / y (water goal reached, mood, sleep, each active
+  habit), "showing up" streak (days with at least one item; an empty today does not break
+  it), week calendar with day details, tracker rows, custom habit check-offs, weekly
+  totals. Detail screens: water (+1 with double-tap guard, undo, goal, 7-day chart), mood,
+  sleep, period (month calendar, legend, estimates with an explicit not-medical /
+  not-contraception note, overlap validation), manage habits (`/habits/manage`;
+  `/routine/habits` redirects).
+- Cycle estimates (`src/services/habits/cycle.ts`): average of up to six recent cycles
+  (gaps outside 15–60 days ignored as missed logs), default 28/5 days; fertile window =
+  ovulation (next start − 14) − 5 … + 1. Estimates are never shown for past days.
+- Home: greeting with Clo, Today's progress hero (tracker x / y, XP earned today), routine
+  preview, lesson, review, this week, backup reminder.
+- Workout log: optional intensity (easy / moderate / hard); no schema change.
+- Not built: water reminders (a web page cannot reliably notify while closed), toasts
+  (inline live-region messages are used instead).
+

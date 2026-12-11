@@ -89,3 +89,13 @@ export function minutesOfDay(time: string): number {
   const [h, m] = time.split(':').map(Number)
   return h * 60 + m
 }
+
+/** `YYYY-MM` of a date key. */
+export const monthOf = (date: LocalDateKey) => date.slice(0, 7)
+
+/** The `YYYY-MM` month `delta` months after `month`. */
+export function shiftMonth(month: string, delta: number): string {
+  const [y, m] = month.split('-').map(Number)
+  const d = new Date(y, m - 1 + delta, 1, 12)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+}

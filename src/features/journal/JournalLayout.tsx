@@ -16,7 +16,6 @@ export function JournalLayout() {
         label="Journal & Focus sections"
         items={[
           { to: '/journal', label: 'Journal', end: true },
-          { to: '/journal/mood', label: 'Mood' },
           { to: '/journal/focus', label: 'Focus timer' },
           { to: '/journal/distractions', label: 'Distractions' },
         ]}

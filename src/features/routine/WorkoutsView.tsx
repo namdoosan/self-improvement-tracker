@@ -12,7 +12,7 @@ import { Dialog } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
 import { fieldProps, inputClass } from '@/components/ui/field-props'
 import * as workoutRepo from '@/database/repositories/workoutRepository'
-import type { WorkoutLog } from '@/database/schema'
+import type { WorkoutIntensity, WorkoutLog } from '@/database/schema'
 import { useAction } from '@/hooks/useAction'
 import { useToday } from '@/hooks/useToday'
 import { formatLocalDate } from '@/lib/date'
@@ -21,6 +21,7 @@ import type { DraftErrors } from '@/services/routine/routine'
 import {
   describeWorkout,
   draftToWorkoutFields,
+  intensityLabels,
   validateWorkoutDraft,
   workoutToDraft,
   type WorkoutDraft,
@@ -247,6 +248,26 @@ function WorkoutForm({
           min: 0,
         })}
       </div>
+      <Field label="Intensity" htmlFor="workout-intensity" optional>
+        <select
+          {...fieldProps('workout-intensity')}
+          className={cn(inputClass, 'h-12')}
+          value={draft.intensity}
+          onChange={(e) =>
+            setDraft((d) => ({
+              ...d,
+              intensity: e.target.value as WorkoutDraft['intensity'],
+            }))
+          }
+        >
+          <option value="">Not recorded</option>
+          {(Object.keys(intensityLabels) as WorkoutIntensity[]).map((k) => (
+            <option key={k} value={k}>
+              {intensityLabels[k]}
+            </option>
+          ))}
+        </select>
+      </Field>
       <Field
         label="Notes"
         htmlFor="workout-notes"

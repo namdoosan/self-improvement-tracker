@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils'
 import { summarizeHabit } from '@/services/routine/routine'
 import { useHabits } from './hooks'
 
+/** Add, edit, pause, and delete custom habits, and edit any of the last seven days' logs. */
 export function HabitsView() {
   const today = useToday()
   const from = addDays(today, -6)

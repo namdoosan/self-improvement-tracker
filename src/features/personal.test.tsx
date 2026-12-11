@@ -80,26 +80,6 @@ describe('Journal', () => {
   })
 })
 
-describe('Mood check-in', () => {
-  it('is optional: it can be skipped, and a saved check-in is only counted', async () => {
-    const { user } = renderApp('/journal/mood')
-    const save = await screen.findByRole('button', { name: 'Save check-in' })
-    expect(save).toBeDisabled()
-    await user.click(screen.getByRole('radio', { name: 'Tired' }))
-    await user.click(save)
-    await waitFor(async () => expect(await db.moodLogs.count()).toBe(1))
-    expect(
-      await screen.findByText(/Today you recorded: Tired/),
-    ).toBeInTheDocument()
-    expect(screen.getByText(/not a health assessment/)).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Skip' }))
-    expect(
-      screen.queryByRole('button', { name: 'Save check-in' }),
-    ).not.toBeInTheDocument()
-  })
-})
-
 describe('Focus timer', () => {
   it('starts, pauses, survives a reload, and records when finished early', async () => {
     const first = renderApp('/journal/focus')

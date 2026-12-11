@@ -38,11 +38,11 @@ export function BackupReminder() {
   return (
     <aside
       aria-label="Backup reminder"
-      className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-border-subtle bg-secondary px-4 py-3 text-sm text-secondary-foreground"
+      className="mt-6 flex flex-wrap items-center gap-3 rounded-lg bg-secondary px-4 py-3 text-sm text-secondary-foreground"
     >
       <p className="min-w-0 flex-1">
-        Your data lives only in this browser. Export a backup now and then so
-        you do not lose it.
+        Your memories matter. Your data lives only in this browser, so export a
+        backup now and then.
       </p>
       <Link
         to="/settings"

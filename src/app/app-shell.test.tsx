@@ -4,8 +4,10 @@ import { moreModules, primaryModules, settingsModule } from '@/app/navigation'
 import { THEME_STORAGE_KEY } from '@/lib/theme'
 import { renderApp } from '@/test/render'
 
-const pageHeading = (name: string) =>
+const pageHeading = (name: string | RegExp) =>
   screen.findByRole('heading', { level: 1, name })
+/** Home's heading is a greeting rather than its module label. */
+const HOME_HEADING = /^Good (morning|afternoon|evening), Clarisca!$/
 
 describe('routes', () => {
   // Guards against navigation items pointing to dead routes.
@@ -13,7 +15,9 @@ describe('routes', () => {
     '%s renders the "%s" page',
     async (path, label) => {
       renderApp(path)
-      expect(await pageHeading(label)).toBeInTheDocument()
+      expect(
+        await pageHeading(path === '/' ? HOME_HEADING : label),
+      ).toBeInTheDocument()
     },
   )
 
@@ -37,7 +41,7 @@ describe('routes', () => {
 describe('navigation', () => {
   it('navigates from the sidebar, marks the current page, and focuses its heading', async () => {
     const { user } = renderApp('/')
-    await pageHeading('Dashboard')
+    await pageHeading(HOME_HEADING)
     const [sidebar] = screen.getAllByRole('navigation', { name: 'Primary' })
 
     await user.click(
@@ -105,7 +109,7 @@ describe('theme', () => {
   it('restores a saved theme on load', async () => {
     localStorage.setItem(THEME_STORAGE_KEY, 'dark')
     renderApp('/')
-    await pageHeading('Dashboard')
+    await pageHeading(HOME_HEADING)
     expect(document.documentElement).toHaveClass('dark')
   })
 
@@ -130,7 +134,7 @@ describe('connectivity', () => {
 
   it('announces when the browser goes offline', async () => {
     renderApp('/')
-    await pageHeading('Dashboard')
+    await pageHeading(HOME_HEADING)
     expect(screen.queryByText('Offline')).not.toBeInTheDocument()
 
     act(() => {

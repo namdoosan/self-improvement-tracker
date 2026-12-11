@@ -1,4 +1,4 @@
-import type { WorkoutLog } from '@/database/schema'
+import type { WorkoutIntensity, WorkoutLog } from '@/database/schema'
 import { isLocalDateKey } from '@/lib/date'
 import type { DraftErrors } from './routine'
 
@@ -9,6 +9,8 @@ export interface WorkoutDraft {
   reps: string
   loadKg: string
   durationMinutes: string
+  /** '' when not recorded. */
+  intensity: WorkoutIntensity | ''
   notes: string
 }
 
@@ -48,6 +50,12 @@ export function validateWorkoutDraft(
   return errors
 }
 
+export const intensityLabels: Record<WorkoutIntensity, string> = {
+  easy: 'Easy',
+  moderate: 'Moderate',
+  hard: 'Hard',
+}
+
 const optionalNumber = (value: string) =>
   value.trim() ? Number(value) : undefined
 
@@ -61,6 +69,7 @@ export function draftToWorkoutFields(
     reps: optionalNumber(draft.reps),
     loadKg: optionalNumber(draft.loadKg),
     durationMinutes: optionalNumber(draft.durationMinutes),
+    intensity: draft.intensity || undefined,
     notes: draft.notes.trim() || undefined,
   }
 }
@@ -77,12 +86,16 @@ export function workoutToDraft(
     reps: text(log?.reps),
     loadKg: text(log?.loadKg),
     durationMinutes: text(log?.durationMinutes),
+    intensity: log?.intensity ?? '',
     notes: log?.notes ?? '',
   }
 }
 
 export function describeWorkout(
-  log: Pick<WorkoutLog, 'sets' | 'reps' | 'loadKg' | 'durationMinutes'>,
+  log: Pick<
+    WorkoutLog,
+    'sets' | 'reps' | 'loadKg' | 'durationMinutes' | 'intensity'
+  >,
 ): string {
   const parts: string[] = []
   if (log.sets && log.reps) parts.push(`${log.sets} × ${log.reps}`)
@@ -90,5 +103,6 @@ export function describeWorkout(
   else if (log.reps) parts.push(`${log.reps} reps`)
   if (log.loadKg !== undefined) parts.push(`${log.loadKg} kg`)
   if (log.durationMinutes) parts.push(`${log.durationMinutes} min`)
+  if (log.intensity) parts.push(intensityLabels[log.intensity])
   return parts.join(' · ')
 }

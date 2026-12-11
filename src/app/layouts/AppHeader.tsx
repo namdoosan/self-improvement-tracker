@@ -11,13 +11,6 @@ import { useNow } from '@/hooks/useNow'
 import { cn } from '@/lib/utils'
 import { toLocalDateKey } from '@/lib/date'
 
-function greetingFor(date: Date): string {
-  const hour = date.getHours()
-  if (hour < 12) return 'Good morning'
-  if (hour < 18) return 'Good afternoon'
-  return 'Good evening'
-}
-
 export function AppHeader() {
   const { resolvedTheme, setPreference } = useTheme()
   const online = useOnlineStatus()
@@ -33,7 +26,9 @@ export function AppHeader() {
     <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-border-subtle bg-background/80 px-4 backdrop-blur-[16px] lg:px-8">
       <Mascot size={40} className="lg:hidden" />
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="truncate text-lg font-extrabold">{greetingFor(now)}</p>
+        <p className="truncate text-lg font-extrabold text-primary lg:hidden">
+          Clarisca
+        </p>
         <p className="truncate text-[13px] font-semibold text-muted-foreground">
           <time dateTime={toLocalDateKey(now)}>
             {now.toLocaleDateString(undefined, {

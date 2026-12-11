@@ -1,18 +1,14 @@
-import { ArrowRight, Library } from 'lucide-react'
-import { Link } from 'react-router'
+import { Library } from 'lucide-react'
 import { isAuthored } from '@/content/availability'
 import { curriculumDays, themeLabels } from '@/content/curriculum/days'
-import { Card } from '@/components/ui/card'
 import { useCurriculumStart, useProgressMap } from '@/features/learning/hooks'
 import { activityPath } from '@/features/learning/paths'
 import { StatusBadge } from '@/features/learning/StatusBadge'
 import { useToday } from '@/hooks/useToday'
 import { activityStatus, journeyPosition } from '@/services/learning/curriculum'
+import { DashboardCard } from './DashboardCard'
 
-const linkClass =
-  'inline-flex items-center gap-1.5 self-start rounded-sm text-sm font-medium underline-offset-4 hover:underline'
-
-export function TodayLessonCard() {
+export function TodayLessonCard({ className }: { className?: string }) {
   const today = useToday()
   const start = useCurriculumStart()
   const progress = useProgressMap()
@@ -54,7 +50,7 @@ export function TodayLessonCard() {
         <p className="text-muted-foreground">
           Day {entry.day} · {themeLabels[entry.theme]}
         </p>
-        <p className="font-semibold">{entry.topic}</p>
+        <p className="text-base font-bold">{entry.topic}</p>
         <StatusBadge
           status={activityStatus(authored, progress!.get(entry.activityId))}
         />
@@ -68,16 +64,13 @@ export function TodayLessonCard() {
   }
 
   return (
-    <Card className="flex flex-col gap-3 transition-shadow hover:shadow-md">
-      <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-        <Library className="size-5" aria-hidden="true" />
-      </span>
-      <h2 className="text-lg leading-snug">What should I learn today?</h2>
-      <div className="flex-1 space-y-1 text-sm">{body}</div>
-      <Link to={link.to} className={linkClass}>
-        {link.label}
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </Link>
-    </Card>
+    <DashboardCard
+      icon={Library}
+      title="Today’s lesson"
+      link={link}
+      className={className}
+    >
+      {body}
+    </DashboardCard>
   )
 }

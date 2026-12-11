@@ -11,4 +11,5 @@ export async function setSetting(key: string, value: unknown): Promise<void> {
 
 export const SETTING_KEYS = {
   curriculumStartDate: 'curriculumStartDate',
+  waterGoal: 'waterGoal',
 } as const

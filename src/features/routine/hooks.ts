@@ -1,5 +1,4 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import * as habitRepo from '@/database/repositories/habitRepository'
 import * as routineRepo from '@/database/repositories/routineRepository'
 import * as workoutRepo from '@/database/repositories/workoutRepository'
 import type { LocalDateKey } from '@/lib/date'
@@ -45,16 +44,6 @@ export function useRoutineWeek(dates: LocalDateKey[]) {
         summary: summarizeDay(items, dayLogs),
       }
     })
-  }, [from, to])
-}
-
-export function useHabits(from: LocalDateKey, to: LocalDateKey) {
-  return useLiveQuery(async () => {
-    const [habits, logs] = await Promise.all([
-      habitRepo.listHabits(),
-      habitRepo.listHabitLogsBetween(from, to),
-    ])
-    return { habits, logs }
   }, [from, to])
 }
 

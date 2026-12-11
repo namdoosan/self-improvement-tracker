@@ -422,10 +422,7 @@ function DeleteCard() {
         routine, progress, journal, notes, and settings. Export a backup first
         if you might want it later.
       </p>
-      <Button
-        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-        onClick={() => setOpen(true)}
-      >
+      <Button variant="destructive" onClick={() => setOpen(true)}>
         Delete all data…
       </Button>
       <Dialog
@@ -459,7 +456,7 @@ function DeleteCard() {
               Cancel
             </Button>
             <Button
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              variant="destructive"
               disabled={text !== 'DELETE'}
               onClick={() =>
                 run(async () => {

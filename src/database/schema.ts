@@ -93,10 +93,13 @@ export interface HabitLog {
   updatedAt: string
 }
 
+export type WorkoutIntensity = 'easy' | 'moderate' | 'hard'
+
 export interface WorkoutLog {
   id: string
   localDate: LocalDateKey
   exercise: string
+  intensity?: WorkoutIntensity
   sets?: number
   reps?: number
   loadKg?: number
@@ -229,7 +232,21 @@ export interface JournalEntry {
   updatedAt: string
 }
 
-export type Mood = 'great' | 'good' | 'neutral' | 'tired' | 'low-energy'
+/** The eight check-in moods offered since the redesign (DESIGN_SYSTEM §5.9). */
+export type CheckInMood =
+  | 'happy'
+  | 'calm'
+  | 'motivated'
+  | 'tired'
+  | 'stressed'
+  | 'sad'
+  | 'angry'
+  | 'grateful'
+
+/** Moods from the first mood scale: still valid in stored records, no longer offered. */
+export type LegacyMood = 'great' | 'good' | 'neutral' | 'low-energy'
+
+export type Mood = CheckInMood | LegacyMood
 
 /** Optional, self-reported. Shown only as descriptive counts; never interpreted. */
 export interface MoodLog {
@@ -238,6 +255,56 @@ export interface MoodLog {
   mood: Mood
   note?: string
   createdAt: string
+  /** Set when a day's check-in is edited. */
+  updatedAt?: string
+}
+
+/** Glasses of water on one local day. `goal` is a snapshot, so history keeps its own target. */
+export interface WaterLog {
+  localDate: LocalDateKey
+  glasses: number
+  goal: number
+  updatedAt: string
+}
+
+export type SleepQuality = 1 | 2 | 3 | 4 | 5
+
+/** One night, keyed by the local date you woke up. Times are `HH:MM`. */
+export interface SleepLog {
+  localDate: LocalDateKey
+  bedtime: string
+  wakeTime: string
+  /** Derived from the two times, including crossing midnight. */
+  durationMinutes: number
+  quality: SleepQuality
+  note?: string
+  updatedAt: string
+}
+
+export type PeriodFlow = 'light' | 'medium' | 'heavy'
+
+export type PeriodSymptom =
+  | 'cramps'
+  | 'headache'
+  | 'bloating'
+  | 'tender-breasts'
+  | 'acne'
+  | 'back-pain'
+  | 'fatigue'
+  | 'mood-swings'
+  | 'cravings'
+  | 'nausea'
+
+/** One logged period. `endDate` is unset while it is ongoing. Never leaves the device. */
+export interface PeriodLog {
+  id: string
+  startDate: LocalDateKey
+  endDate?: LocalDateKey
+  flow: PeriodFlow
+  symptoms: PeriodSymptom[]
+  note?: string
+  createdAt: string
+  updatedAt: string
 }
 
 export interface FocusSession {

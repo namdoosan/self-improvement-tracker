@@ -12,6 +12,7 @@ import type {
   JournalEntry,
   LessonProgress,
   MoodLog,
+  PeriodLog,
   QuizAttempt,
   ReasoningResponse,
   ReviewEvent,
@@ -20,8 +21,10 @@ import type {
   RoutineTemplate,
   SavedNote,
   SettingRecord,
+  SleepLog,
   TechStudyLog,
   TechTopicProgress,
+  WaterLog,
   WorkoutLog,
   XpTransaction,
 } from './schema'
@@ -59,6 +62,9 @@ export class ClariscaDatabase extends Dexie {
   declare achievementUnlocks: EntityTable<AchievementUnlock, 'achievementId'>
   declare techTopicProgress: EntityTable<TechTopicProgress, 'topicId'>
   declare techStudyLogs: EntityTable<TechStudyLog, 'id'>
+  declare waterLogs: EntityTable<WaterLog, 'localDate'>
+  declare sleepLogs: EntityTable<SleepLog, 'localDate'>
+  declare periodLogs: EntityTable<PeriodLog, 'id'>
 
   constructor(name = DATABASE_NAME) {
     super(name)
@@ -113,6 +119,14 @@ export class ClariscaDatabase extends Dexie {
     this.version(7).stores({
       techTopicProgress: 'topicId, status',
       techStudyLogs: 'id, topicId, localDate',
+    })
+
+    // v8 — My Habit Tracker: water, sleep, and period logs. Adds tables only; mood keeps
+    // using `moodLogs` (old mood values stay valid), so existing data is untouched.
+    this.version(8).stores({
+      waterLogs: 'localDate',
+      sleepLogs: 'localDate',
+      periodLogs: 'id, startDate',
     })
   }
 }

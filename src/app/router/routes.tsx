@@ -28,10 +28,8 @@ const personalRoutes: RouteObject[] = [
         index: true,
         lazy: async () => ({ Component: (await journal()).JournalView }),
       },
-      {
-        path: 'mood',
-        lazy: async () => ({ Component: (await journal()).MoodView }),
-      },
+      // Mood check-ins moved to My Habit Tracker; keep old links working.
+      { path: 'mood', element: <Navigate to="/habits/mood" replace /> },
       {
         path: 'focus',
         lazy: async () => ({ Component: (await journal()).FocusView }),
@@ -120,7 +118,10 @@ export const routes: RouteObject[] = [
                 }),
               },
               // Habits moved to My Habit Tracker; keep old links working.
-              { path: 'habits', element: <Navigate to="/habits" replace /> },
+              {
+                path: 'habits',
+                element: <Navigate to="/habits/manage" replace />,
+              },
               {
                 path: 'workouts',
                 lazy: async () => ({
@@ -131,9 +132,36 @@ export const routes: RouteObject[] = [
           },
           {
             path: 'habits',
-            lazy: async () => ({
-              Component: (await habits()).HabitTrackerPage,
-            }),
+            children: [
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await habits()).HabitTrackerPage,
+                }),
+              },
+              {
+                path: 'water',
+                lazy: async () => ({ Component: (await habits()).WaterPage }),
+              },
+              {
+                path: 'mood',
+                lazy: async () => ({ Component: (await habits()).MoodPage }),
+              },
+              {
+                path: 'sleep',
+                lazy: async () => ({ Component: (await habits()).SleepPage }),
+              },
+              {
+                path: 'period',
+                lazy: async () => ({ Component: (await habits()).PeriodPage }),
+              },
+              {
+                path: 'manage',
+                lazy: async () => ({
+                  Component: (await habits()).ManageHabitsPage,
+                }),
+              },
+            ],
           },
           { path: 'learn', element: <LearnHubPage /> },
           { path: 'reflect', element: <ReflectHubPage /> },

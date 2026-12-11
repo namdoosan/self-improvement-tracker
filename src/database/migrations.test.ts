@@ -40,4 +40,22 @@ describe('schema migrations', () => {
     expect(await current.lessonProgress.count()).toBe(0)
     await current.delete()
   })
+
+  it('upgrades v7 to v8 keeping old mood check-ins and adding the tracker tables', async () => {
+    const name = 'migration-test-v7'
+    const v7 = new Dexie(name)
+    v7.version(7).stores({ moodLogs: 'id, localDate, createdAt' })
+    await v7
+      .table('moodLogs')
+      .add({ id: 'm1', localDate: '2026-12-01', mood: 'great', createdAt: '' })
+    v7.close()
+
+    const current = new ClariscaDatabase(name)
+    await current.open()
+    expect(await current.moodLogs.get('m1')).toMatchObject({ mood: 'great' })
+    expect(await current.waterLogs.count()).toBe(0)
+    expect(await current.sleepLogs.count()).toBe(0)
+    expect(await current.periodLogs.count()).toBe(0)
+    await current.delete()
+  })
 })

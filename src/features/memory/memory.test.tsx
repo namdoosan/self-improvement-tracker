@@ -185,7 +185,11 @@ describe('Dashboard', () => {
     })
     renderApp('/')
     expect(
-      await screen.findByText('1 item is due for review today.'),
+      await screen.findByText(
+        (_, el) =>
+          el?.tagName === 'P' &&
+          el.textContent?.replace(/\s+/g, ' ').trim() === '1 item due today',
+      ),
     ).toBeInTheDocument()
   })
 })

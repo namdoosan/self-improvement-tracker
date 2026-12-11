@@ -1,14 +1,4 @@
-import type { DistractionCategory, Mood } from '@/database/schema'
-
-export const moodLabels: Record<Mood, string> = {
-  great: 'Great',
-  good: 'Good',
-  neutral: 'Neutral',
-  tired: 'Tired',
-  'low-energy': 'Low energy',
-}
-
-export const MOODS = Object.keys(moodLabels) as Mood[]
+import type { DistractionCategory } from '@/database/schema'
 
 export const distractionLabels: Record<DistractionCategory, string> = {
   'social-media': 'Social media',

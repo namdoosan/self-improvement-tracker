@@ -1,12 +1,11 @@
-import { ArrowRight, Brain } from 'lucide-react'
+import { Brain } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Link } from 'react-router'
-import { Card } from '@/components/ui/card'
 import { countDue, nextDueDate } from '@/database/repositories/reviewRepository'
 import { useToday } from '@/hooks/useToday'
 import { formatLocalDate } from '@/lib/date'
+import { DashboardCard } from './DashboardCard'
 
-export function TodayReviewCard() {
+export function TodayReviewCard({ className }: { className?: string }) {
   const today = useToday()
   const data = useLiveQuery(
     async () => ({
@@ -25,23 +24,27 @@ export function TodayReviewCard() {
   else body = 'Your review queue fills as you open lessons and take quizzes.'
 
   return (
-    <Card className="flex flex-col gap-3 transition-shadow hover:shadow-md">
-      <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-        <Brain className="size-5" aria-hidden="true" />
-      </span>
-      <h2 className="text-lg leading-snug">What should I review?</h2>
-      <p
-        className={`flex-1 text-sm ${data?.due ? 'font-semibold' : 'text-muted-foreground'}`}
-      >
-        {body}
-      </p>
-      <Link
-        to={data?.due ? '/memory' : '/memory/assessment'}
-        className="inline-flex items-center gap-1.5 self-start rounded-sm text-sm font-medium underline-offset-4 hover:underline"
-      >
-        {data?.due ? 'Start review' : 'Take the daily assessment'}
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </Link>
-    </Card>
+    <DashboardCard
+      icon={Brain}
+      title="Due for review"
+      link={
+        data?.due
+          ? { to: '/memory', label: 'Start review' }
+          : { to: '/memory/assessment', label: 'Take the daily assessment' }
+      }
+      className={className}
+    >
+      {data?.due ? (
+        <p className="text-[30px] leading-9 font-extrabold">
+          {data.due}
+          <span className="text-base font-bold text-muted-foreground">
+            {' '}
+            {data.due === 1 ? 'item' : 'items'} due today
+          </span>
+        </p>
+      ) : (
+        <p className="text-muted-foreground">{body}</p>
+      )}
+    </DashboardCard>
   )
 }
