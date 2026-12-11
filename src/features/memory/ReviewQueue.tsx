@@ -253,12 +253,12 @@ function FlashcardReview({
       <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
         Flashcard
       </p>
-      <p className="font-serif text-2xl">{front}</p>
+      <p className="text-2xl font-bold">{front}</p>
       {!shown ? (
         <Button onClick={() => setShown(true)}>Show answer</Button>
       ) : (
         <>
-          <div className="space-y-2 border-t border-border pt-4">
+          <div className="space-y-2 border-t border-border-subtle pt-4">
             <p>{back}</p>
             {note && (
               <p className="text-sm text-muted-foreground">
@@ -338,7 +338,7 @@ function LessonRecall({
         rows={4}
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        className={cn(inputClass, 'py-2')}
+        className={cn(inputClass, 'py-3')}
       />
       {!shown ? (
         <Button onClick={() => setShown(true)}>

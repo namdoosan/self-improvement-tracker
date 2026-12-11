@@ -25,12 +25,12 @@ export function QuizHistory() {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+      <div className="overflow-x-auto rounded-xl border border-border-subtle bg-card">
         <table className="w-full text-sm">
           <caption className="sr-only">
             Submitted quizzes, most recent first
           </caption>
-          <thead className="border-b border-border text-left text-xs text-muted-foreground">
+          <thead className="border-b border-border-subtle text-left text-xs text-muted-foreground">
             <tr>
               <th scope="col" className="px-4 py-3 font-medium">
                 Date
@@ -46,7 +46,7 @@ export function QuizHistory() {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-border-subtle">
             {data.items.map((attempt) => (
               <tr key={attempt.id}>
                 <td className="px-4 py-3 whitespace-nowrap">

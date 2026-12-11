@@ -3,7 +3,7 @@ import type { Rubric } from '@/content/types'
 /** Read-only rubric, so learners can see the criteria before they write. */
 export function RubricOverview({ rubric }: { rubric: Rubric }) {
   return (
-    <details className="rounded-xl border border-border bg-card px-5 py-4">
+    <details className="rounded-xl border border-border-subtle bg-card px-5 py-4">
       <summary className="cursor-pointer font-medium">
         How responses are reviewed: the {rubric.dimensions.length}-part rubric
       </summary>

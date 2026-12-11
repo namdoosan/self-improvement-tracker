@@ -54,7 +54,7 @@ export function Markdown({ source }: { source: string }) {
             return (
               <pre
                 key={index}
-                className="overflow-x-auto rounded-lg border border-border bg-muted p-4 font-mono text-sm leading-normal"
+                className="overflow-x-auto rounded-lg border border-border-subtle bg-muted p-4 font-mono text-sm leading-normal"
                 // Scrollable region must be keyboard reachable.
                 tabIndex={0}
                 aria-label={
@@ -82,7 +82,7 @@ export function Markdown({ source }: { source: string }) {
                         <th
                           key={i}
                           scope="col"
-                          className="border border-border bg-muted px-3 py-2 text-left font-semibold"
+                          className="border border-border-subtle bg-muted px-3 py-2 text-left font-semibold"
                         >
                           <InlineText text={cell} />
                         </th>

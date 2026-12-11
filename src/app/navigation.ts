@@ -4,8 +4,11 @@ import {
   CalendarCheck,
   ChartLine,
   CodeXml,
+  Ellipsis,
+  GraduationCap,
+  HeartPulse,
+  House,
   Languages,
-  LayoutDashboard,
   Library,
   NotebookPen,
   Scale,
@@ -40,9 +43,19 @@ export const primaryModules: AppModule[] = [
     group: 'today',
     path: '/',
     label: 'Dashboard',
-    shortLabel: 'Today',
+    shortLabel: 'Home',
     description: 'What to do, learn, and review today.',
-    icon: LayoutDashboard,
+    icon: House,
+  },
+  {
+    id: 'habits',
+    group: 'today',
+    path: '/habits',
+    label: 'My Habit Tracker',
+    shortLabel: 'Habits',
+    description:
+      'Water, mood, sleep, cycle, and the small habits you choose to keep.',
+    icon: HeartPulse,
   },
   {
     id: 'routine',
@@ -144,18 +157,46 @@ export const settingsModule: AppModule = {
   icon: Settings,
 }
 
-const MOBILE_PRIMARY_IDS = ['dashboard', 'routine', 'knowledge', 'memory']
+export const groupModules = (group: NavGroupId) =>
+  primaryModules.filter((m) => m.group === group)
 
-/** Bottom-nav destinations on mobile: do today, learn today, review. */
-export const mobilePrimaryModules = primaryModules.filter((m) =>
-  MOBILE_PRIMARY_IDS.includes(m.id),
-)
+/** Modules reachable from the mobile More screen (not Home, Habits, or a hub). */
+export const moreModules = [getModule('routine'), settingsModule]
 
-/** Everything else, reachable from the mobile More screen. */
-export const moreModules = [
-  ...primaryModules.filter((m) => !MOBILE_PRIMARY_IDS.includes(m.id)),
-  settingsModule,
+export interface BottomNavItem {
+  label: string
+  path: string
+  icon: LucideIcon
+  /** Paths (besides `path`) under which this item counts as current. */
+  owns: string[]
+}
+
+const pathsOf = (modules: AppModule[]) => modules.map((m) => m.path)
+
+/** Mobile bottom navigation (§5.11): Home, Habits, Learn, Reflect, More. */
+export const bottomNavItems: BottomNavItem[] = [
+  { label: 'Home', path: '/', icon: House, owns: [] },
+  { label: 'Habits', path: '/habits', icon: HeartPulse, owns: [] },
+  {
+    label: 'Learn',
+    path: '/learn',
+    icon: GraduationCap,
+    owns: pathsOf(groupModules('learn')),
+  },
+  {
+    label: 'Reflect',
+    path: '/reflect',
+    icon: NotebookPen,
+    owns: pathsOf(groupModules('reflect')),
+  },
+  { label: 'More', path: '/more', icon: Ellipsis, owns: pathsOf(moreModules) },
 ]
+
+/** Whether `pathname` is `path` itself or a page beneath it. */
+export function isWithin(pathname: string, path: string): boolean {
+  if (path === '/') return pathname === '/'
+  return pathname === path || pathname.startsWith(`${path}/`)
+}
 
 export function getModule(id: string): AppModule {
   const found = [...primaryModules, settingsModule].find((m) => m.id === id)

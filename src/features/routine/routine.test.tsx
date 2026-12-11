@@ -140,7 +140,7 @@ describe('Routine editor', () => {
 
 describe('Habits', () => {
   it('marks a habit done today and edits that log with a note', async () => {
-    const { user } = renderApp('/routine/habits')
+    const { user } = renderApp('/habits')
     const toggle = await screen.findByRole('button', {
       name: /^Reading: (Mark done|Done) today$/,
     })

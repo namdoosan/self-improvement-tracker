@@ -48,7 +48,7 @@ export function PromptResponse({
           setStatus('idle')
         }}
         aria-describedby={wordRange ? `${id}-count` : undefined}
-        className={cn(inputClass, 'py-2 leading-relaxed')}
+        className={cn(inputClass, 'py-3 leading-relaxed')}
       />
       {wordRange && (
         <p id={`${id}-count`} className="text-sm text-muted-foreground">

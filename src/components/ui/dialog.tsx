@@ -11,7 +11,7 @@ interface DialogProps {
 }
 
 /**
- * Modal built on the native <dialog>: the browser provides focus trapping,
+ * Modal built on the native <dialog> (bottom sheet below 1024px): the browser provides focus trapping,
  * Escape to close, and returns focus to the opener. Content mounts only while
  * open, so forms start fresh each time.
  */
@@ -39,12 +39,12 @@ export function Dialog({
       onClose={onClose}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      className="m-auto w-[min(100%-2rem,34rem)] rounded-xl border border-border bg-card p-0 text-card-foreground shadow-xl backdrop:bg-black/50"
+      className="m-auto w-[min(100%-2rem,34rem)] rounded-[24px] max-lg:mb-0 max-lg:w-full max-lg:max-w-full max-lg:rounded-b-none max-lg:pb-[env(safe-area-inset-bottom)] border border-border-subtle bg-card p-0 text-card-foreground shadow-float backdrop:bg-black/35"
     >
       {open && (
-        <div className="max-h-[85dvh] overflow-y-auto p-5 md:p-6">
+        <div className="max-h-[85dvh] overflow-y-auto p-6">
           <div className="mb-4 flex items-start justify-between gap-4">
-            <h2 id={titleId} className="pt-1.5 text-xl">
+            <h2 id={titleId} className="pt-1.5 text-xl font-extrabold">
               {title}
             </h2>
             <Button

@@ -307,7 +307,7 @@ function RestoreCard() {
                     ([name, n]) => n > 0 || (state.current[name] ?? 0) > 0,
                   )
                   .map(([name, n]) => (
-                    <tr key={name} className="border-t border-border">
+                    <tr key={name} className="border-t border-border-subtle">
                       <th scope="row" className="py-1.5 text-left font-normal">
                         {name}
                       </th>
@@ -329,7 +329,7 @@ function RestoreCard() {
             <legend className="mb-1 text-sm font-medium">
               How should it be restored?
             </legend>
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-3 text-sm has-checked:border-sage has-checked:bg-accent/60">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-3 text-sm has-checked:border-primary has-checked:bg-secondary">
               <input
                 type="radio"
                 name="restore-strategy"
@@ -343,7 +343,7 @@ function RestoreCard() {
                 on this device is changed or removed.
               </span>
             </label>
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-3 text-sm has-checked:border-sage has-checked:bg-accent/60">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-3 text-sm has-checked:border-primary has-checked:bg-secondary">
               <input
                 type="radio"
                 name="restore-strategy"
@@ -371,7 +371,7 @@ function RestoreCard() {
                 id="replace-confirm"
                 value={confirmText}
                 onChange={(e) => setConfirmText(e.target.value)}
-                className={cn(inputClass, 'h-10 w-48')}
+                className={cn(inputClass, 'h-12 w-48')}
                 autoComplete="off"
               />
             </div>
@@ -449,7 +449,7 @@ function DeleteCard() {
               id="delete-confirm"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className={cn(inputClass, 'h-10 w-48')}
+              className={cn(inputClass, 'h-12 w-48')}
               autoComplete="off"
             />
           </div>

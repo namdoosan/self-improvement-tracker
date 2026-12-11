@@ -78,7 +78,7 @@ export function FocusView() {
         {sessions.length === 0 ? (
           <EmptyState title="No focus sessions in the last 7 days" />
         ) : (
-          <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+          <ul className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-card">
             {sessions.map((s) => (
               <li
                 key={s.id}
@@ -162,7 +162,7 @@ function StartForm({
               onChange={(e) => setMinutes(e.target.value)}
               aria-invalid={!valid || undefined}
               aria-describedby="focus-minutes-hint"
-              className={cn(inputClass, 'h-10 w-28')}
+              className={cn(inputClass, 'h-12 w-28')}
             />
           </div>
         </div>
@@ -185,7 +185,7 @@ function StartForm({
           id="focus-label"
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
         />
       </div>
       <Button disabled={!valid} onClick={() => onStart(value, label)}>
@@ -234,7 +234,7 @@ function RunningTimer({
         {state.taskLabel ? ` · ${state.taskLabel}` : ''}
       </p>
       <p
-        className="font-serif text-6xl tabular-nums"
+        className="font-mono text-6xl tabular-nums"
         role="timer"
         aria-label={`${formatDuration(left)} remaining`}
       >

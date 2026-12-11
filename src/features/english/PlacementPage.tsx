@@ -146,7 +146,7 @@ export function PlacementPage() {
             <tbody>
               {Object.entries(latest.byLevel).map(
                 ([level, { correct, total }]) => (
-                  <tr key={level} className="border-t border-border">
+                  <tr key={level} className="border-t border-border-subtle">
                     <th scope="row" className="py-1.5 text-left font-medium">
                       {level}
                     </th>

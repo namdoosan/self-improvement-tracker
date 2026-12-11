@@ -61,13 +61,13 @@ export function SpeakingTimer({
           : `Plan for ${planningSeconds} seconds, then speak for ${speakingSeconds} seconds.`
 
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-card p-5 text-center">
+    <div className="space-y-4 rounded-xl border border-border-subtle bg-card p-5 text-center">
       <p className="text-sm font-medium" aria-live="polite">
         {label}
       </p>
       {running && (
         <p
-          className="font-serif text-5xl tabular-nums"
+          className="font-mono text-5xl tabular-nums"
           role="timer"
           aria-label={`${format(remaining)} remaining`}
         >

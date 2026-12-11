@@ -3,7 +3,7 @@ import { Moon, Sun, Timer, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import { getActiveFocus } from '@/database/repositories/focusRepository'
 import { useTheme } from '@/app/providers/theme-context'
-import { BrandMark } from '@/components/shared/BrandMark'
+import { Mascot } from '@/components/shared/Mascot'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
@@ -30,11 +30,11 @@ export function AppHeader() {
   )
 
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-border/70 bg-background/75 px-4 backdrop-blur-md md:px-8">
-      <BrandMark className="md:hidden" />
+    <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-border-subtle bg-background/80 px-4 backdrop-blur-[16px] lg:px-8">
+      <Mascot size={40} className="lg:hidden" />
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="truncate font-serif text-lg">{greetingFor(now)}</p>
-        <p className="truncate text-xs text-muted-foreground">
+        <p className="truncate text-lg font-extrabold">{greetingFor(now)}</p>
+        <p className="truncate text-[13px] font-semibold text-muted-foreground">
           <time dateTime={toLocalDateKey(now)}>
             {now.toLocaleDateString(undefined, {
               weekday: 'long',
@@ -48,7 +48,7 @@ export function AppHeader() {
       {/* Live region is always mounted so the change to offline is announced. */}
       <output aria-live="polite">
         {!online && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-bold">
             <WifiOff className="size-3.5" aria-hidden="true" />
             Offline
           </span>
@@ -58,7 +58,7 @@ export function AppHeader() {
       {focusActive && (
         <Link
           to="/journal/focus"
-          className="inline-flex items-center gap-1.5 rounded-full border border-sage bg-accent px-3 py-1 text-xs font-medium text-accent-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-exercise-bg px-3 text-xs font-bold text-exercise-fg"
         >
           <Timer className="size-3.5" aria-hidden="true" />
           Focus session

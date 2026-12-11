@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-07
+Last updated: 2026-12-11
 
 | Phase | Scope                              | Status |
 | ----- | ---------------------------------- | ------ |
@@ -355,3 +355,36 @@ budget of 10 hours.
   same transaction and is revoked if the topic is marked not done.
 - Removed: the 12-week roadmap, the JavaScript closures lesson and its questions, and the
   `/tech/:lessonId` route.
+
+## Redesign R1 — Design System v1.0 foundation (2026-12-11)
+
+Source of truth: `docs/DESIGN_SYSTEM.md`, `src/styles/design-system.css`, and
+`docs/design-reference.png` (handoff package in `clarisca-design-system/`). The redesign
+restyles the existing app; no feature or stored data was removed.
+
+| Step | Scope                                                                  | Status  |
+| ---- | ---------------------------------------------------------------------- | ------- |
+| R1   | Tokens, fonts, layout, navigation, base components, mascot, PWA assets | Done    |
+| R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Next    |
+| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Planned |
+| R4   | Reflect: journal, focus, vault, progress restyled                      | Planned |
+| R5   | Settings, install help, offline verification                           | Planned |
+
+R1 changes:
+
+- Lavender tokens (light/dark) from `design-system.css`, Nunito Variable + DM Mono
+  self-hosted via Fontsource; Latin `.woff2` subsets are precached for offline use.
+- Shadow tokens are named `--app-shadow-*` in `:root`/`.dark` and bridged to Tailwind's
+  `shadow-soft|card|card-hover|float`, so the theme mapping is not self-referential. The
+  global baseline sits in `@layer base` so utilities still override it.
+- Default border colour is `border-subtle` (decorative); inputs and interactive outlines
+  use `border-input` / `border-border` (3:1 non-text contrast).
+- Sidebar and bottom nav switch at 1024px (`lg`). Mobile bottom nav: Home, Habits, Learn,
+  Reflect, More (floating glass pill). New routes: `/habits`, `/learn`, `/reflect`;
+  `/routine/habits` redirects to `/habits`. More lists Daily Routine and Settings.
+- Buttons 48px (44px small), pill radius, `secondary` and `destructive` variants. Inputs
+  48px. Segmented controls and section tabs are pills with a primary selected item.
+  Dialogs are bottom sheets below 1024px.
+- Clo, the original mascot (`src/components/shared/Mascot.tsx`), with six poses as inline
+  SVG; used in the header, sidebar, page headers, and empty states. Favicon and PWA icons
+  redrawn from it.

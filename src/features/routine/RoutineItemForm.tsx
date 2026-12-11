@@ -77,7 +77,7 @@ export function RoutineItemForm({
     >
       <Field label="Title" htmlFor="routine-title" error={errors.title}>
         <input
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={draft.title}
           onChange={(e) => set('title', e.target.value)}
           {...fieldProps('routine-title', errors.title)}
@@ -86,7 +86,7 @@ export function RoutineItemForm({
       <Field label="Description" htmlFor="routine-description" optional>
         <textarea
           rows={2}
-          className={cn(inputClass, 'py-2')}
+          className={cn(inputClass, 'py-3')}
           value={draft.description}
           onChange={(e) => set('description', e.target.value)}
           {...fieldProps('routine-description')}
@@ -101,7 +101,7 @@ export function RoutineItemForm({
         >
           <input
             type="time"
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={draft.startTime}
             onChange={(e) => set('startTime', e.target.value)}
             {...fieldProps('routine-start', errors.startTime)}
@@ -115,7 +115,7 @@ export function RoutineItemForm({
         >
           <input
             type="time"
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={draft.endTime}
             onChange={(e) => set('endTime', e.target.value)}
             {...fieldProps('routine-end', errors.endTime)}
@@ -132,7 +132,7 @@ export function RoutineItemForm({
             inputMode="numeric"
             min={1}
             max={600}
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={draft.targetMinutes}
             onChange={(e) => set('targetMinutes', e.target.value)}
             {...fieldProps('routine-minutes', errors.targetMinutes)}
@@ -141,7 +141,7 @@ export function RoutineItemForm({
       </div>
       <Field label="Category" htmlFor="routine-category">
         <select
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={draft.category}
           onChange={(e) => set('category', e.target.value as RoutineCategory)}
           {...fieldProps('routine-category')}
@@ -163,7 +163,7 @@ export function RoutineItemForm({
           {WEEKDAYS_MONDAY_FIRST.map((day) => (
             <label
               key={day}
-              className="flex h-10 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-border px-2 text-sm has-checked:border-sage has-checked:bg-accent has-checked:font-semibold has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+              className="flex h-10 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-border px-2 text-sm has-checked:border-primary has-checked:bg-secondary has-checked:font-semibold has-checked:text-secondary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
             >
               <input
                 type="checkbox"

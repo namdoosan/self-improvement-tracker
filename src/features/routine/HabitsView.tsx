@@ -38,11 +38,7 @@ export function HabitsView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-xl text-sm text-muted-foreground">
-          Weekly targets are descriptive. Missing a day never resets anything;
-          the counts below simply show the last seven days.
-        </p>
+      <div className="flex justify-end">
         <Button onClick={() => setEditing('new')}>
           <Plus aria-hidden="true" /> Add habit
         </Button>
@@ -73,9 +69,9 @@ export function HabitsView() {
                     !habit.enabled && 'bg-muted/50',
                   )}
                 >
-                  <div className="flex flex-wrap items-start gap-3">
+                  <div className="flex items-start gap-1">
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-sans text-base font-semibold">
+                      <h3 className="text-base font-bold">
                         {habit.name}
                         {!habit.enabled && (
                           <span className="ml-2 text-xs font-medium text-muted-foreground">
@@ -93,34 +89,6 @@ export function HabitsView() {
                         {habit.targetPerWeek} per week
                       </p>
                     </div>
-                    {habit.enabled && (
-                      <Button
-                        size="sm"
-                        variant={
-                          todayLog?.status === 'done' ? 'outline' : 'default'
-                        }
-                        onClick={() =>
-                          run(() =>
-                            todayLog?.status === 'done'
-                              ? habitRepo.deleteHabitLog(habit.id, today)
-                              : habitRepo.setHabitLog(
-                                  habit.id,
-                                  today,
-                                  'done',
-                                  todayLog?.note,
-                                ),
-                          )
-                        }
-                        aria-pressed={todayLog?.status === 'done'}
-                      >
-                        <Check aria-hidden="true" />
-                        {/* Name stays in the accessible label while matching the visible text. */}
-                        <span className="sr-only">{habit.name}: </span>{' '}
-                        {todayLog?.status === 'done'
-                          ? 'Done today'
-                          : 'Mark done today'}
-                      </Button>
-                    )}
                     <Button
                       variant="ghost"
                       size="icon"
@@ -138,6 +106,35 @@ export function HabitsView() {
                       <Trash2 aria-hidden="true" />
                     </Button>
                   </div>
+                  {habit.enabled && (
+                    <Button
+                      size="sm"
+                      className="w-full sm:w-auto"
+                      variant={
+                        todayLog?.status === 'done' ? 'outline' : 'default'
+                      }
+                      onClick={() =>
+                        run(() =>
+                          todayLog?.status === 'done'
+                            ? habitRepo.deleteHabitLog(habit.id, today)
+                            : habitRepo.setHabitLog(
+                                habit.id,
+                                today,
+                                'done',
+                                todayLog?.note,
+                              ),
+                        )
+                      }
+                      aria-pressed={todayLog?.status === 'done'}
+                    >
+                      <Check aria-hidden="true" />
+                      {/* Name stays in the accessible label while matching the visible text. */}
+                      <span className="sr-only">{habit.name}: </span>{' '}
+                      {todayLog?.status === 'done'
+                        ? 'Done today'
+                        : 'Mark done today'}
+                    </Button>
+                  )}
                   <ol
                     className="grid grid-cols-7 gap-1.5"
                     aria-label={`${habit.name}, last 7 days`}
@@ -158,7 +155,7 @@ export function HabitsView() {
                             className={cn(
                               'flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-md border border-border text-xs transition-colors hover:bg-muted',
                               log?.status === 'done' &&
-                                'border-sage bg-accent text-accent-foreground',
+                                'border-exercise-fg bg-exercise-bg font-bold text-exercise-fg',
                               date === today && 'ring-1 ring-ring',
                             )}
                           >
@@ -297,7 +294,7 @@ function HabitForm({
     >
       <Field label="Name" htmlFor="habit-name" error={error}>
         <input
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={name}
           onChange={(e) => setName(e.target.value)}
           {...fieldProps('habit-name', error)}
@@ -305,7 +302,7 @@ function HabitForm({
       </Field>
       <Field label="Description" htmlFor="habit-description" optional>
         <input
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           {...fieldProps('habit-description')}
@@ -317,7 +314,7 @@ function HabitForm({
         hint="Used only as a reference point, never to reset progress."
       >
         <select
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={target}
           onChange={(e) => setTarget(Number(e.target.value))}
           {...fieldProps(
@@ -394,7 +391,7 @@ function HabitLogForm({
       <Field label="Note" htmlFor="habit-note" optional>
         <textarea
           rows={3}
-          className={cn(inputClass, 'py-2')}
+          className={cn(inputClass, 'py-3')}
           value={note}
           onChange={(e) => setNote(e.target.value)}
           {...fieldProps('habit-note')}

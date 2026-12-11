@@ -484,7 +484,7 @@ function AchievementsSection({ unlocked }: { unlocked: Map<string, string> }) {
           return (
             <li
               key={a.id}
-              className={`flex items-start gap-3 rounded-xl border px-4 py-3 ${at ? 'border-sage bg-accent/50' : 'border-dashed border-border'}`}
+              className={`flex items-start gap-3 rounded-xl border px-4 py-3 ${at ? 'border-sage bg-sage/10' : 'border-dashed border-border'}`}
             >
               {at ? (
                 <Award

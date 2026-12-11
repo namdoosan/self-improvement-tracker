@@ -211,7 +211,7 @@ function CardForm({
         error={errors.front}
       >
         <input
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={front}
           onChange={(e) => setFront(e.target.value)}
           {...fieldProps('card-front', errors.front)}
@@ -220,7 +220,7 @@ function CardForm({
       <Field label="Back (answer)" htmlFor="card-back" error={errors.back}>
         <textarea
           rows={3}
-          className={cn(inputClass, 'py-2')}
+          className={cn(inputClass, 'py-3')}
           value={back}
           onChange={(e) => setBack(e.target.value)}
           {...fieldProps('card-back', errors.back)}
@@ -228,7 +228,7 @@ function CardForm({
       </Field>
       <Field label="Related lesson" htmlFor="card-lesson" optional>
         <select
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={lessonId}
           onChange={(e) => setLessonId(e.target.value)}
           {...fieldProps('card-lesson')}

@@ -37,9 +37,9 @@ export function AppLayout() {
         <main
           id={MAIN_ID}
           tabIndex={-1}
-          className="flex-1 px-4 pt-8 pb-28 focus:outline-none md:px-8 md:pb-12"
+          className="flex-1 px-4 pt-6 pb-32 focus:outline-none lg:px-8 lg:pt-8 lg:pb-12"
         >
-          <div className="mx-auto w-full max-w-5xl">
+          <div className="mx-auto w-full max-w-6xl">
             <Outlet />
           </div>
         </main>

@@ -83,7 +83,7 @@ export function NoteForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Type" htmlFor="note-kind">
           <select
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={kind}
             onChange={(e) => setKind(e.target.value as NoteKind)}
             {...fieldProps('note-kind')}
@@ -97,7 +97,7 @@ export function NoteForm({
         </Field>
         <Field label="Title" htmlFor="note-title" error={errors.title}>
           <input
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             {...fieldProps('note-title', errors.title)}
@@ -112,7 +112,7 @@ export function NoteForm({
       >
         <textarea
           rows={6}
-          className={cn(inputClass, 'py-2 leading-relaxed')}
+          className={cn(inputClass, 'py-3 leading-relaxed')}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           {...fieldProps('note-content', errors.content)}
@@ -125,7 +125,7 @@ export function NoteForm({
         optional
       >
         <input
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={tags}
           onChange={(e) => setTags(e.target.value)}
           {...fieldProps('note-tags', undefined, 'Separate tags with commas.')}
@@ -134,7 +134,7 @@ export function NoteForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Related lesson" htmlFor="note-lesson" optional>
           <select
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={lessonId}
             onChange={(e) => setLessonId(e.target.value)}
             {...fieldProps('note-lesson')}
@@ -157,7 +157,7 @@ export function NoteForm({
             type="url"
             inputMode="url"
             placeholder="https://"
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={sourceUrl}
             onChange={(e) => setSourceUrl(e.target.value)}
             {...fieldProps('note-url', errors.sourceUrl)}

@@ -108,7 +108,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
             Practical task
           </h2>
           <Markdown source={lesson.practicalTask.task} />
-          <details className="rounded-xl border border-border bg-card px-5 py-4">
+          <details className="rounded-xl border border-border-subtle bg-card px-5 py-4">
             <summary className="cursor-pointer font-medium">
               Expected outcome (open after you try)
             </summary>
@@ -165,7 +165,7 @@ export function LessonReader({ lesson }: { lesson: Lesson }) {
           {lesson.keyTakeaways.map((takeaway) => (
             <li
               key={takeaway}
-              className="rounded-lg border border-border bg-card px-4 py-3"
+              className="rounded-lg border border-border-subtle bg-card px-4 py-3"
             >
               {takeaway}
             </li>

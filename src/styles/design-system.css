@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/dm-mono/400.css';
+
+/* Clarisca Design System v1.0
+   Semantic tokens for Tailwind CSS v4.
+   Toggle dark mode by adding .dark to <html>.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Semantic colors: light mode */
+  --background: #fbf9ff;
+  --foreground: #2b2142;
+  --card: #ffffff;
+  --card-foreground: #2b2142;
+  --muted: #f1ecf8;
+  --muted-foreground: #5e536f;
+  --primary: #6843d6;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e1ff;
+  --secondary-foreground: #38256a;
+  --accent: #fbe7f0;
+  --accent-foreground: #692541;
+  --sage: #287452;
+  --gold: #875600;
+  --destructive: #b4234b;
+  --destructive-foreground: #ffffff;
+  --border: #8f84a5;
+  --input: #8f84a5;
+  --ring: #6843d6;
+
+  /* Additional surfaces */
+  --border-subtle: #e3ddec;
+  --page-gradient: linear-gradient(
+    135deg,
+    #f6f0ff 0%,
+    #fdf6fb 48%,
+    #f0f5ff 100%
+  );
+
+  /* Habit category colors */
+  --water-bg: #e7f2ff;
+  --water-fg: #205aa8;
+  --mood-bg: #fce9f2;
+  --mood-fg: #942754;
+  --period-bg: #fce8ec;
+  --period-fg: #9b2945;
+  --sleep-bg: #eeeafe;
+  --sleep-fg: #5b3da8;
+  --exercise-bg: #e4f5ec;
+  --exercise-fg: #236348;
+
+  /* Typography */
+  --font-family-sans:
+    'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --app-radius-sm: 8px;
+  --app-radius-md: 14px;
+  --app-radius-lg: 22px;
+  --app-radius-xl: 28px;
+  --app-radius-2xl: 32px;
+  --app-radius-full: 999px;
+
+  /* Spacing reference values */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Shadows */
+  --app-shadow-soft: 0 2px 8px rgba(79, 47, 128, 0.05);
+  --app-shadow-card: 0 8px 28px rgba(79, 47, 128, 0.09);
+  --app-shadow-card-hover: 0 12px 32px rgba(79, 47, 128, 0.14);
+  --app-shadow-float: 0 16px 40px rgba(38, 23, 72, 0.17);
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-slow: 240ms;
+  --motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Semantic colors: dark mode */
+  --background: #15121f;
+  --foreground: #f4f0fc;
+  --card: #211b30;
+  --card-foreground: #f4f0fc;
+  --muted: #2b243b;
+  --muted-foreground: #c1b7d0;
+  --primary: #b69dff;
+  --primary-foreground: #25183f;
+  --secondary: #382e4d;
+  --secondary-foreground: #e9e0ff;
+  --accent: #462b40;
+  --accent-foreground: #ffd8e8;
+  --sage: #8bd6b1;
+  --gold: #ffd27a;
+  --destructive: #ff8fa8;
+  --destructive-foreground: #35101c;
+  --border: #756a85;
+  --input: #756a85;
+  --ring: #c4aeff;
+
+  /* Additional surfaces */
+  --border-subtle: #3b324d;
+  --page-gradient: linear-gradient(
+    135deg,
+    #15121f 0%,
+    #21192f 55%,
+    #191b2d 100%
+  );
+
+  /* Habit category colors */
+  --water-bg: #172f4a;
+  --water-fg: #b4d8ff;
+  --mood-bg: #46283a;
+  --mood-fg: #ffc1dc;
+  --period-bg: #482732;
+  --period-fg: #ffb7c5;
+  --sleep-bg: #30264e;
+  --sleep-fg: #d1c2ff;
+  --exercise-bg: #1e3c32;
+  --exercise-fg: #b5e8ce;
+
+  /* Shadows */
+  --app-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --app-shadow-card: 0 8px 28px rgba(0, 0, 0, 0.26);
+  --app-shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --app-shadow-float: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Tailwind CSS v4 theme bridge. `inline` allows utilities to resolve
+   the values from the active :root/.dark semantic custom properties. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-border-subtle: var(--border-subtle);
+
+  --color-water-bg: var(--water-bg);
+  --color-water-fg: var(--water-fg);
+  --color-mood-bg: var(--mood-bg);
+  --color-mood-fg: var(--mood-fg);
+  --color-period-bg: var(--period-bg);
+  --color-period-fg: var(--period-fg);
+  --color-sleep-bg: var(--sleep-bg);
+  --color-sleep-fg: var(--sleep-fg);
+  --color-exercise-bg: var(--exercise-bg);
+  --color-exercise-fg: var(--exercise-fg);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  --radius-sm: var(--app-radius-sm);
+  --radius-md: var(--app-radius-md);
+  --radius-lg: var(--app-radius-lg);
+  --radius-xl: var(--app-radius-xl);
+  --radius-2xl: var(--app-radius-2xl);
+  --radius-full: var(--app-radius-full);
+
+  /* Shadows are named --app-shadow-* in :root/.dark so these mappings are not self-referential. */
+  --shadow-soft: var(--app-shadow-soft);
+  --shadow-card: var(--app-shadow-card);
+  --shadow-card-hover: var(--app-shadow-card-hover);
+  --shadow-float: var(--app-shadow-float);
+}
+
+/* Global baseline. In the base layer so Tailwind utilities (e.g. text-sm on a button) still win. */
+@layer base {
+  html {
+    min-width: 320px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-family-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--page-gradient);
+    color: var(--foreground);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -76,7 +76,7 @@ export function VaultPage() {
         {error && <ErrorMessage>{error}</ErrorMessage>}
 
         {notes.length > 0 && (
-          <search className="grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
+          <search className="grid gap-3 rounded-xl border border-border-subtle bg-card p-4 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
             <div className="space-y-1">
               <label
                 htmlFor="vault-search"
@@ -89,7 +89,7 @@ export function VaultPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className={cn(inputClass, 'h-10')}
+                className={cn(inputClass, 'h-12')}
               />
             </div>
             <div className="space-y-1">
@@ -100,7 +100,7 @@ export function VaultPage() {
                 id="vault-kind"
                 value={kind}
                 onChange={(e) => setKind(e.target.value as NoteKind | '')}
-                className={cn(inputClass, 'h-10')}
+                className={cn(inputClass, 'h-12')}
               >
                 <option value="">All types</option>
                 {NOTE_KINDS.map((k) => (
@@ -118,7 +118,7 @@ export function VaultPage() {
                 id="vault-tag"
                 value={tag}
                 onChange={(e) => setTag(e.target.value)}
-                className={cn(inputClass, 'h-10')}
+                className={cn(inputClass, 'h-12')}
               >
                 <option value="">All tags</option>
                 {allTags.map((t) => (

@@ -200,7 +200,7 @@ function WorkoutForm({
       optional={optional}
     >
       <input
-        className={cn(inputClass, 'h-10')}
+        className={cn(inputClass, 'h-12')}
         value={draft[key]}
         onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
         {...props}
@@ -255,7 +255,7 @@ function WorkoutForm({
       >
         <textarea
           rows={3}
-          className={cn(inputClass, 'py-2')}
+          className={cn(inputClass, 'py-3')}
           value={draft.notes}
           onChange={(e) => setDraft((d) => ({ ...d, notes: e.target.value }))}
           {...fieldProps('workout-notes', errors.notes)}

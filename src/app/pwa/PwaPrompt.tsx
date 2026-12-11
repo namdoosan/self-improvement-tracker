@@ -19,7 +19,7 @@ export function PwaPrompt() {
     <section
       aria-live="polite"
       aria-label="App status"
-      className="fixed inset-x-3 bottom-20 z-30 mx-auto max-w-md rounded-xl border border-border bg-card p-4 text-sm shadow-lg md:bottom-6"
+      className="fixed inset-x-3 bottom-24 z-30 mx-auto max-w-md rounded-xl border border-border-subtle bg-card p-4 text-sm shadow-lg lg:bottom-6"
     >
       {needRefresh ? (
         <>

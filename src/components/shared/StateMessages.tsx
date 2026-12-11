@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { Mascot, type MascotPose } from './Mascot'
 
 export function LoadingState({ label = 'Loading…' }: { label?: string }) {
   return (
@@ -14,20 +15,23 @@ export function EmptyState({
   children,
   action,
   className,
+  mascot = 'encourage',
 }: {
   title: string
   children?: ReactNode
   action?: ReactNode
   className?: string
+  mascot?: MascotPose
 }) {
   return (
     <div
       className={cn(
-        'rounded-2xl border border-dashed border-border bg-card/50 px-5 py-10 text-center',
+        'rounded-lg border border-border-subtle bg-card px-5 py-8 text-center shadow-card',
         className,
       )}
     >
-      <h2 className="text-lg">{title}</h2>
+      <Mascot pose={mascot} size={88} className="mx-auto mb-2" />
+      <h2 className="text-lg font-bold">{title}</h2>
       {children && (
         <div className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
           {children}

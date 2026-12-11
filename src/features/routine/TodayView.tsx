@@ -272,7 +272,7 @@ function RescheduleForm({
       <Field label="New time" htmlFor="reschedule-time" error={error}>
         <input
           type="time"
-          className={cn(inputClass, 'h-10')}
+          className={cn(inputClass, 'h-12')}
           value={time}
           onChange={(e) => setTime(e.target.value)}
           {...fieldProps('reschedule-time', error)}

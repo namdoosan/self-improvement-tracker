@@ -196,7 +196,7 @@ function Exercise({ exercise }: { exercise: ReasoningExercise }) {
                   return (
                     <label
                       key={value}
-                      className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-2.5 text-sm has-checked:border-sage has-checked:bg-accent/60 has-focus-visible:outline-2 has-focus-visible:outline-ring"
+                      className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-2.5 text-sm has-checked:border-primary has-checked:bg-secondary has-focus-visible:outline-2 has-focus-visible:outline-ring"
                     >
                       <input
                         type="radio"
@@ -234,7 +234,7 @@ function Exercise({ exercise }: { exercise: ReasoningExercise }) {
               rows={3}
               value={reflection}
               onChange={(e) => setReflection(e.target.value)}
-              className={cn(inputClass, 'py-2')}
+              className={cn(inputClass, 'py-3')}
             />
           </div>
           <div className="flex flex-wrap gap-3">
@@ -308,7 +308,7 @@ function PreviousAttempts({ responses }: { responses: ReasoningResponse[] }) {
       <ul className="space-y-2">
         {responses.map((r) => (
           <li key={r.id}>
-            <details className="rounded-xl border border-border bg-card px-5 py-3">
+            <details className="rounded-xl border border-border-subtle bg-card px-5 py-3">
               <summary className="cursor-pointer text-sm">
                 {formatLocalDate(r.localDate, {
                   day: 'numeric',

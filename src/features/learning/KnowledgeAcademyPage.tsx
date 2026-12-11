@@ -132,10 +132,10 @@ export function KnowledgeAcademyPage() {
           <details
             key={phase}
             open={phase === openPhase}
-            className="group rounded-xl border border-border bg-card"
+            className="group rounded-xl border border-border-subtle bg-card"
           >
             <summary className="cursor-pointer list-none rounded-xl px-5 py-4 hover:bg-muted/60">
-              <span className="font-serif text-lg">
+              <span className="text-lg font-bold">
                 {phaseLabels[phase].title}
                 <span className="ml-2 font-sans text-sm text-muted-foreground">
                   {phaseLabels[phase].days}
@@ -145,7 +145,7 @@ export function KnowledgeAcademyPage() {
                 {phaseLabels[phase].description}
               </span>
             </summary>
-            <ol className="divide-y divide-border border-t border-border">
+            <ol className="divide-y divide-border-subtle border-t border-border-subtle">
               {curriculumDays
                 .filter((d) => d.phase === phase)
                 .map((d) => (
@@ -219,7 +219,7 @@ function DayRow({
   )
   const className = cn(
     'flex items-center gap-3 px-5 py-3',
-    isToday && 'bg-accent/50',
+    isToday && 'bg-secondary',
   )
   return (
     <li>

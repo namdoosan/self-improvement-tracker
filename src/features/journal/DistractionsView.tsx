@@ -128,7 +128,7 @@ export function DistractionsView() {
         {data.logs.length === 0 ? (
           <EmptyState title="Nothing recorded this week" />
         ) : (
-          <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+          <ul className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-card">
             {data.logs.map((log) => (
               <li
                 key={log.id}
@@ -210,7 +210,7 @@ function LogForm({
         <div className="grid grid-cols-2 gap-3">
           <Field label="Type" htmlFor="distraction-category">
             <select
-              className={cn(inputClass, 'h-10')}
+              className={cn(inputClass, 'h-12')}
               value={category}
               onChange={(e) =>
                 setCategory(e.target.value as DistractionCategory)
@@ -231,7 +231,7 @@ function LogForm({
               type="number"
               inputMode="numeric"
               min={1}
-              className={cn(inputClass, 'h-10')}
+              className={cn(inputClass, 'h-12')}
               value={minutes}
               onChange={(e) => setMinutes(e.target.value)}
               {...fieldProps('distraction-minutes', error)}
@@ -240,7 +240,7 @@ function LogForm({
         </div>
         <Field label="Note" htmlFor="distraction-note" optional>
           <input
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={note}
             onChange={(e) => setNote(e.target.value)}
             {...fieldProps('distraction-note')}
@@ -287,7 +287,7 @@ function IntentionForm({
           value={value}
           onChange={(e) => setValue(e.target.value)}
           aria-invalid={!valid || undefined}
-          className={cn(inputClass, 'h-10 w-32')}
+          className={cn(inputClass, 'h-12 w-32')}
         />
       </div>
       <Button type="submit" variant="outline" disabled={!valid}>

@@ -141,7 +141,7 @@ function RecallItem({
             note !== savedNote &&
             run(() => lessonRepo.saveRecall(reviewId, lessonId, { note }))
           }
-          className={cn(inputClass, 'py-2')}
+          className={cn(inputClass, 'py-3')}
         />
       </div>
       {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -167,7 +167,7 @@ function RecallItem({
               {recallOptions.map((option) => (
                 <label
                   key={option.value}
-                  className="flex h-10 cursor-pointer items-center rounded-md border border-border px-3 text-sm has-checked:border-sage has-checked:bg-accent has-checked:font-semibold has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+                  className="flex h-10 cursor-pointer items-center rounded-md border border-border px-3 text-sm has-checked:border-primary has-checked:bg-secondary has-checked:font-semibold has-checked:text-secondary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"

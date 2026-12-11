@@ -185,7 +185,7 @@ function TopicCard({
     <Card
       className={cn(
         'flex h-full flex-col gap-3 p-4 md:p-5',
-        isDone && 'bg-accent/40',
+        isDone && 'bg-sage/10',
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -201,7 +201,7 @@ function TopicCard({
         {topic.searchTerms.map((term) => (
           <span
             key={term}
-            className="rounded-full border border-border bg-muted/60 px-2 py-0.5"
+            className="rounded-full border border-border-subtle bg-muted/60 px-2 py-0.5"
           >
             {term}
           </span>
@@ -257,7 +257,7 @@ function TopicStatusBadge({ status }: { status: TopicStatus }) {
       className={cn(
         'inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium',
         status === 'done'
-          ? 'border-sage bg-accent text-accent-foreground'
+          ? 'border-sage bg-sage/10 font-bold'
           : 'border-border bg-card',
       )}
     >
@@ -314,7 +314,7 @@ function LogTimeForm({
               step={0.25}
               value={hours}
               onChange={(e) => setHours(e.target.value)}
-              className={cn(inputClass, 'h-11')}
+              className={cn(inputClass, 'h-12')}
             />
           </Field>
           <Field label="Date" htmlFor="tech-date" error={dateError}>
@@ -325,7 +325,7 @@ function LogTimeForm({
               max={today}
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className={cn(inputClass, 'h-11')}
+              className={cn(inputClass, 'h-12')}
             />
           </Field>
         </div>
@@ -341,7 +341,7 @@ function LogTimeForm({
           >
             Logged so far
           </h3>
-          <ul className="divide-y divide-border rounded-lg border border-border">
+          <ul className="divide-y divide-border-subtle rounded-lg border border-border-subtle">
             {logs.map((log) => (
               <li
                 key={log.id}

@@ -97,7 +97,7 @@ function Activity({ activity }: { activity: EnglishActivity }) {
           <p className="text-sm text-muted-foreground">
             These words have been added to your flashcard reviews.
           </p>
-          <dl className="divide-y divide-border rounded-xl border border-border bg-card">
+          <dl className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-card">
             {activity.items.map((item) => (
               <div key={item.term} className="space-y-1 px-4 py-3">
                 <dt className="font-semibold">{item.term}</dt>

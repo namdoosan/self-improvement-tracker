@@ -11,9 +11,9 @@ export function SectionNav({ label, items }: SectionNavProps) {
   return (
     <nav
       aria-label={label}
-      className="-mx-4 mb-6 overflow-x-auto px-4 md:mx-0 md:px-0"
+      className="-mx-4 mb-6 overflow-x-auto px-4 lg:mx-0 lg:px-0"
     >
-      <ul className="flex min-w-max gap-1 border-b border-border">
+      <ul className="flex min-w-max gap-1 rounded-full bg-muted p-1">
         {items.map((item) => (
           <li key={item.to}>
             <NavLink
@@ -21,10 +21,10 @@ export function SectionNav({ label, items }: SectionNavProps) {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  '-mb-px inline-flex h-11 items-center border-b-2 px-3 text-sm whitespace-nowrap transition-colors',
+                  'inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                   isActive
-                    ? 'border-sage font-semibold text-foreground'
-                    : 'border-transparent text-muted-foreground hover:text-foreground',
+                    ? 'bg-primary font-bold text-primary-foreground shadow-soft'
+                    : 'text-muted-foreground hover:bg-card hover:text-foreground',
                 )
               }
             >

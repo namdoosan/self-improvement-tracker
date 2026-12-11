@@ -115,8 +115,9 @@ export function QuestionView({
               key={option.id}
               className={cn(
                 optionClass,
-                !reviewed && 'has-checked:border-sage has-checked:bg-accent/60',
-                reviewed && right && 'border-sage bg-accent/50',
+                !reviewed &&
+                  'has-checked:border-primary has-checked:bg-secondary',
+                reviewed && right && 'border-sage bg-sage/10',
                 reviewed &&
                   selected &&
                   !right &&

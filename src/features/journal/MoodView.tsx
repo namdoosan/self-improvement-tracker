@@ -66,7 +66,7 @@ export function MoodView() {
               {MOODS.map((m) => (
                 <label
                   key={m}
-                  className="flex h-11 cursor-pointer items-center rounded-full border border-border px-4 text-sm has-checked:border-sage has-checked:bg-accent has-checked:font-semibold has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+                  className="flex h-11 cursor-pointer items-center rounded-full border border-border px-4 text-sm has-checked:border-primary has-checked:bg-secondary has-checked:font-semibold has-checked:text-secondary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"
@@ -91,7 +91,7 @@ export function MoodView() {
               id="mood-note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className={cn(inputClass, 'h-10')}
+              className={cn(inputClass, 'h-12')}
             />
           </div>
           <div className="flex flex-wrap gap-3">
@@ -132,7 +132,7 @@ export function MoodView() {
               </caption>
               <tbody>
                 {counts.map(({ mood: m, count }) => (
-                  <tr key={m} className="border-b border-border">
+                  <tr key={m} className="border-b border-border-subtle">
                     <th scope="row" className="py-2 text-left font-medium">
                       {moodLabels[m]}
                     </th>

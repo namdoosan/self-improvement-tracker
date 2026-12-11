@@ -28,7 +28,7 @@ export function SettingsPage() {
       <div className="space-y-6">
         <Card>
           <fieldset>
-            <legend className="font-serif text-xl">Theme</legend>
+            <legend className="text-xl font-bold">Theme</legend>
             <p className="mt-1 text-sm text-muted-foreground">
               Saved in this browser on this device.
             </p>
@@ -36,7 +36,7 @@ export function SettingsPage() {
               {themeOptions.map(({ value, label, icon: Icon }) => (
                 <label
                   key={value}
-                  className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border border-border px-4 text-sm transition-colors hover:bg-muted has-checked:border-sage has-checked:bg-accent has-checked:font-semibold has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                  className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border border-border px-4 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-secondary has-checked:font-semibold has-checked:text-secondary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"

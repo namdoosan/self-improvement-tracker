@@ -6,7 +6,7 @@ export function Glossary({ terms }: { terms: GlossaryTerm[] }) {
       <h2 id="glossary-heading" className="text-xl">
         Glossary
       </h2>
-      <dl className="divide-y divide-border rounded-xl border border-border bg-card">
+      <dl className="divide-y divide-border-subtle rounded-xl border border-border-subtle bg-card">
         {terms.map((term) => (
           <div
             key={term.term}

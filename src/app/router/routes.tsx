@@ -1,5 +1,6 @@
-import type { RouteObject } from 'react-router'
+import { Navigate, type RouteObject } from 'react-router'
 import { AppLayout } from '@/app/layouts/AppLayout'
+import { LearnHubPage, ReflectHubPage } from '@/app/pages/HubPages'
 import { MorePage } from '@/app/pages/MorePage'
 import { NotFoundPage } from '@/app/pages/NotFoundPage'
 import { RouteError } from '@/components/shared/RouteError'
@@ -9,6 +10,7 @@ import { SettingsPage } from '@/features/settings/SettingsPage'
 
 // Feature modules are lazy-loaded: every child route of a module imports the same chunk.
 const routine = () => import('@/features/routine')
+const habits = () => import('@/features/habits')
 const learning = () => import('@/features/learning')
 const memory = () => import('@/features/memory')
 const criticalThinking = () => import('@/features/critical-thinking')
@@ -117,10 +119,8 @@ export const routes: RouteObject[] = [
                   Component: (await routine()).ManageRoutine,
                 }),
               },
-              {
-                path: 'habits',
-                lazy: async () => ({ Component: (await routine()).HabitsView }),
-              },
+              // Habits moved to My Habit Tracker; keep old links working.
+              { path: 'habits', element: <Navigate to="/habits" replace /> },
               {
                 path: 'workouts',
                 lazy: async () => ({
@@ -129,6 +129,14 @@ export const routes: RouteObject[] = [
               },
             ],
           },
+          {
+            path: 'habits',
+            lazy: async () => ({
+              Component: (await habits()).HabitTrackerPage,
+            }),
+          },
+          { path: 'learn', element: <LearnHubPage /> },
+          { path: 'reflect', element: <ReflectHubPage /> },
           {
             path: 'knowledge',
             children: [

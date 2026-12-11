@@ -18,7 +18,6 @@ export function RoutineLayout() {
           { to: '/routine', label: 'Today', end: true },
           { to: '/routine/week', label: 'Week' },
           { to: '/routine/manage', label: 'Edit routine' },
-          { to: '/routine/habits', label: 'Habits' },
           { to: '/routine/workouts', label: 'Workouts' },
         ]}
       />

@@ -33,8 +33,8 @@ export default defineConfig({
         short_name: 'Clarisca',
         description:
           'A local-first companion for routines, learning, critical thinking, English, and review.',
-        theme_color: '#1f2a44',
-        background_color: '#f8f5ee',
+        theme_color: '#6843D6',
+        background_color: '#FBF9FF',
         display: 'standalone',
         start_url: '/',
         scope: '/',
@@ -61,8 +61,12 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        // App shell, code, and bundled lesson content.
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // App shell, code, bundled lesson content, and the self-hosted fonts.
+        // Only Latin subsets are precached; other scripts load on demand when online.
+        globPatterns: [
+          '**/*.{js,css,html,svg,png,webmanifest}',
+          '**/*-latin-*.woff2',
+        ],
       },
     }),
   ],

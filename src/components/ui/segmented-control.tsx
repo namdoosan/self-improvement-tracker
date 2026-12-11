@@ -21,13 +21,13 @@ export function SegmentedControl<T extends string>({
   return (
     <fieldset className={className}>
       <legend className="sr-only">{label}</legend>
-      <div className="inline-flex rounded-lg border border-border bg-muted p-1">
+      <div className="inline-flex rounded-full bg-muted p-1">
         {options.map((option) => (
           <label
             key={option.value}
             className={cn(
-              'flex h-9 cursor-pointer items-center rounded-md px-3 text-sm text-muted-foreground transition-colors',
-              'has-checked:bg-card has-checked:font-semibold has-checked:text-foreground has-checked:shadow-xs',
+              'flex h-9 cursor-pointer items-center rounded-full px-4 text-sm font-semibold text-muted-foreground transition-colors duration-150',
+              'has-checked:bg-primary has-checked:font-bold has-checked:text-primary-foreground has-checked:shadow-soft',
               'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
             )}
           >

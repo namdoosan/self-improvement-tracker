@@ -53,13 +53,39 @@ describe('navigation', () => {
     expect(document.title).toBe('Daily Routine · Clarisca')
   })
 
-  it('marks "More" as current in the bottom nav for secondary modules', async () => {
-    renderApp('/vault')
-    await pageHeading('Knowledge Vault')
-    const [, bottomNav] = screen.getAllByRole('navigation', { name: 'Primary' })
+  it.each([
+    ['/vault', 'Knowledge Vault', 'Reflect'],
+    ['/knowledge', 'Knowledge Academy', 'Learn'],
+    ['/routine', 'Daily Routine', 'More'],
+    ['/habits', 'My Habit Tracker', 'Habits'],
+  ])(
+    'on %s marks the bottom-nav hub that owns it',
+    async (path, heading, item) => {
+      renderApp(path)
+      await pageHeading(heading)
+      const [, bottomNav] = screen.getAllByRole('navigation', {
+        name: 'Primary',
+      })
+      expect(
+        within(bottomNav).getByRole('link', { name: item }),
+      ).toHaveAttribute('aria-current', 'page')
+      expect(
+        within(bottomNav).getAllByRole('link', { current: 'page' }),
+      ).toHaveLength(1)
+    },
+  )
+
+  it.each([
+    ['/learn', 'Learn', 'Tech Academy', '/tech'],
+    ['/reflect', 'Reflect', 'Journal & Focus', '/journal'],
+  ])('%s hub links to its modules', async (path, heading, module, href) => {
+    renderApp(path)
+    await pageHeading(heading)
     expect(
-      within(bottomNav).getByRole('link', { name: 'More' }),
-    ).toHaveAttribute('aria-current', 'page')
+      within(screen.getByRole('main')).getByRole('link', {
+        name: new RegExp(module),
+      }),
+    ).toHaveAttribute('href', href)
   })
 })
 

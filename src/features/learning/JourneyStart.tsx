@@ -47,7 +47,7 @@ export function JourneyStart({
           onChange={(e) => setDate(e.target.value)}
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? 'journey-start-error' : undefined}
-          className={cn(inputClass, 'h-10 w-auto')}
+          className={cn(inputClass, 'h-12 w-auto')}
         />
       </div>
       <Button type="submit">{submitLabel}</Button>

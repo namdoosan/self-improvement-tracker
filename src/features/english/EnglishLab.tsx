@@ -105,8 +105,8 @@ export function EnglishLab() {
               <li
                 key={level}
                 className={cn(
-                  'rounded-xl border border-border bg-card px-4 py-3',
-                  level === current && 'border-sage bg-accent/50',
+                  'rounded-xl border border-border-subtle bg-card px-4 py-3',
+                  level === current && 'border-sage bg-sage/10',
                 )}
                 aria-current={level === current ? 'step' : undefined}
               >
@@ -137,7 +137,7 @@ export function EnglishLab() {
               <li key={activity.id}>
                 <Link
                   to={`/english/${activity.id}`}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-muted/60"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-card px-4 py-3 transition-colors hover:bg-muted/60"
                 >
                   <span className="min-w-0">
                     <span className="block text-xs text-muted-foreground">
@@ -178,7 +178,7 @@ function ManualStage({ current }: { current?: CefrLevel }) {
           id="manual-stage"
           value={level}
           onChange={(e) => setLevel(e.target.value as CefrLevel)}
-          className={cn(inputClass, 'h-10 w-auto')}
+          className={cn(inputClass, 'h-12 w-auto')}
         >
           {CEFR_LEVELS.map((l) => (
             <option key={l} value={l}>

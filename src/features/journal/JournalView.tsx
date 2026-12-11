@@ -57,7 +57,7 @@ export function JournalView() {
       {error && <ErrorMessage>{error}</ErrorMessage>}
 
       {entries.length > 0 && (
-        <search className="grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
+        <search className="grid gap-3 rounded-xl border border-border-subtle bg-card p-4 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
           <div className="space-y-1">
             <label
               htmlFor="journal-search"
@@ -70,7 +70,7 @@ export function JournalView() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className={cn(inputClass, 'h-10')}
+              className={cn(inputClass, 'h-12')}
             />
           </div>
           <div className="space-y-1">
@@ -83,7 +83,7 @@ export function JournalView() {
               value={from}
               max={to || undefined}
               onChange={(e) => setFrom(e.target.value)}
-              className={cn(inputClass, 'h-10')}
+              className={cn(inputClass, 'h-12')}
             />
           </div>
           <div className="space-y-1">
@@ -96,7 +96,7 @@ export function JournalView() {
               value={to}
               min={from || undefined}
               onChange={(e) => setTo(e.target.value)}
-              className={cn(inputClass, 'h-10')}
+              className={cn(inputClass, 'h-12')}
             />
           </div>
           <Button
@@ -270,7 +270,7 @@ function EntryForm({
         <Field label="Date" htmlFor="entry-date" error={errors.localDate}>
           <input
             type="date"
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={localDate}
             onChange={(e) => setLocalDate(e.target.value)}
             {...fieldProps('entry-date', errors.localDate)}
@@ -278,7 +278,7 @@ function EntryForm({
         </Field>
         <Field label="Title" htmlFor="entry-title" optional>
           <input
-            className={cn(inputClass, 'h-10')}
+            className={cn(inputClass, 'h-12')}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             {...fieldProps('entry-title')}
@@ -288,7 +288,7 @@ function EntryForm({
       <Field label="Entry" htmlFor="entry-content" error={errors.content}>
         <textarea
           rows={10}
-          className={cn(inputClass, 'py-2 leading-relaxed')}
+          className={cn(inputClass, 'py-3 leading-relaxed')}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           {...fieldProps('entry-content', errors.content)}
