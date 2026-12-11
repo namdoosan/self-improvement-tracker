@@ -41,6 +41,8 @@ export function VaultPage() {
     <PageHeader
       title={vaultModule.label}
       description={vaultModule.description}
+      mascot="thinking"
+      back={{ to: '/reflect', label: 'Reflect' }}
     />
   )
   if (!notes)

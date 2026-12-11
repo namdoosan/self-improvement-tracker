@@ -11,19 +11,20 @@ learning tracks, critical thinking, English practice, and spaced review.
 
 ## What it does
 
-| Area                  | What you can do                                                                                       |
-| --------------------- | ----------------------------------------------------------------------------------------------------- |
-| Dashboard             | See today's routine, today's lesson, items due for review, and this week's activity                   |
-| Daily Routine         | Editable schedule, Full Mode and Minimum Mode, week view, habits, workout log                         |
-| Knowledge Academy     | 90-day evening curriculum; first week and starter lessons written, later days labelled Planned        |
-| Tech Academy          | Self-study topic list (IT and beyond), 10-hour budget per topic, logged hours, mark topics done       |
-| Critical Thinking Lab | Case exercises, self-review on a visible rubric, model responses after you submit                     |
-| English Lab           | Placement estimate (A2–C1), grammar, vocabulary, reading, speaking timer, writing practice            |
-| Memory Training       | Daily assessment, lesson quizzes, flashcards, spaced review queue                                     |
-| Journal & Focus       | Journal with search and date filters, optional mood check-in, focus timer, self-reported distractions |
-| Knowledge Vault       | Notes, concepts, questions, and links with tags and search                                            |
-| Progress & Analytics  | XP, levels, achievements, and trends built only from what you recorded                                |
-| Settings              | Theme, storage, backup export, restore, delete all data                                               |
+| Area                  | What you can do                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| Dashboard             | See today's routine, today's lesson, items due for review, and this week's activity             |
+| My Habit Tracker      | Water, mood check-in, sleep log, period tracker (estimates only), custom habits                 |
+| Daily Routine         | Editable schedule, Full Mode and Minimum Mode, week view, workout log                           |
+| Knowledge Academy     | 90-day evening curriculum; first week and starter lessons written, later days labelled Planned  |
+| Tech Academy          | Self-study topic list (IT and beyond), 10-hour budget per topic, logged hours, mark topics done |
+| Critical Thinking Lab | Case exercises, self-review on a visible rubric, model responses after you submit               |
+| English Lab           | Placement estimate (A2–C1), grammar, vocabulary, reading, speaking timer, writing practice      |
+| Memory Training       | Daily assessment, lesson quizzes, flashcards, spaced review queue                               |
+| Journal & Focus       | Journal with search, date filters and mood tags, focus timer, self-reported distractions        |
+| Knowledge Vault       | Notes, concepts, questions, and links with tags and search                                      |
+| Progress & Analytics  | XP, levels, achievements, habit consistency (7D–1Y), trends from what you recorded              |
+| Settings              | Theme, storage, backup export, restore, delete all data                                         |
 
 ## Privacy
 

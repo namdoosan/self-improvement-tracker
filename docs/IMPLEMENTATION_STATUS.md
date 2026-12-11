@@ -362,13 +362,13 @@ Source of truth: `docs/DESIGN_SYSTEM.md`, `src/styles/design-system.css`, and
 `docs/design-reference.png` (handoff package in `clarisca-design-system/`). The redesign
 restyles the existing app; no feature or stored data was removed.
 
-| Step | Scope                                                                  | Status  |
-| ---- | ---------------------------------------------------------------------- | ------- |
-| R1   | Tokens, fonts, layout, navigation, base components, mascot, PWA assets | Done    |
-| R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Done    |
-| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Done    |
-| R4   | Reflect: journal, focus, vault, progress restyled                      | Next    |
-| R5   | Settings, install help, offline verification                           | Planned |
+| Step | Scope                                                                  | Status |
+| ---- | ---------------------------------------------------------------------- | ------ |
+| R1   | Tokens, fonts, layout, navigation, base components, mascot, PWA assets | Done   |
+| R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Done   |
+| R3   | Learn hub with search/filters/progress; Learn screens restyled         | Done   |
+| R4   | Reflect: journal, focus, vault, progress restyled                      | Done   |
+| R5   | Settings, install help, offline verification                           | Next   |
 
 R1 changes:
 
@@ -424,3 +424,13 @@ R3 changes (2026-12-11):
   and a per-grade summary at the end.
 - Learn module pages have Clo in the header and a back link to Learn; detail pages link
   back to their module.
+
+R4 changes (2026-12-11):
+
+- Progress & Analytics: Level and XP hero card; new Habit consistency section with a
+  7D / 30D / 3M / 1Y range: days each tracker item was done and a trend chart (daily for a
+  week, weekly up to 3 months, monthly for a year), counted from the first tracked day,
+  with text summaries and data tables.
+- Journal entries show the mood checked in that day as a tag, and search matches it. No
+  schema change: the tag is read from mood logs.
+- Reflect pages have Clo in the header and a back link to Reflect.

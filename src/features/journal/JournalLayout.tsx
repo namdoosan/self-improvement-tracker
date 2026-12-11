@@ -11,6 +11,8 @@ export function JournalLayout() {
       <PageHeader
         title={journalModule.label}
         description={journalModule.description}
+        mascot="encourage"
+        back={{ to: '/reflect', label: 'Reflect' }}
       />
       <SectionNav
         label="Journal & Focus sections"

@@ -12,9 +12,16 @@ describe('Progress & Analytics', () => {
   it('shows an onboarding empty state instead of fake numbers when nothing is recorded', async () => {
     renderApp('/progress')
     expect(
-      await screen.findByRole('heading', { name: 'No activity recorded yet' }),
+      await screen.findByRole('heading', {
+        name: 'No learning activity recorded yet',
+      }),
     ).toBeInTheDocument()
-    expect(screen.queryByText('Total XP')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('region', { name: 'Level and XP' }),
+    ).not.toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: 'Nothing tracked yet' }),
+    ).toBeInTheDocument()
   })
 
   it('reflects real activity: XP, level, lessons by track, and persisted achievements', async () => {
@@ -22,8 +29,8 @@ describe('Progress & Analytics', () => {
     await setRoutineStatus('default-full-knowledge', today, 'completed')
     renderApp('/progress')
 
-    const xpTile = (await screen.findByText('Total XP')).parentElement!
-    expect(within(xpTile).getByText('25')).toBeInTheDocument()
+    const xpTile = await screen.findByRole('region', { name: 'Level and XP' })
+    expect(xpTile).toHaveTextContent('25 XP')
     expect(
       within(xpTile).getByText(/Level 1 · Getting started/),
     ).toBeInTheDocument()
@@ -68,5 +75,37 @@ describe('Progress & Analytics', () => {
     await completeLesson('neuro-brain-neurons-learning', 'medium', today)
     const tile = (await screen.findByText('Lessons completed')).parentElement!
     expect(within(tile).getByText('1')).toBeInTheDocument()
+  })
+})
+
+describe('Habit consistency', () => {
+  it('summarizes tracked items for the chosen range', async () => {
+    await db.waterLogs.add({
+      localDate: today,
+      glasses: 8,
+      goal: 8,
+      updatedAt: '',
+    })
+    const { user } = renderApp('/progress')
+    const section = await screen.findByRole('region', {
+      name: 'Habit consistency',
+    })
+    expect(
+      await within(section).findByText('Active on 1 of 1 tracked day.'),
+    ).toBeInTheDocument()
+    const items = within(section).getByRole('table', {
+      name: /Days each item was done, last 30 days/,
+    })
+    expect(
+      within(within(items).getByRole('row', { name: /Drink water/ })).getByText(
+        '1/1',
+      ),
+    ).toBeInTheDocument()
+    await user.click(within(section).getByRole('radio', { name: '1Y' }))
+    expect(
+      within(section).getByRole('table', {
+        name: /Days each item was done, last year/,
+      }),
+    ).toBeInTheDocument()
   })
 })

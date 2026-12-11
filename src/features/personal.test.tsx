@@ -5,6 +5,29 @@ import { setSetting } from '@/database/repositories/settingsRepository'
 import { renderApp } from '@/test/render'
 
 describe('Journal', () => {
+  it("tags an entry with that day's mood and finds it by mood", async () => {
+    await db.journalEntries.add({
+      id: 'e1',
+      localDate: '2026-12-01',
+      title: 'Quiet evening',
+      content: 'Read a little.',
+      createdAt: '',
+      updatedAt: '',
+    })
+    await db.moodLogs.add({
+      id: 'm1',
+      localDate: '2026-12-01',
+      mood: 'calm',
+      createdAt: '',
+    })
+    const { user } = renderApp('/journal')
+    expect(await screen.findByText(/Mood: Calm/)).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Search'), 'calm')
+    expect(
+      screen.getByRole('heading', { name: 'Quiet evening' }),
+    ).toBeInTheDocument()
+  })
+
   it('creates an entry from the reflection template, finds it by search and date, edits, and deletes it', async () => {
     const { user } = renderApp('/journal')
     await user.click(await screen.findByRole('button', { name: 'New entry' }))

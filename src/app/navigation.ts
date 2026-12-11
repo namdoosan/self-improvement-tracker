@@ -123,7 +123,7 @@ export const primaryModules: AppModule[] = [
     label: 'Journal & Focus',
     shortLabel: 'Journal',
     description:
-      'Private reflections, optional mood check-ins, a focus timer, and a self-reported distraction log.',
+      'Private reflections tagged with your daily mood, a focus timer, and a self-reported distraction log.',
     icon: NotebookPen,
   },
   {

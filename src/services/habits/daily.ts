@@ -87,3 +87,34 @@ export function showUpStreak(
   }
   return streak
 }
+
+/**
+ * Per-item consistency over `days`. Only days since the first tracker record count, so
+ * days before tracking started are never shown as missed.
+ */
+export function trackerConsistency(days: LocalDateKey[], data: TrackerData) {
+  const first = [...data.water, ...data.moods, ...data.sleep, ...data.habitLogs]
+    .map((r) => r.localDate)
+    .sort()[0]
+  const counted = first ? days.filter((d) => d >= first) : []
+  const items = new Map<string, { key: string; label: string; done: number }>()
+  const perDay = counted.map((date) => {
+    const day = summarizeTrackerDay(date, data)
+    for (const item of day.items) {
+      const row = items.get(item.key) ?? {
+        key: item.key,
+        label: item.label,
+        done: 0,
+      }
+      if (item.done) row.done++
+      items.set(item.key, row)
+    }
+    return day
+  })
+  return {
+    counted: counted.length,
+    activeDays: perDay.filter((d) => d.done > 0).length,
+    items: [...items.values()],
+    perDay,
+  }
+}

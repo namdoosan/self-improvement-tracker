@@ -3,7 +3,9 @@ import { Award, CircleDashed } from 'lucide-react'
 import { getModule } from '@/app/navigation'
 import { englishActivities, lessons, reviewActivities } from '@/content'
 import type { LearningTrack } from '@/content/types'
+import { Mascot } from '@/components/shared/Mascot'
 import { MeterList, type MeterRow } from '@/components/shared/MeterList'
+import { ProgressBar } from '@/components/shared/ProgressBar'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { StatTile } from '@/components/shared/StatTile'
 import { EmptyState, LoadingState } from '@/components/shared/StateMessages'
@@ -28,6 +30,7 @@ import {
 import { cefrStages } from '@/services/english/placement'
 import { achievements } from '@/services/gamification/achievements'
 import { levelFor, XP_RULES } from '@/services/gamification/xp'
+import { HabitConsistency } from './HabitConsistency'
 
 const progressModule = getModule('progress')
 
@@ -49,6 +52,8 @@ export function ProgressPage() {
     <PageHeader
       title={progressModule.label}
       description={progressModule.description}
+      mascot="celebrate"
+      back={{ to: '/reflect', label: 'Reflect' }}
     />
   )
   if (!data)
@@ -61,7 +66,6 @@ export function ProgressPage() {
 
   const { stats, details } = data
   const totalXp = details.xp.reduce((s, t) => s + t.amount, 0)
-  const level = levelFor(totalXp)
   const nothingYet =
     totalXp === 0 &&
     stats.activeLearningDays === 0 &&
@@ -78,22 +82,21 @@ export function ProgressPage() {
       </p>
 
       {nothingYet ? (
-        <EmptyState title="No activity recorded yet">
-          Complete a routine item, open a lesson, or take a quiz. Your progress
-          will appear here as you go.
-        </EmptyState>
+        <div className="space-y-10">
+          <EmptyState title="No learning activity recorded yet">
+            Complete a routine item, open a lesson, or take a quiz. Your
+            progress will appear here as you go.
+          </EmptyState>
+          <HabitConsistency today={today} />
+        </div>
       ) : (
         <div className="space-y-10">
           <section aria-labelledby="overview" className="space-y-3">
             <h2 id="overview" className="sr-only">
               Overview
             </h2>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-              <StatTile
-                label="Total XP"
-                value={totalXp}
-                hint={`Level ${level.level} · ${level.name}`}
-              />
+            <LevelProgress totalXp={totalXp} />
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
               <StatTile
                 label="Active learning days"
                 value={stats.activeLearningDays}
@@ -115,8 +118,9 @@ export function ProgressPage() {
               />
               <StatTile label="Notes saved" value={stats.notesSaved} />
             </div>
-            <LevelProgress totalXp={totalXp} />
           </section>
+
+          <HabitConsistency today={today} />
 
           <LessonsByTrack
             completedIds={new Set(details.progress.map((p) => p.lessonId))}
@@ -147,24 +151,31 @@ export function ProgressPage() {
 function LevelProgress({ totalXp }: { totalXp: number }) {
   const level = levelFor(totalXp)
   return (
-    <Card className="space-y-2 p-4">
-      <p className="text-sm">
-        <span className="font-semibold">
-          Level {level.level}: {level.name}
-        </span>
-        <span className="text-muted-foreground">
+    <section
+      aria-label="Level and XP"
+      className="flex items-center gap-3 rounded-xl bg-primary p-5 text-primary-foreground shadow-card"
+    >
+      <Mascot pose="celebrate" size={80} className="-my-2 -ml-1" />
+      <div className="min-w-0 flex-1 space-y-2">
+        <p className="text-sm font-bold opacity-90">
+          Level {level.level} · {level.name}
+        </p>
+        <p className="text-[30px] leading-9 font-extrabold tabular-nums">
+          {totalXp} <span className="text-lg font-bold opacity-80">XP</span>
+        </p>
+        <ProgressBar
+          value={Math.round(level.progress * 100)}
+          max={100}
+          fillClassName="bg-primary-foreground"
+          trackClassName="bg-primary-foreground/25"
+        />
+        <p className="text-[13px] font-semibold opacity-90">
           {level.nextXp === null
-            ? ' · highest level'
-            : ` · ${level.nextXp - totalXp} XP to level ${level.level + 1}`}
-        </span>
-      </p>
-      <progress
-        aria-label="Progress to the next level"
-        max={100}
-        value={Math.round(level.progress * 100)}
-        className="block h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-sage [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-sage"
-      />
-    </Card>
+            ? 'Highest level reached'
+            : `${level.nextXp - totalXp} XP to level ${level.level + 1}`}
+        </p>
+      </div>
+    </section>
   )
 }
 

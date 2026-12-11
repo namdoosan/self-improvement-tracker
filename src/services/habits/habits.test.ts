@@ -6,7 +6,12 @@ import {
   DEFAULT_CYCLE_DAYS,
   estimateCycle,
 } from './cycle'
-import { showUpStreak, summarizeTrackerDay, type TrackerData } from './daily'
+import {
+  showUpStreak,
+  summarizeTrackerDay,
+  trackerConsistency,
+  type TrackerData,
+} from './daily'
 import { formatDuration, sleepMinutes, validateSleepTimes } from './sleep'
 
 describe('estimateCycle', () => {
@@ -134,5 +139,28 @@ describe('tracker day', () => {
     doneDays.add('2026-12-10')
     expect(showUpStreak('2026-12-10', doneOn)).toBe(4)
     expect(showUpStreak('2026-12-12', doneOn)).toBe(0)
+  })
+
+  it('measures consistency only from the first tracked day', () => {
+    const result = trackerConsistency(
+      ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'],
+      data,
+    )
+    expect(result.counted).toBe(2) // tracking started on the 9th
+    expect(result.activeDays).toBe(1)
+    expect(result.items).toEqual([
+      { key: 'water', label: 'Drink water', done: 1 },
+      { key: 'mood', label: 'Mood check-in', done: 1 },
+      { key: 'sleep', label: 'Sleep log', done: 0 },
+      { key: 'habit:read', label: 'read', done: 1 },
+    ])
+    expect(
+      trackerConsistency(['2026-12-10'], {
+        ...data,
+        water: [],
+        moods: [],
+        habitLogs: [],
+      }).counted,
+    ).toBe(0)
   })
 })

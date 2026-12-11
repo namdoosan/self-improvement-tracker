@@ -19,6 +19,7 @@ import { useToday } from '@/hooks/useToday'
 import { formatLocalDate, isLocalDateKey } from '@/lib/date'
 import { cn } from '@/lib/utils'
 import { inDateRange, matchesSearch } from '@/services/notes/notes'
+import { moodMeta } from '@/features/habits/labels'
 import { REFLECTION_TEMPLATE } from './labels'
 
 const PAGE_SIZE = 20
@@ -26,6 +27,16 @@ const PAGE_SIZE = 20
 export function JournalView() {
   const today = useToday()
   const entries = useLiveQuery(journalRepo.listEntries, [])
+  // The mood checked in on an entry's day is shown as its tag (latest check-in wins).
+  const moodByDate = useLiveQuery(
+    async () =>
+      new Map(
+        (await journalRepo.listMoodsBetween('0000-01-01', '9999-12-31')).map(
+          (m) => [m.localDate, moodMeta[m.mood]],
+        ),
+      ),
+    [],
+  )
   const [query, setQuery] = useState('')
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
@@ -34,11 +45,14 @@ export function JournalView() {
   const [deleting, setDeleting] = useState<JournalEntry | null>(null)
   const { error, run } = useAction()
 
-  if (!entries) return <LoadingState />
+  if (!entries || !moodByDate) return <LoadingState />
   const filtered = entries.filter(
     (e) =>
-      matchesSearch(query, [e.title, e.content]) &&
-      inDateRange(e.localDate, from, to),
+      matchesSearch(query, [
+        e.title,
+        e.content,
+        moodByDate.get(e.localDate)?.label ?? '',
+      ]) && inDateRange(e.localDate, from, to),
   )
   const filtering = Boolean(query || from || to)
 
@@ -136,46 +150,55 @@ export function JournalView() {
             </p>
           )}
           <ul className="space-y-3">
-            {filtered.slice(0, limit).map((entry) => (
-              <li key={entry.id}>
-                <Card className="space-y-2 p-4 md:p-5">
-                  <div className="flex items-start gap-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-muted-foreground">
-                        {formatLocalDate(entry.localDate, {
-                          weekday: 'long',
-                          day: 'numeric',
-                          month: 'long',
-                          year: 'numeric',
-                        })}
-                      </p>
-                      <h3 className="font-sans text-base font-semibold">
-                        {entry.title || 'Untitled entry'}
-                      </h3>
+            {filtered.slice(0, limit).map((entry) => {
+              const mood = moodByDate.get(entry.localDate)
+              return (
+                <li key={entry.id}>
+                  <Card className="space-y-2 p-4 md:p-5">
+                    <div className="flex items-start gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs text-muted-foreground">
+                          {formatLocalDate(entry.localDate, {
+                            weekday: 'long',
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
+                          })}
+                        </p>
+                        <h3 className="text-base font-bold">
+                          {entry.title || 'Untitled entry'}
+                        </h3>
+                        {mood && (
+                          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-mood-bg px-2.5 py-0.5 text-xs font-bold text-mood-fg">
+                            <span aria-hidden="true">{mood.emoji}</span> Mood:{' '}
+                            {mood.label}
+                          </span>
+                        )}
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Edit entry ${entry.title || formatLocalDate(entry.localDate)}`}
+                        onClick={() => setEditing(entry)}
+                      >
+                        <Pencil aria-hidden="true" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Delete entry ${entry.title || formatLocalDate(entry.localDate)}`}
+                        onClick={() => setDeleting(entry)}
+                      >
+                        <Trash2 aria-hidden="true" />
+                      </Button>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Edit entry ${entry.title || formatLocalDate(entry.localDate)}`}
-                      onClick={() => setEditing(entry)}
-                    >
-                      <Pencil aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Delete entry ${entry.title || formatLocalDate(entry.localDate)}`}
-                      onClick={() => setDeleting(entry)}
-                    >
-                      <Trash2 aria-hidden="true" />
-                    </Button>
-                  </div>
-                  <p className="line-clamp-6 text-sm whitespace-pre-line">
-                    {entry.content}
-                  </p>
-                </Card>
-              </li>
-            ))}
+                    <p className="line-clamp-6 text-sm whitespace-pre-line">
+                      {entry.content}
+                    </p>
+                  </Card>
+                </li>
+              )
+            })}
           </ul>
           {filtered.length > limit && (
             <Button
