@@ -418,9 +418,9 @@ function DeleteCard() {
     <Card className="space-y-3 border-destructive/40">
       <h2 className="text-xl">Delete all data</h2>
       <p className="text-sm text-muted-foreground">
-        Permanently removes everything Clarisca has stored on this device:
-        routine, progress, journal, notes, and settings. Export a backup first
-        if you might want it later.
+        Permanently removes everything Clarisca has stored on this device: habit
+        tracker (water, mood, sleep, period), routine, progress, journal, notes,
+        and settings. Export a backup first if you might want it later.
       </p>
       <Button variant="destructive" onClick={() => setOpen(true)}>
         Delete all data…

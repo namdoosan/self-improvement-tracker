@@ -3,6 +3,7 @@ import { useTheme } from '@/app/providers/theme-context'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { Card } from '@/components/ui/card'
 import type { ThemePreference } from '@/lib/theme'
+import { AboutCard, InstallCard } from './AppSettings'
 import { DataSettings } from './DataSettings'
 
 const themeOptions: Array<{
@@ -22,7 +23,8 @@ export function SettingsPage() {
     <>
       <PageHeader
         title="Settings"
-        description="Appearance, data, and privacy."
+        description="Appearance, install, data, and privacy."
+        mascot="welcome"
       />
 
       <div className="space-y-6">
@@ -36,7 +38,7 @@ export function SettingsPage() {
               {themeOptions.map(({ value, label, icon: Icon }) => (
                 <label
                   key={value}
-                  className="flex h-12 cursor-pointer items-center gap-3 rounded-lg border border-border px-4 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-secondary has-checked:font-semibold has-checked:text-secondary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                  className="flex h-12 cursor-pointer items-center gap-3 rounded-full border border-border-subtle px-4 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-secondary has-checked:font-semibold has-checked:text-secondary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
                 >
                   <input
                     type="radio"
@@ -54,7 +56,9 @@ export function SettingsPage() {
           </fieldset>
         </Card>
 
+        <InstallCard />
         <DataSettings />
+        <AboutCard />
       </div>
     </>
   )

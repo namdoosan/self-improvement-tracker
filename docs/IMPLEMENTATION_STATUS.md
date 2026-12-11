@@ -368,7 +368,7 @@ restyles the existing app; no feature or stored data was removed.
 | R2   | Today: dashboard, Habit Tracker (water, mood, period, sleep, habits)   | Done   |
 | R3   | Learn hub with search/filters/progress; Learn screens restyled         | Done   |
 | R4   | Reflect: journal, focus, vault, progress restyled                      | Done   |
-| R5   | Settings, install help, offline verification                           | Next   |
+| R5   | Settings, install help, offline verification                           | Done   |
 
 R1 changes:
 
@@ -434,3 +434,16 @@ R4 changes (2026-12-11):
 - Journal entries show the mood checked in that day as a tag, and search matches it. No
   schema change: the tag is read from mood logs.
 - Reflect pages have Clo in the header and a back link to Reflect.
+
+R5 changes (2026-12-11):
+
+- Settings: Install Clarisca card (the browser's real install prompt where offered,
+  captured at startup in `src/app/pwa/install.ts`; manual steps for iPhone, Android and
+  desktop; offline-ready status from the service worker), About card (version, tagline,
+  privacy and period-estimate notes); delete text lists habit tracker data.
+- Offline verified on a production build in Edge: after the service worker took control,
+  /habits/water, /learn, a lesson, and /settings opened with the network off.
+- `netlify.toml`: build, publish `dist`, SPA redirect, no-cache for the service worker,
+  manifest and page, immutable hashed assets. README explains both deploy routes.
+- Not done: a language setting. The app is English only; translating every screen is a
+  separate project.

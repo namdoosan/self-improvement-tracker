@@ -66,6 +66,21 @@ press **Update now**, so it never interrupts a lesson or quiz.
 
 The development server (`npm run dev`) does not register the service worker.
 
+## Hosting on Netlify (free)
+
+`netlify.toml` holds the settings: build command, `dist` folder, the single-page
+app redirect, and cache headers so updates reach installed copies.
+
+- **Quickest:** run `npm run build`, then drag the `dist` folder onto
+  <https://app.netlify.com/drop>. Repeat for each new version.
+- **Automatic:** push this repository to GitHub (or GitLab), then in Netlify
+  choose **Add new site → Import an existing project** and pick the repository.
+  Netlify reads `netlify.toml`; every push publishes a new version.
+
+Netlify serves HTTPS, which installing the app and offline support need. Data
+still lives only in each browser: your phone and laptop keep separate data. Use
+backup export and restore to move it.
+
 ## Backing up your data
 
 Browser data can be lost if site data is cleared, the browser profile is

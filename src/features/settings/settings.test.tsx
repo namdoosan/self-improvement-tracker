@@ -112,3 +112,30 @@ describe('Settings: data', () => {
     vi.unstubAllGlobals()
   })
 })
+
+describe('Settings: install and about', () => {
+  it('offers the browser install prompt when one is available, plus manual steps', async () => {
+    const prompt = vi.fn(async () => {})
+    const event = Object.assign(new Event('beforeinstallprompt'), {
+      prompt,
+      userChoice: Promise.resolve({ outcome: 'accepted' }),
+    })
+    const { user } = renderApp('/settings')
+    expect(
+      await screen.findByText(/tap Share, then Add to Home Screen/),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Install app' }),
+    ).not.toBeInTheDocument()
+
+    window.dispatchEvent(event)
+    await user.click(await screen.findByRole('button', { name: 'Install app' }))
+    expect(prompt).toHaveBeenCalledOnce()
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('button', { name: 'Install app' }),
+      ).not.toBeInTheDocument(),
+    )
+    expect(screen.getByText(/^Clarisca \d+\.\d+\.\d+$/)).toBeInTheDocument()
+  })
+})
