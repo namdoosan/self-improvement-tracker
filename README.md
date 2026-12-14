@@ -1,4 +1,4 @@
-# Clarisca 2.0
+# Clarisca Self Improvement
 
 A local-first personal growth and learning web app: daily routine, structured
 learning tracks, critical thinking, English practice, and spaced review.
