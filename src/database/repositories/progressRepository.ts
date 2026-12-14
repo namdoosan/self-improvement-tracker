@@ -13,13 +13,15 @@ const FIRST_WEEK = curriculumDays.slice(0, 7).map((d) => d.activityId)
 
 /** Distinct local days with any recorded learning activity (lessons, quizzes, reviews, reasoning, English). */
 export async function learningDays(): Promise<Set<LocalDateKey>> {
+  // keys(), not uniqueKeys(): Safari/WebKit fails "nextunique" cursors with
+  // "UnknownError: Unable to open cursor". The Set below removes duplicates.
   const [quizDays, reviewDays, reasoningDays, englishDays, techDays, progress] =
     await Promise.all([
-      db.quizAttempts.orderBy('localDate').uniqueKeys(),
-      db.reviewEvents.orderBy('localDate').uniqueKeys(),
-      db.reasoningResponses.orderBy('localDate').uniqueKeys(),
-      db.englishAssessments.orderBy('localDate').uniqueKeys(),
-      db.techStudyLogs.orderBy('localDate').uniqueKeys(),
+      db.quizAttempts.orderBy('localDate').keys(),
+      db.reviewEvents.orderBy('localDate').keys(),
+      db.reasoningResponses.orderBy('localDate').keys(),
+      db.englishAssessments.orderBy('localDate').keys(),
+      db.techStudyLogs.orderBy('localDate').keys(),
       db.lessonProgress.toArray(),
     ])
   const days = new Set<LocalDateKey>(

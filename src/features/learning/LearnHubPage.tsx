@@ -49,13 +49,15 @@ async function loadHub(today: LocalDateKey) {
     await Promise.all([
       db.techTopicProgress.where('status').equals('done').count(),
       db.lessonProgress.where('status').equals('completed').primaryKeys(),
-      db.reasoningResponses.orderBy('exerciseId').uniqueKeys(),
+      // keys(), not uniqueKeys(): Safari fails unique cursors (see learningDays).
+      db.reasoningResponses.orderBy('exerciseId').keys(),
       getEnglishLevel(),
       countDue(today),
       getSetting<LocalDateKey>(SETTING_KEYS.curriculumStartDate),
       learningDays(),
     ])
   const done = new Set(completed.map(String))
+  const answered = new Set(responses.map(String)).size
   const curriculumDone = curriculumDays.filter((d) =>
     done.has(d.activityId),
   ).length
@@ -78,8 +80,8 @@ async function loadHub(today: LocalDateKey) {
       max: curriculumDays.length,
     },
     'critical-thinking': {
-      summary: `${responses.length} of ${reasoningExercises.length} exercises answered`,
-      value: responses.length,
+      summary: `${answered} of ${reasoningExercises.length} exercises answered`,
+      value: answered,
       max: reasoningExercises.length,
     },
     english: {
