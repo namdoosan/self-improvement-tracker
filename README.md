@@ -5,6 +5,12 @@ learning tracks, critical thinking, English practice, and spaced review.
 
 > Learn something. Think about something. Remember something. Every day.
 
+**Live demo:** <https://clarisca-tracker.netlify.app> (works offline after the
+first visit; your data stays in your own browser).
+
+Built with React 19, TypeScript, Vite, Tailwind CSS v4, Dexie (IndexedDB), and a
+service worker for offline use.
+
 - **Product spec:** [`PRD.md`](./PRD.md) (source of truth)
 - **Build instructions:** [`CLAUDE_CODE_PROMPT.md`](./CLAUDE_CODE_PROMPT.md)
 - **Build progress and decisions:** [`docs/IMPLEMENTATION_STATUS.md`](./docs/IMPLEMENTATION_STATUS.md)
